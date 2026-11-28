@@ -9,7 +9,8 @@ from a2a.types import Role, SendMessageRequest
 
 RULES = """You are playing a game called The Vault. You and other players are just guard whom have to keep a vault containing initially 100 coins. 
 \n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
-TIMEOUT = 20
+
+TIMEOUT = 60
 DISCUSSION_TIME = 20
 
 config = yaml.safe_load(open("config.yaml"))
