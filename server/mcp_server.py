@@ -33,15 +33,21 @@ def say(message: str, context: Context) -> str:
     """Post a message in the public chat -> This is the ONLY way the other players can hear you:
     your normal text answers will never be shown to them"""
     player = context.session.client_params.client_info.name
-    public_chat.append(f"{player}: {message}")
+    public_chat.append({"player":player, "message":message})
     print(f"[PUBLIC CHAT] {player}: {message}")
     log_chat(player, message)
-    return "Msg posted in the public chat"
+    return "Msg posted in the public chat, your turn to speak is over."
 
 @mcp.tool(title="Read everything that has been said in the public chat")
-def read_chat() -> str:
+def read_chat(context: Context) -> str:
     """Read the public chat where all players can talk"""
     if not public_chat:
         return "(CHAT IS EMPTY)"
-    return "\n".join(public_chat)
+    lines = []
+    for entry in public_chat:
+        if entry["player"] == context.session.client_params.client_info.name:
+            lines.append(f"{entry["player"]} (you) : {entry["message"]}")
+        else:
+            lines.append(f"{entry["player"]} : {entry["message"]}")
+    return "\n".join(lines)
 

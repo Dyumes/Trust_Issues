@@ -12,6 +12,8 @@ from tools_utils import *
 
 config = yaml.safe_load(open("config.yaml"))
 
+REMINDER = "REMINDER : other player only see thwat you send with your tools. Text answers only goes to the game master"
+
 class Agent:
     def __init__(self, config):
         self.name = config["name"]
@@ -38,7 +40,7 @@ class Agent:
 
         self.messages.append({
             "role": "user",
-            "content": message
+            "content": message + REMINDER
         })
 
         self.log({"type": "asked", "content": message})
