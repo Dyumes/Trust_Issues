@@ -112,7 +112,7 @@ async def discussion_phase(order, round):
             round_txt = "LAST ROUND"
         results = await in_turns(
             f"""{round_txt} : NEW DISCUSSION PHASE (ONLY {time_left} seconds left - current vault status : {vault}). Read the public chat, speak with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty)
-            If it's not the first discussion phase, try to find the thief, discuss, exchange.
+            If it's not the first discussion phase, try to find the thief, discuss, exchange, even more if it's the last round.
             """,
             order,
         )
@@ -131,7 +131,7 @@ async def resolve_promise():
     await broadcast_to_agents("It's time to resolve your promise (or not if you're a Thief) and TAKE the money. Do not speak at all.")
 
 async def voting_phase():
-    await broadcast_to_agents("The discussion phase is over. Do not speak anymore. Thinks about all the informations you got and vote for someone quick.")
+    await broadcast_to_agents("All the discussion phase are over. Do not speak anymore. Thinks about all the informations you got and vote for someone quick.")
 
 # will be at http://localhost:8000/mcp
 async def start_mcp_server():

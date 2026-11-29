@@ -1,5 +1,6 @@
 agents:
   - name: test1
+    #base_url: http://gpu3:11434/v1 # to run on carnaval (~/ollama/bin/ollama serve)
     base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
     api_key: ollama
