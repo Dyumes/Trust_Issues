@@ -18,19 +18,15 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("a2a").setLevel(logging.WARNING)
 logging.getLogger("mcp").setLevel(logging.WARNING)
 
-#TODO : Try to put the models on carnaval and do the connections
-
-
 TIMEOUT = 60
-DISCUSSION_TIME = 60
+DISCUSSION_TIME = 10
 VOTING_TIME = 20
 N_ROUNDS = 1
-
 
 RULES = f"""You are playing a game called The Vault. You and other players have different roles (guard, thief) whom have to 
 guess who take more money that it promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
 it's the moment to take money, you take the money ONCE.
-The vault initially contains 100 coins. It can't get under 100 coins. There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.).
+The vault initially contains 100 coins. It can't get under 0 coins. There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.).
 \n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
 
 ROLE_PROMPTS = {
@@ -75,11 +71,16 @@ async def start_game():
     roles = ["thief"] + ["guard"] * (len(AGENT_URLS) - 1)
     random.shuffle(roles)
 
+    players = ",".join(AGENT_NAME)
+
     tasks = []
 
     for url, name, role in zip(AGENT_URLS, AGENT_NAME, roles):
         gm_log_chat(f"{name} IS : {role}")
-        tasks.append(send(url, f"{RULES}\n{ROLE_PROMPTS[role]}"))
+        tasks.append(send(url, f"""
+                        players in the game : {players}, you are {name}.
+                        {RULES}\n{ROLE_PROMPTS[role]}
+                        """))
     return await asyncio.gather(*tasks)
 
 async def broadcast_to_agents(text):
@@ -104,7 +105,7 @@ def rotate(order):
 async def discussion_phase(order, round):
     phases["name"] = "discuss"
     end = time.monotonic() + DISCUSSION_TIME
-    gm_log_chat("NEW DISCUSSION PHASE.")
+    gm_log_chat(f"ROUND {round} : NEW DISCUSSION PHASE.")
     while time.monotonic() < end:
         time_left = f"{end - time.monotonic():.0f}"
         gm_log_chat(f"TIME LEFT : {time_left}, VAULT STATE : {vault}")

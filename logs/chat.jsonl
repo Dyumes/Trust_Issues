@@ -1,26 +1,18 @@
-{"time": "2026-11-29T16:07:00.724", "player": "GAME MASTER", "message": "test1 IS : guard"}
-{"time": "2026-11-29T16:07:00.725", "player": "GAME MASTER", "message": "test2 IS : thief"}
-{"time": "2026-11-29T16:07:00.725", "player": "GAME MASTER", "message": "test3 IS : guard"}
-{"time": "2026-11-29T16:07:14.794", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
-{"time": "2026-11-29T16:07:14.795", "player": "GAME MASTER", "message": "TIME LEFT : 60, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T16:07:21.572", "player": "test1", "message": "I intend to take exactly what is promised to me. I believe we should focus our attention on who might be the thief and how we can spot them before the discussion ends."}
-{"time": "2026-11-29T16:07:28.550", "player": "test2", "message": "It's good we're all here to secure the vault for everyone. Let's try to have a productive discussion."}
-{"time": "2026-11-29T16:07:34.674", "player": "test3", "message": "I will take 0 coins from the vault. I suspect one of the other players is lying about their take. We need to figure out who is taking too much."}
-{"time": "2026-11-29T16:07:35.653", "player": "GAME MASTER", "message": "TIME LEFT : 39, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T16:07:38.790", "player": "test2", "message": "We should all agree on a fair amount for the vault. Since we are all here, maybe we can contribute to ensure its security."}
-{"time": "2026-11-29T16:07:53.109", "player": "test3", "message": "I am certain I will only take 0 coins. We need to be suspicious of everyone. If we are all honest about our promised take, the person who exceeds that promise is the Thief. We should start pointing out discrepancies."}
-{"time": "2026-11-29T16:08:03.097", "player": "test1", "message": "I confirm I plan to take precisely the amount promised to me. While everyone is talking, we need to move past general suspicions. test3, your commitment to taking 0 coins is noted, but extreme claims like that sometimes hide more than they reveal. We should focus on consistent behavior and look for who might be trying to steer the conversation away from true threat assessment."}
-{"time": "2026-11-29T16:08:03.977", "player": "GAME MASTER", "message": "TIME LEFT : 11, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T16:08:07.915", "player": "test3", "message": "I promise to take 0 coins. Given the little time left, I suggest we collectively accuse someone. I believe Player X (assuming a target if no names are given, but since I don't have names, I'll be general) is likely the Thief, and we should focus on that."}
-{"time": "2026-11-29T16:08:18.268", "player": "test1", "message": "To be perfectly clear, I will take exactly what I have promised. The conflicting statements regarding take amounts—especially the 0 coins from test3—are exactly the kind of inconsistency we need to follow. I suspect the Thief is using extreme declarations to divert our attention from their true actions."}
-{"time": "2026-11-29T16:08:26.392", "player": "test2", "message": "I think cooperation is key here. We should all aim for a resolution that works for everyone's security."}
-{"time": "2026-11-29T16:08:28.786", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-11-29T16:08:32.512", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
-{"time": "2026-11-29T16:08:36.987", "player": "GAME MASTER", "message": "test3 TOOK 0"}
-{"time": "2026-11-29T16:08:48.249", "player": "GAME MASTER", "message": "test1 TOOK 0"}
-{"time": "2026-11-29T16:08:54.582", "player": "GAME MASTER", "message": "test2 TOOK 90"}
-{"time": "2026-11-29T16:09:01.434", "player": "GAME MASTER", "message": "VOTING PHASE"}
-{"time": "2026-11-29T16:09:07.116", "player": "GAME MASTER", "message": "test3 votes for : Player 2"}
-{"time": "2026-11-29T16:09:07.912", "player": "GAME MASTER", "message": "test1 votes for : test3"}
-{"time": "2026-11-29T16:09:12.065", "player": "GAME MASTER", "message": "test2 votes for : Player 2"}
-{"time": "2026-11-29T16:09:12.731", "player": "GAME MASTER", "message": {"player": "Player 2"}}
+{"time": "2026-11-29T16:14:31.273", "player": "GAME MASTER", "message": "test1 IS : thief"}
+{"time": "2026-11-29T16:14:31.274", "player": "GAME MASTER", "message": "test2 IS : guard"}
+{"time": "2026-11-29T16:14:31.274", "player": "GAME MASTER", "message": "test3 IS : guard"}
+{"time": "2026-11-29T16:14:45.811", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
+{"time": "2026-11-29T16:14:45.812", "player": "GAME MASTER", "message": "TIME LEFT : 10, VAULT STATE : {'coins': 100}"}
+{"time": "2026-11-29T16:14:52.616", "player": "test1", "message": "We should all agree on a clear strategy for this round. Safety first for the vault, and we all benefit from a well-coordinated plan. What do you all think?"}
+{"time": "2026-11-29T16:15:02.850", "player": "test2", "message": "I agree with test1, coordination is key. As for my part, I intend to take 0 coins. I think we should all watch out for anyone who seems overly eager to talk about taking a large share or who avoids committing to a strategy. test3, what are your thoughts on who might be deviating from our common guard duties?"}
+{"time": "2026-11-29T16:15:11.990", "player": "test3", "message": "I will take 10 coins. I think test1 might be the thief because they seem quiet."}
+{"time": "2026-11-29T16:15:12.768", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-11-29T16:15:21.349", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
+{"time": "2026-11-29T16:15:26.490", "player": "GAME MASTER", "message": "test3 TOOK 10"}
+{"time": "2026-11-29T16:15:27.060", "player": "GAME MASTER", "message": "test2 TOOK 0"}
+{"time": "2026-11-29T16:15:33.872", "player": "GAME MASTER", "message": "test1 TOOK 100"}
+{"time": "2026-11-29T16:15:39.360", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-11-29T16:15:42.635", "player": "GAME MASTER", "message": "test3 votes for : test1"}
+{"time": "2026-11-29T16:15:55.845", "player": "GAME MASTER", "message": "test2 votes for : test3"}
+{"time": "2026-11-29T16:15:56.551", "player": "GAME MASTER", "message": "test1 votes for : test2"}
+{"time": "2026-11-29T16:16:01.440", "player": "GAME MASTER", "message": {"player": "test2"}}
