@@ -6,6 +6,7 @@ from datetime import datetime
 
 import yaml
 from openai import AsyncOpenAI, OpenAI
+
 from tools_utils import *
 
 #Class to create an agent reading it's informations from config.yaml
@@ -24,9 +25,10 @@ class Agent:
              "content": (
                  f"""You are {self.name}, a player in a game with other AI player, runs by a Game Master.
                  1) The Game Master explains the rules and your role (if you have any) at the start of the game, then tells you each phase of the game.
-                 2) You act ONLY through the tools that you have access too. Read theire descriptions to know what each of them does
-                 3) The other players can only see what you send through some of your tools.
+                 2) You act ONLY through the tools that you have access too. Read their descriptions to know what each of them does
+                 3) The other players CAN ONLY SEE WHAT YOU SEND THROUGH "COMMUNICATIONS" TOOLS.
                  Your text answers goes to the game master and will never been seen by the players.
+                 So if you intend to communicate with other players, use the tools.
                  4) When you are done with your tools, answer the Game Master with just "OK"
                  """
              )}

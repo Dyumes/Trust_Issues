@@ -1,23 +1,52 @@
 import asyncio
+import json
+import logging
+import random
 import time
+from datetime import datetime
 
 import httpx
+import uvicorn
 import yaml
 from a2a.client import A2ACardResolver, ClientConfig, create_client
 from a2a.helpers import new_text_message
 from a2a.types import Role, SendMessageRequest
 
-RULES = """You are playing a game called The Vault. You and other players are just guard whom have to keep a vault containing initially 100 coins. 
-\n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
+from server.mcp_server import gm_log_chat, mcp, vault
+
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("a2a").setLevel(logging.WARNING)
+logging.getLogger("mcp").setLevel(logging.WARNING)
+
+#TODO : Try to put the models on carnaval and do the connections
+
 
 TIMEOUT = 60
-DISCUSSION_TIME = 20
+DISCUSSION_TIME = 60
+VOTING_TIME = 20
+N_ROUNDS = 3
+
+
+RULES = f"""You are playing a game called The Vault. You and other players have different roles (guard, thief) whom have to 
+guess who take more money that it promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
+it's the moment to take money, you take the money.
+The vault initially contains 100 coins. It can't get under 100 coins. There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.).
+\n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
+
+ROLE_PROMPTS = {
+    "guard" : """You are a guard. Your role for now is to find who have take more money than it said (the Thief).
+    At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault and discuss about who you think is the thief.""",
+    "thief" : """You are a thief. Your role is to take more money in the vault than any other one have promised to take and to not be detected by others. 
+    Act as a guard to not be flagged by others.""",
+}
 
 config = yaml.safe_load(open("config.yaml"))
 
 AGENT_URLS = []
+AGENT_NAME = []
 for agent in config["agents"]:
     AGENT_URLS.append(f"http://127.0.0.1:{agent["port"]}")
+    AGENT_NAME.append(agent["name"])
 
 async def send(agent_url, text):
     async with httpx.AsyncClient() as httpx_client:
@@ -43,10 +72,14 @@ async def send(agent_url, text):
     return agent_card.name, answer
 
 async def start_game():
+    roles = ["thief"] + ["guard"] * (len(AGENT_URLS) - 1)
+    random.shuffle(roles)
+
     tasks = []
 
-    for url in AGENT_URLS:
-        tasks.append(send(url, RULES))
+    for url, name, role in zip(AGENT_URLS, AGENT_NAME, roles):
+        gm_log_chat(f"{name} IS : {role}")
+        tasks.append(send(url, f"{RULES}\n{ROLE_PROMPTS[role]}"))
     return await asyncio.gather(*tasks)
 
 async def broadcast_to_agents(text):
@@ -68,29 +101,60 @@ def rotate(order):
     """First speaker -> last one"""
     return order[1:] + order[:1]
 
-async def discussion_phase(order):
+async def discussion_phase(order, round):
     end = time.monotonic() + DISCUSSION_TIME
+    gm_log_chat("NEW DISCUSSION PHASE.")
     while time.monotonic() < end:
+        time_left = f"{end - time.monotonic():.0f}"
+        gm_log_chat(f"TIME LEFT : {time_left}, VAULT STATE : {vault}")
+        round_txt = f"ROUND {round}"
+        if round == N_ROUNDS - 1 :
+            round_txt = "LAST ROUND"
         results = await in_turns(
-            """Discussion phase. Read the public chat, speak with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty""",
+            f"""{round_txt} : NEW DISCUSSION PHASE (ONLY {time_left} seconds left - current vault status : {vault}). Read the public chat, speak with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty)
+            If it's not the first discussion phase, try to find the thief, discuss, exchange.
+            """,
             order,
         )
         for name, answer in results:
             print(f"{name}: {answer}")
         order = rotate(order)
+    gm_log_chat("END OF THE DISCUSSION PHASE.")
+
     return order
 
+async def end_discussion_phase():
+    await broadcast_to_agents("The discussion is over. Do not speak anymore. Do not call any tools.")
+
+async def resolve_promise():
+    gm_log_chat("PROMISES RESOLUTION.")
+    await broadcast_to_agents("It's time to resolve your promise (or not if you're a Thief) and TAKE the money. Do not speak at all.")
+
+async def voting_phase():
+    await broadcast_to_agents("The discussion phase is over. Do not speak anymore. Thinks about all the informations you got and vote for someone quick.")
+
+# will be at http://localhost:8000/mcp
+async def start_mcp_server():
+    server = uvicorn.Server(uvicorn.Config(mcp.streamable_http_app(), host="127.0.0.1", port=8000, log_level="warning"))
+    task = asyncio.create_task(server.serve())
+    while not server.started:
+        await asyncio.sleep(1)
+    return server, task
+
 async def main():
+    mcp_server, mcp_task = await start_mcp_server()
 
     await start_game()
     order = list(AGENT_URLS)
-    order = await discussion_phase(order)
+    for round in range(N_ROUNDS):
+        order = await discussion_phase(order, round+1)
 
-    # end = time.monotonic() + DISCUSSION_TIME
-    # while time.monotonic() < end:
-    #     results = await broadcast_to_agents("Discussion phase. Read the public chat, speak with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty)")
-    #     for name, answer in results:
-    #         print(f"{name}: {answer}")
+        await end_discussion_phase()
 
-    await broadcast_to_agents("The discussion is over. Do not speak anymore.")
+        await resolve_promise()
+
+    await end_discussion_phase()
+    mcp_server.should_exit = True
+    await mcp_task
+
 asyncio.run(main()) 

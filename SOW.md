@@ -3,7 +3,11 @@
 ### 23.11.2026 -> 25.11.2026
 ---
 
+TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
+
 1) Deploy ollama on laptop
+
+*Done*:
 - Install ollama
 - Pull a model (for now gemma4:e2b, will change to gemma4:e2b-it-qat)
 - Configure context size (on server-side by OLLAMA_CONTEXT_LENGTH) and parallelization
@@ -11,12 +15,18 @@
 - Test parallel sessions and get results
 - Test tool calling with gemma4:e2b-it-qt
 
+*Problem*
+
 2) Connect to the model from Python
+
+*Done*:
 - Python project environement 
 - Model called through the OpenAI API through /v1/chat/completions
 - Configurable base URL, model name and API key in config.yaml
 - Run sequentially several agents on the same model 
 - History per agent
+
+*Problem*:
 
     Docs used :
 
@@ -108,6 +118,9 @@ Docs used :
 https://github.com/a2aproject/a2a-python
 
 https://github.com/a2aproject/a2a-samples
+
+https://docs.python.org/3/library/logging.html
+
 
 
 ## TO TEST

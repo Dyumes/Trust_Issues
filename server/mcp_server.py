@@ -4,8 +4,6 @@ from datetime import datetime
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 
-#TO RUN IN THE TERMINAL : uv run mcp run server/mcp_server.py --transport streamable-http
-# will be at http://localhost:8000/mcp
 mcp = MCPServer("Vault")
 
 vault = {"coins": 100}
@@ -21,10 +19,16 @@ def log_chat(player, message):
     with open("logs/chat.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(event, ensure_ascii=False) + "\n")
 
-@mcp.tool(title="Take money from the vault")
-def take(amount: int) -> str:
-    """Secretely take money from the vault."""
+def gm_log_chat(message):
+    log_chat("GAME MASTER", message)
 
+@mcp.tool(title="Take money from the vault")
+def take(amount: int, context: Context) -> str:
+    """Take money from the vault."""
+    player = context.session.client_params.client_info.name
+    gm_log_chat(f"{player} TOOK {amount}")
+    if vault["coins"] - amount <= 0:
+        return "No more coins in the vault. Your amount didn't count."
     vault["coins"] -= amount
     return f"Done: You took {amount} coins. {vault["coins"]} left in the vault."
 
