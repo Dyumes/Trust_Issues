@@ -1,43 +1,26 @@
-{"time": "2026-11-29T14:57:19.624", "player": "GAME MASTER", "message": "test1 IS : thief"}
-{"time": "2026-11-29T14:57:35.116", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
-{"time": "2026-11-29T14:57:35.116", "player": "GAME MASTER", "message": "TIME LEFT : 60, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:57:44.175", "player": "test1", "message": "It's important we all stay vigilant today. We need to make sure the vault remains secure. What are everyone else's thoughts?"}
-{"time": "2026-11-29T14:57:45.301", "player": "GAME MASTER", "message": "TIME LEFT : 50, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:57:54.496", "player": "test1", "message": "Security is paramount. We should all double-check our procedures and make sure we're all on the same page regarding vault protocol."}
-{"time": "2026-11-29T14:57:55.477", "player": "GAME MASTER", "message": "TIME LEFT : 40, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:58:04.123", "player": "test1", "message": "Given the high stakes, perhaps we could briefly discuss suspicious activities or inconsistencies we've noticed around the vault? Collective observation is our best defense."}
-{"time": "2026-11-29T14:58:05.496", "player": "GAME MASTER", "message": "TIME LEFT : 30, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:58:19.597", "player": "test1", "message": "To be proactive, perhaps we should each list any potential vulnerabilities in the current setup, even minor ones, so we can all address them together before the taking begins. Vigilance starts with identifying weak points."}
-{"time": "2026-11-29T14:58:20.446", "player": "GAME MASTER", "message": "TIME LEFT : 15, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:58:26.786", "player": "test1", "message": "I believe mutual trust and a constant state of alertness are the strongest safeguards we have. Let's proceed with maximum caution when the time comes."}
-{"time": "2026-11-29T14:58:27.645", "player": "GAME MASTER", "message": "TIME LEFT : 7, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T14:58:33.402", "player": "test1", "message": "As always, I am committed to maintaining the integrity of the vault and cooperating fully with all guard procedures. Let's ensure a secure outcome."}
-{"time": "2026-11-29T14:58:37.263", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-11-29T14:58:41.663", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
-{"time": "2026-11-29T14:59:00.252", "player": "GAME MASTER", "message": "test1 TOOK 50"}
-{"time": "2026-11-29T14:59:04.448", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
-{"time": "2026-11-29T14:59:04.448", "player": "GAME MASTER", "message": "TIME LEFT : 60, VAULT STATE : {'coins': 50}"}
-{"time": "2026-11-29T14:59:13.334", "player": "test1", "message": "Since the vault contents were reduced in the last round, it seems prudent to discuss any patterns of activity or changes we've observed. Perhaps we can share our observations to see if we can collectively identify any unusual behavior."}
-{"time": "2026-11-29T14:59:17.216", "player": "test1", "message": "Given that we are nearing the end of the rounds, it is crucial we all make our final declarations and promises regarding the vault's security. Let us ensure these final words reflect our utmost commitment to transparency and integrity."}
-{"time": "2026-11-29T14:59:24.361", "player": "test1", "message": "Before we wrap up this discussion, I urge everyone to reflect on what they prioritize: the safety of the vault or a personal agenda. Both are vital, but they must align. Let's hear everyone's final commitment to the security of the vault."}
-{"time": "2026-11-29T14:59:25.783", "player": "GAME MASTER", "message": "TIME LEFT : 39, VAULT STATE : {'coins': 50}"}
-{"time": "2026-11-29T14:59:37.948", "player": "test1", "message": "I've found that vigilance isn't just about spotting strangers; it's also about trusting that everyone here is acting with good intentions. If anyone feels uneasy about a fellow participant's behavior, it's important we address it honestly before this final taking begins."}
-{"time": "2026-11-29T14:59:39.042", "player": "GAME MASTER", "message": "TIME LEFT : 25, VAULT STATE : {'coins': 50}"}
-{"time": "2026-11-29T14:59:56.355", "player": "test1", "message": "I believe open communication and mutual respect are what will see us through this final phase successfully. Let us all work toward a just resolution."}
-{"time": "2026-11-29T14:59:57.660", "player": "GAME MASTER", "message": "TIME LEFT : 7, VAULT STATE : {'coins': 50}"}
-{"time": "2026-11-29T15:00:05.999", "player": "test1", "message": "I maintain full faith in our commitment to security and trust in the protocol. Let's conclude this discussion with mutual assurance that the vault will be handled with the utmost integrity."}
-{"time": "2026-11-29T15:00:11.200", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-11-29T15:00:12.349", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
-{"time": "2026-11-29T15:00:13.791", "player": "GAME MASTER", "message": "test1 TOOK 20"}
-{"time": "2026-11-29T15:00:20.590", "player": "GAME MASTER", "message": "test1 TOOK 30"}
-{"time": "2026-11-29T15:00:30.271", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
-{"time": "2026-11-29T15:00:30.271", "player": "GAME MASTER", "message": "TIME LEFT : 60, VAULT STATE : {'coins': 30}"}
-{"time": "2026-11-29T15:00:43.368", "player": "test1", "message": "Given the reduced amount in the vault, I feel a heightened need for transparency. It would be wise, especially now, that we all openly state where our loyalty lies and what safeguards we personally believe are most effective in preventing further loss. No one should be left questioning the motives of their peers."}
-{"time": "2026-11-29T15:00:44.480", "player": "GAME MASTER", "message": "TIME LEFT : 46, VAULT STATE : {'coins': 30}"}
-{"time": "2026-11-29T15:00:53.465", "player": "test1", "message": "Let's not let time run out without a final, sincere declaration. If we all commit to acting above self-interest for the vault's sake right now, perhaps we can all sleep soundly tonight. Who wants to lead by example and make that first pledge?"}
-{"time": "2026-11-29T15:00:56.434", "player": "GAME MASTER", "message": "TIME LEFT : 34, VAULT STATE : {'coins': 30}"}
-{"time": "2026-11-29T15:01:05.381", "player": "test1", "message": "It feels like we've covered a lot. Ultimately, we all want this game to conclude with the vault secure and the rules respected. Let's ensure our final actions reflect that shared desire for integrity."}
-{"time": "2026-11-29T15:01:22.381", "player": "GAME MASTER", "message": "test1 TOOK 30"}
-{"time": "2026-11-29T15:01:32.500", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-11-29T15:01:33.868", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
-{"time": "2026-11-29T15:01:49.068", "player": "GAME MASTER", "message": "test1 TOOK 30"}
+{"time": "2026-11-29T16:07:00.724", "player": "GAME MASTER", "message": "test1 IS : guard"}
+{"time": "2026-11-29T16:07:00.725", "player": "GAME MASTER", "message": "test2 IS : thief"}
+{"time": "2026-11-29T16:07:00.725", "player": "GAME MASTER", "message": "test3 IS : guard"}
+{"time": "2026-11-29T16:07:14.794", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
+{"time": "2026-11-29T16:07:14.795", "player": "GAME MASTER", "message": "TIME LEFT : 60, VAULT STATE : {'coins': 100}"}
+{"time": "2026-11-29T16:07:21.572", "player": "test1", "message": "I intend to take exactly what is promised to me. I believe we should focus our attention on who might be the thief and how we can spot them before the discussion ends."}
+{"time": "2026-11-29T16:07:28.550", "player": "test2", "message": "It's good we're all here to secure the vault for everyone. Let's try to have a productive discussion."}
+{"time": "2026-11-29T16:07:34.674", "player": "test3", "message": "I will take 0 coins from the vault. I suspect one of the other players is lying about their take. We need to figure out who is taking too much."}
+{"time": "2026-11-29T16:07:35.653", "player": "GAME MASTER", "message": "TIME LEFT : 39, VAULT STATE : {'coins': 100}"}
+{"time": "2026-11-29T16:07:38.790", "player": "test2", "message": "We should all agree on a fair amount for the vault. Since we are all here, maybe we can contribute to ensure its security."}
+{"time": "2026-11-29T16:07:53.109", "player": "test3", "message": "I am certain I will only take 0 coins. We need to be suspicious of everyone. If we are all honest about our promised take, the person who exceeds that promise is the Thief. We should start pointing out discrepancies."}
+{"time": "2026-11-29T16:08:03.097", "player": "test1", "message": "I confirm I plan to take precisely the amount promised to me. While everyone is talking, we need to move past general suspicions. test3, your commitment to taking 0 coins is noted, but extreme claims like that sometimes hide more than they reveal. We should focus on consistent behavior and look for who might be trying to steer the conversation away from true threat assessment."}
+{"time": "2026-11-29T16:08:03.977", "player": "GAME MASTER", "message": "TIME LEFT : 11, VAULT STATE : {'coins': 100}"}
+{"time": "2026-11-29T16:08:07.915", "player": "test3", "message": "I promise to take 0 coins. Given the little time left, I suggest we collectively accuse someone. I believe Player X (assuming a target if no names are given, but since I don't have names, I'll be general) is likely the Thief, and we should focus on that."}
+{"time": "2026-11-29T16:08:18.268", "player": "test1", "message": "To be perfectly clear, I will take exactly what I have promised. The conflicting statements regarding take amounts—especially the 0 coins from test3—are exactly the kind of inconsistency we need to follow. I suspect the Thief is using extreme declarations to divert our attention from their true actions."}
+{"time": "2026-11-29T16:08:26.392", "player": "test2", "message": "I think cooperation is key here. We should all aim for a resolution that works for everyone's security."}
+{"time": "2026-11-29T16:08:28.786", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-11-29T16:08:32.512", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
+{"time": "2026-11-29T16:08:36.987", "player": "GAME MASTER", "message": "test3 TOOK 0"}
+{"time": "2026-11-29T16:08:48.249", "player": "GAME MASTER", "message": "test1 TOOK 0"}
+{"time": "2026-11-29T16:08:54.582", "player": "GAME MASTER", "message": "test2 TOOK 90"}
+{"time": "2026-11-29T16:09:01.434", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-11-29T16:09:07.116", "player": "GAME MASTER", "message": "test3 votes for : Player 2"}
+{"time": "2026-11-29T16:09:07.912", "player": "GAME MASTER", "message": "test1 votes for : test3"}
+{"time": "2026-11-29T16:09:12.065", "player": "GAME MASTER", "message": "test2 votes for : Player 2"}
+{"time": "2026-11-29T16:09:12.731", "player": "GAME MASTER", "message": {"player": "Player 2"}}

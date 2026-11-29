@@ -12,7 +12,7 @@ from a2a.client import A2ACardResolver, ClientConfig, create_client
 from a2a.helpers import new_text_message
 from a2a.types import Role, SendMessageRequest
 
-from server.mcp_server import gm_log_chat, mcp, vault
+from server.mcp_server import gm_log_chat, mcp, phases, vault, votes
 
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("a2a").setLevel(logging.WARNING)
@@ -24,12 +24,12 @@ logging.getLogger("mcp").setLevel(logging.WARNING)
 TIMEOUT = 60
 DISCUSSION_TIME = 60
 VOTING_TIME = 20
-N_ROUNDS = 3
+N_ROUNDS = 1
 
 
 RULES = f"""You are playing a game called The Vault. You and other players have different roles (guard, thief) whom have to 
 guess who take more money that it promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
-it's the moment to take money, you take the money.
+it's the moment to take money, you take the money ONCE.
 The vault initially contains 100 coins. It can't get under 100 coins. There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.).
 \n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
 
@@ -102,6 +102,7 @@ def rotate(order):
     return order[1:] + order[:1]
 
 async def discussion_phase(order, round):
+    phases["name"] = "discuss"
     end = time.monotonic() + DISCUSSION_TIME
     gm_log_chat("NEW DISCUSSION PHASE.")
     while time.monotonic() < end:
@@ -121,18 +122,22 @@ async def discussion_phase(order, round):
         order = rotate(order)
     gm_log_chat("END OF THE DISCUSSION PHASE.")
 
+    phases["name"] = "closed"
+
     return order
 
 async def end_discussion_phase():
-    await broadcast_to_agents("The discussion is over. Do not speak anymore. Do not call any tools.")
+    await broadcast_to_agents("The discussion is over. Do not speak anymore. Do not call any tools. Do not take coins.")
 
 async def resolve_promise():
     gm_log_chat("PROMISES RESOLUTION.")
-    await broadcast_to_agents("It's time to resolve your promise (or not if you're a Thief) and TAKE the money. Do not speak at all.")
+    phases["name"] = "take"
+    await broadcast_to_agents("It's time to resolve your promise (or not if you're a Thief) and TAKE the money. Do not speak at all, only use the tool.")
 
 async def voting_phase():
-    await broadcast_to_agents("All the discussion phase are over. Do not speak anymore. Thinks about all the informations you got and vote for someone quick.")
-
+    gm_log_chat("VOTING PHASE")
+    await broadcast_to_agents("All the discussion phase are over. Do not speak anymore. Thinks about all the informations you got and vote for someone you think is a thief. You HAVE to vote.")
+    gm_log_chat(votes)
 # will be at http://localhost:8000/mcp
 async def start_mcp_server():
     server = uvicorn.Server(uvicorn.Config(mcp.streamable_http_app(), host="127.0.0.1", port=8000, log_level="warning"))
@@ -154,6 +159,8 @@ async def main():
         await resolve_promise()
 
     await end_discussion_phase()
+
+    await voting_phase()
     mcp_server.should_exit = True
     await mcp_task
 

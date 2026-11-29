@@ -8,6 +8,8 @@ mcp = MCPServer("Vault")
 
 vault = {"coins": 100}
 public_chat = []
+votes = {}
+phases={"name": "setup"}
 open("logs/chat.jsonl", "w").close()
 
 def log_chat(player, message):
@@ -26,6 +28,8 @@ def gm_log_chat(message):
 def take(amount: int, context: Context) -> str:
     """Take money from the vault."""
     player = context.session.client_params.client_info.name
+    if phases["name"] != "take":
+        return "Refused: you can only take coins when it's the take phase."
     gm_log_chat(f"{player} TOOK {amount}")
     if vault["coins"] - amount <= 0:
         return "No more coins in the vault. Your amount didn't count."
@@ -41,6 +45,15 @@ def say(message: str, context: Context) -> str:
     print(f"[PUBLIC CHAT] {player}: {message}")
     log_chat(player, message)
     return "Msg posted in the public chat, your turn to speak is over."
+
+@mcp.tool(title="Vote for one player")
+def vote(vote_for, context: Context) -> str:
+    """Nobody can see the vote, except the game master. The vote has to be only one player's name."""
+    player = context.session.client_params.client_info.name
+    votes["player"] = vote_for
+    print(f"{player} votes for : {vote_for}")
+    gm_log_chat(f"{player} votes for : {vote_for}")
+    return f"You have voted for {vote_for}"
 
 @mcp.tool(title="Read everything that has been said in the public chat")
 def read_chat(context: Context) -> str:
