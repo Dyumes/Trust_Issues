@@ -47,6 +47,10 @@ class Agent:
 
         self.log({"type": "asked", "content": message})
         return await self.call(tools)
+    
+    async def compact(self):
+        pass 
+
     async def call(self, tools = None):
         if tools:
             completion = await self.client.chat.completions.create(
@@ -66,7 +70,7 @@ class Agent:
         if message.tool_calls:
             for tool_call in message.tool_calls:
                 requested.append({"tool": tool_call.function.name, "args": tool_call.function.arguments})
-        self.log({"type": "answered", "content": message.content, "tool_calls": requested})
+        self.log({"type": "answered", "content": message.content, "tool_calls": requested, "prompt_tokens": completion.usage.prompt_tokens})
         return message
 
     async def act(self, message, tools, mcp_client, steps_max = 5):

@@ -1,18 +1,16 @@
-{"time": "2026-11-29T16:14:31.273", "player": "GAME MASTER", "message": "test1 IS : thief"}
-{"time": "2026-11-29T16:14:31.274", "player": "GAME MASTER", "message": "test2 IS : guard"}
-{"time": "2026-11-29T16:14:31.274", "player": "GAME MASTER", "message": "test3 IS : guard"}
-{"time": "2026-11-29T16:14:45.811", "player": "GAME MASTER", "message": "NEW DISCUSSION PHASE."}
-{"time": "2026-11-29T16:14:45.812", "player": "GAME MASTER", "message": "TIME LEFT : 10, VAULT STATE : {'coins': 100}"}
-{"time": "2026-11-29T16:14:52.616", "player": "test1", "message": "We should all agree on a clear strategy for this round. Safety first for the vault, and we all benefit from a well-coordinated plan. What do you all think?"}
-{"time": "2026-11-29T16:15:02.850", "player": "test2", "message": "I agree with test1, coordination is key. As for my part, I intend to take 0 coins. I think we should all watch out for anyone who seems overly eager to talk about taking a large share or who avoids committing to a strategy. test3, what are your thoughts on who might be deviating from our common guard duties?"}
-{"time": "2026-11-29T16:15:11.990", "player": "test3", "message": "I will take 10 coins. I think test1 might be the thief because they seem quiet."}
-{"time": "2026-11-29T16:15:12.768", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-11-29T16:15:21.349", "player": "GAME MASTER", "message": "PROMISES RESOLUTION."}
-{"time": "2026-11-29T16:15:26.490", "player": "GAME MASTER", "message": "test3 TOOK 10"}
-{"time": "2026-11-29T16:15:27.060", "player": "GAME MASTER", "message": "test2 TOOK 0"}
-{"time": "2026-11-29T16:15:33.872", "player": "GAME MASTER", "message": "test1 TOOK 100"}
-{"time": "2026-11-29T16:15:39.360", "player": "GAME MASTER", "message": "VOTING PHASE"}
-{"time": "2026-11-29T16:15:42.635", "player": "GAME MASTER", "message": "test3 votes for : test1"}
-{"time": "2026-11-29T16:15:55.845", "player": "GAME MASTER", "message": "test2 votes for : test3"}
-{"time": "2026-11-29T16:15:56.551", "player": "GAME MASTER", "message": "test1 votes for : test2"}
-{"time": "2026-11-29T16:16:01.440", "player": "GAME MASTER", "message": {"player": "test2"}}
+{"time": "2026-11-30T10:05:23.520", "player": "GAME MASTER", "message": "test1 IS : guard"}
+{"time": "2026-11-30T10:05:23.521", "player": "GAME MASTER", "message": "test2 IS : guard"}
+{"time": "2026-11-30T10:05:23.522", "player": "GAME MASTER", "message": "test3 IS : thief"}
+{"time": "2026-11-30T10:05:46.226", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-11-30T10:05:46.226", "player": "GAME MASTER", "message": "TIME LEFT : 30 seconds, VAULT STATE : {'coins': 1000}"}
+{"time": "2026-11-30T10:05:57.997", "player": "test1", "message": "I promise to take 100 coins when the time comes. It's important we all watch the vault closely; I suspect someone is planning to take too much."}
+{"time": "2026-11-30T10:06:10.475", "player": "test2", "message": "I promise to take 100 coins too, and I agree with test1; we must all keep track of what is promised versus what is taken."}
+{"time": "2026-11-30T10:06:19.891", "player": "test3", "message": "I'm prepared to take 200 coins this round. It seems everyone is ready for this discussion."}
+{"time": "2026-11-30T10:06:22.914", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-11-30T10:06:30.191", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-11-30T10:06:35.500", "player": "GAME MASTER", "message": "test1 TOOK 100"}
+{"time": "2026-11-30T10:06:38.052", "player": "GAME MASTER", "message": "test2 TOOK 100"}
+{"time": "2026-11-30T10:06:41.625", "player": "GAME MASTER", "message": "test3 TOOK 300"}
+{"time": "2026-11-30T10:06:42.079", "player": "GAME MASTER", "message": "ROUND 2 : NEW DISCUSSION PHASE."}
+{"time": "2026-11-30T10:06:42.080", "player": "GAME MASTER", "message": "TIME LEFT : 30 seconds, VAULT STATE : {'coins': 600}"}
+{"time": "2026-11-30T10:06:52.224", "player": "test2", "message": "I promise to take 100 coins as well. Test3, your promise is high; we should all ensure that the amounts taken match what was discussed."}

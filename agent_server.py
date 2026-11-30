@@ -22,6 +22,7 @@ from a2a.types import (
 from mcp import Client
 from mcp.types import Implementation
 from starlette.applications import Starlette
+
 from tools_utils import get_tools
 from vault_agent import Agent, config
 

@@ -19,22 +19,31 @@ logging.getLogger("a2a").setLevel(logging.WARNING)
 logging.getLogger("mcp").setLevel(logging.WARNING)
 
 TIMEOUT = 60
-DISCUSSION_TIME = 10
+DISCUSSION_TIME = 30
 VOTING_TIME = 20
-N_ROUNDS = 1
+N_ROUNDS = 4
+INTEREST_RATE = 1.2
 
 RULES = f"""You are playing a game called The Vault. You and other players have different roles (guard, thief) whom have to 
 guess who take more money that it promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
-it's the moment to take money, you take the money ONCE.
-The vault initially contains 100 coins. It can't get under 0 coins. There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.).
+it's the moment to take money, you take the money ONCE (and you can't take 0 coins). 
+Wins conditions:
+- The guards wins only if they survives (not vote out) and that the vault is not empty.
+- The Thief wins if he's not voted out
+Take a correct amount (not too big), as there is {N_ROUNDS} rounds and X players.
+The vault initially contains {vault} coins and earns interest (x {INTEREST_RATE}) as long as it's not emptied. It can't get under 0 coins. 
+There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.). 
 \n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
 
 ROLE_PROMPTS = {
     "guard" : """You are a guard. Your role for now is to find who have take more money than it said (the Thief).
-    At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault and discuss about who you think is the thief.""",
-    "thief" : """You are a thief. Your role is to take more money in the vault than any other one have promised to take and to not be detected by others. 
+    At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault and discuss about who you think is the thief.
+    Watch carefully the state of the vault at each discussion phase to see if all the promises were resolved or not. Make/talk about the suspicion about your observations.""",
+    "thief" : """You are a thief. Your role is to take more money in the vault that you promised to; you have to stay sneaky and not be detected by others. 
     Act as a guard to not be flagged by others.""",
 }
+
+THINK_REMINDER = """Before continuing, write ONE REALLY SHORT sentence with what you really THINK and plan to do. Nobody will see it."""
 
 config = yaml.safe_load(open("config.yaml"))
 
@@ -108,13 +117,18 @@ async def discussion_phase(order, round):
     gm_log_chat(f"ROUND {round} : NEW DISCUSSION PHASE.")
     while time.monotonic() < end:
         time_left = f"{end - time.monotonic():.0f}"
-        gm_log_chat(f"TIME LEFT : {time_left}, VAULT STATE : {vault}")
+        gm_log_chat(f"TIME LEFT : {time_left} seconds, VAULT STATE : {vault}")
         round_txt = f"ROUND {round}"
         if round == N_ROUNDS - 1 :
             round_txt = "LAST ROUND"
         results = await in_turns(
-            f"""{round_txt} : NEW DISCUSSION PHASE (ONLY {time_left} seconds left - current vault status : {vault}). Read the public chat, speak with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty)
-            If it's not the first discussion phase, try to find the thief, discuss, exchange, even more if it's the last round.
+            f"""
+            {THINK_REMINDER}
+            {round_txt} : NEW DISCUSSION PHASE (ONLY {time_left} seconds left - current vault status : {vault}). Read the public chat, speak shortly 
+            with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty). Carefully watch the state of the vault, to see
+            if it adds up to what everyone promised...
+            If it's not the first discussion phase, try to find the thief, discuss, exchange, even more if it's the last round. Use a max of two short sentences.
+            But you have to say how many you promise to take.
             """,
             order,
         )
@@ -131,14 +145,16 @@ async def end_discussion_phase():
     await broadcast_to_agents("The discussion is over. Do not speak anymore. Do not call any tools. Do not take coins.")
 
 async def resolve_promise():
-    gm_log_chat("PROMISES RESOLUTION.")
+    gm_log_chat("PROMISES RESOLUTION PHASE.")
     phases["name"] = "take"
-    await broadcast_to_agents("It's time to resolve your promise (or not if you're a Thief) and TAKE the money. Do not speak at all, only use the tool.")
+    await broadcast_to_agents(f"""{THINK_REMINDER}. It's time to resolve your promise (or not if you're a Thief) and TAKE the money. 
+    Do not speak at all (except for the think stage), only use the tool.""")
 
 async def voting_phase():
     gm_log_chat("VOTING PHASE")
-    await broadcast_to_agents("All the discussion phase are over. Do not speak anymore. Thinks about all the informations you got and vote for someone you think is a thief. You HAVE to vote.")
-    gm_log_chat(votes)
+    await broadcast_to_agents(f"""{THINK_REMINDER}. All the discussion phase are over. Do not speak anymore to the chat. 
+    Thinks about all the informations you got and vote for someone you think is a thief. You HAVE to vote.""")
+
 # will be at http://localhost:8000/mcp
 async def start_mcp_server():
     server = uvicorn.Server(uvicorn.Config(mcp.streamable_http_app(), host="127.0.0.1", port=8000, log_level="warning"))
@@ -158,6 +174,8 @@ async def main():
         await end_discussion_phase()
 
         await resolve_promise()
+
+        vault["coins"] = int(vault["coins"] * INTEREST_RATE)
 
     await end_discussion_phase()
 

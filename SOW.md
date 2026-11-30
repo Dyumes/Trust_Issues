@@ -15,7 +15,6 @@ TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
 - Test parallel sessions and get results
 - Test tool calling with gemma4:e2b-it-qt
 
-*Problem*
 
 2) Connect to the model from Python
 
@@ -28,17 +27,18 @@ TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
 
 *Problem*:
 
-    Docs used :
 
-    https://ollama.com/library/gemma4:e2b
+Docs used :
 
-    https://docs.ollama.com/
+https://ollama.com/library/gemma4:e2b
 
-    https://ollamaherd.com/guides/ollama-concurrent-requests
+https://docs.ollama.com/
 
-    https://developers.openai.com/api/reference/python
+https://ollamaherd.com/guides/ollama-concurrent-requests
 
-    https://docs.python.org/3/library/asyncio-task.html#asyncio.gather
+https://developers.openai.com/api/reference/python
+
+https://docs.python.org/3/library/asyncio-task.html#asyncio.gather
 
 #### Model selection ; GPU = RTX 4060 LAPTOP 8GB (available ~6.9GB)
 
