@@ -8,6 +8,15 @@ mcp = MCPServer("Vault")
 
 vault = {"coins": 1000}
 public_chat = []
+
+roles = {}
+
+took_this_round = set()
+
+amount_take_this_round = {}
+audited_this_round = set()
+
+total_taken = {}
 votes = {}
 phases={"name": "setup"}
 open("logs/chat.jsonl", "w").close()
@@ -30,9 +39,16 @@ def take(amount: int, context: Context) -> str:
     player = context.session.client_params.client_info.name
     if phases["name"] != "take":
         return "Refused: you can only take coins when it's the take phase."
-    if vault["coins"] - amount <= 0:
-        return "No more coins in the vault. Your amount didn't count."
+    if player in took_this_round:
+        return "Refused: you already took the coins this round."
+    if vault["coins"] - amount < 0:
+        return f"No enough coins in the vault to take {amount}. Only {vault["coins"]} available."
+    
     vault["coins"] -= amount
+    took_this_round.add(player)
+    amount_take_this_round[player] = amount
+
+    total_taken[player] = total_taken.get(player, 0) + amount
     gm_log_chat(f"{player} TOOK {amount}")
     return f"Done: You took {amount} coins. {vault["coins"]} left in the vault."
 
@@ -56,6 +72,21 @@ def vote(vote_for: str, context: Context) -> str:
     print(f"{player} votes for : {vote_for}")
     gm_log_chat(f"{player} votes for : {vote_for}")
     return f"You have voted for {vote_for}"
+
+@mcp.tool(title="Audit one player to privately reveal its role")
+def audit(player_to_audit: str, context: Context) -> str:
+    """Privately see what one player really took this round"""
+    player = context.session.client_params.client_info.name
+    if phases["name"] != "audit":
+        return "Refused:Not the audit phase."
+    if player in audited_this_round:
+        return "Refused: You already audited someone this round."
+    if player_to_audit not in amount_take_this_round:
+        return f"Refused: {player_to_audit} is not a player."
+    audited_this_round.add(player)
+    amount = amount_take_this_round.get(player_to_audit, 0)
+    gm_log_chat(f"{player} AUDITED {player_to_audit}: took {amount}")
+    return f"{player_to_audit} REALLY TOOK {amount} coins this round. Only you know it."
 
 @mcp.tool(title="Think and plan")
 def think(message : str, context: Context) -> str:
