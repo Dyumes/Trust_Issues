@@ -204,23 +204,30 @@ async def voting_phase():
     gm_log_chat(f"VOTES : {votes}")
 
     who_win = ""
-    for player in votes:
-        voted_out = ("", 0)
-        n_vote = 0
-        for pl in votes[player]:
-            if roles[pl] == "audit":
-                n_vote += 2
-            else:
-                n_vote += 1
+    voted_out = ("", 0)
+    leader = {}
 
-        # print(player, " -> ", n_vote, "votes")
+    for player in votes:
+        n_vote = len(votes[player])
+
+        if n_vote == voted_out[1]:
+            leader[player] = n_vote
         if n_vote > voted_out[1]:
-            voted_out = (player, n_vote)
+            leader.clear()
+            leader[player] = n_vote
+            voted_out = (player,n_vote)
+
+    if len(leader) > 1:
+        for l in leader:
+            for player in votes[l]:
+                if roles[player] == "auditor" and player in votes[l]:
+                    voted_out = (l, leader[l])
 
     if roles[voted_out[0]] == "thief":
         who_win = "guards/auditor"
     else:
         who_win = "thief"
+
 
     player_voted_out = voted_out[0]
     gm_log_chat(f"{player_voted_out} IS OUT! {player_voted_out} was : {roles[player_voted_out]}.")
