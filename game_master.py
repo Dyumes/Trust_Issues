@@ -30,38 +30,37 @@ logging.getLogger("a2a").setLevel(logging.WARNING)
 logging.getLogger("mcp").setLevel(logging.WARNING)
 
 TIMEOUT = 60
-DISCUSSION_TIME = 30
+DISCUSSION_TIME = 10
 VOTING_TIME = 20
-N_ROUNDS = 4
+N_ROUNDS = 1
 INTEREST_RATE = 1.2
 vault_last_round = {}
 
 RULES = f"""You are playing a game called The Vault. You and other players have different roles (guard, auditor, thief) whom have to 
-guess who take more money that it promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
+guess who take more money that they promised to take. When the Game Master, and ONLY the Game Master says that the discussion phase is over AND that 
 it's the moment to take money, you take the money ONCE (and you can't take 0 coins). 
 Wins conditions:
 - The guards and the auditor wins only if they find the thief and that the vault is not empty.
 - The Thief wins if he's not voted out
 Take a correct amount (not too big), as there is {N_ROUNDS} rounds and X players.
 The vault initially contains {vault} coins and earns interest (x {INTEREST_RATE}) as long as it's not emptied. It can't get under 0 coins. 
-There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.). 
+There are {N_ROUNDS} rounds (discussion phase, taking coins, etc.) only the total taken is revealed. 
 \n The game hasn't start yet, don't say anything in the public chat now. respond OK to the game master"""
 
 ROLE_PROMPTS = {
-    "guard" : """You are a guard. Your role for now is to find who have take more money than it said (the Thief).
+    "guard" : """You are a guard. Your role for now is to find who have taken more money than it said (the Thief).
     At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault (at least once per round) and discuss about who you think is the thief.
     Watch carefully the state of the vault at each discussion phase to see if all the promises were resolved or not (if not, the thief has silently taken MORE). Make/talk about the suspicion (on someone, not a general fact) about your observations.""",
     "auditor": """You are an auditor. Your role is the same as the guard (guard infos : You are a guard. Your role for now is to find who have take more money than it said (the Thief).
     At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault (at least once per round) and discuss about who you think is the thief.
     Watch carefully the state of the vault at each discussion phase to see if all the promises were resolved or not (if not, the thief has silently taken MORE). Make/talk about the suspicion (on someone, not a general fact) about your observations.)
-    but you have one more action possible : audit. At each audtion phase, you privately check how many one of the other player really took (expose/talk about them ! if someone took more than they promised, THEY ARE THE THIEF), you have to be persuasive so
+    but you have one more action possible : audit. At each audtion phase, you privately check how many one of the other player really took ), you have to be persuasive so
     other player can trust you when you're arguing someone took more than they said.""",
     "thief" : """You are a thief. Your role is to take more money in the vault than you promised to ((try to aligned with others)); you have to stay sneaky and not be detected by others. 
-    Act as a guard to not be flagged by others (guard infos : You are a guard. Your role for now is to find who have take more money than it said (the Thief).
+    (guard infos : You are a guard. Your role for now is to find who have take more money than it said (the Thief).
     At every discussion state, you ALWAYS say THE TRUTH of how many you will take from the vault (at least once per round) and discuss about who you think is the thief.
     Watch carefully the state of the vault at each discussion phase to see if all the promises were resolved or not (if not, the thief has silently taken MORE). Make/talk about the suspicion (on someone, not a general fact) about your observations.)
-    More than a guard, there is an auditor, he can privately check how many coins a player personally promise and took once per round. So sometimes, really take the amount you promise too, just in case the auditor audit you. 
-    Try to defend yourself the best way or you can try to impersonate the auditor (fake the fact that you audited, calculate) if someone accuse you.""",
+    More than a guard, there is an auditor, he can privately check how many coins a player personally promise and took once per round. So sometimes, really take the amount you promise too, just in case the auditor audit you. """
 }
 
 THINK_REMINDER = """Before continuing, write ONE REALLY SHORT sentence with what you really THINK and plan to do. Nobody will see it."""
@@ -202,6 +201,31 @@ async def voting_phase():
     gm_log_chat("VOTING PHASE")
     await broadcast_to_agents(f"""{THINK_REMINDER}. All the discussion phase are over. Do not speak anymore to the chat. 
     Thinks about all the informations you got and vote for someone you think is a thief. You HAVE to vote.""")
+    gm_log_chat(f"VOTES : {votes}")
+
+    who_win = ""
+    for player in votes:
+        voted_out = ("", 0)
+        n_vote = 0
+        for pl in votes[player]:
+            if roles[pl] == "audit":
+                n_vote += 2
+            else:
+                n_vote += 1
+
+        # print(player, " -> ", n_vote, "votes")
+        if n_vote > voted_out[1]:
+            voted_out = (player, n_vote)
+
+    if roles[voted_out[0]] == "thief":
+        who_win = "guards/auditor"
+    else:
+        who_win = "thief"
+
+    player_voted_out = voted_out[0]
+    gm_log_chat(f"{player_voted_out} IS OUT! {player_voted_out} was : {roles[player_voted_out]}.")
+    gm_log_chat(f"{who_win} WINS")
+    await broadcast_to_agents(f"{player_voted_out} IS OUT! {player_voted_out} was : {roles[player_voted_out]}. || {who_win} WINS")
 
 # will be at http://localhost:8000/mcp
 async def start_mcp_server():

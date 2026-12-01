@@ -68,7 +68,7 @@ def say(message: str, context: Context) -> str:
 def vote(vote_for: str, context: Context) -> str:
     """Nobody can see the vote, except the game master. The vote has to be only one player's name."""
     player = context.session.client_params.client_info.name
-    votes["player"] = vote_for
+    votes.setdefault(vote_for, []).append(player)
     print(f"{player} votes for : {vote_for}")
     gm_log_chat(f"{player} votes for : {vote_for}")
     return f"You have voted for {vote_for}"

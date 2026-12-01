@@ -83,7 +83,7 @@ class Agent:
                 result = await execute(mcp_client, call.function.name, call.function.arguments)
                 print(f"{self.name} : {call.function.name} {call.function.arguments} -> {result}")
                 self.messages.append({"role" : "tool", "tool_call_id": call.id, "content": result})
-                self.log({"type": "tool_result", "tool": call.function.name, "result": result})  # le résultat
+                self.log({"type": "tool_result", "tool": call.function.name, "result": result})
 
             msg = await self.call(tools)
 
