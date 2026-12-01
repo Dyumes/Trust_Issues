@@ -4,7 +4,7 @@
         {
             "label": "MCP server + Game Master",
             "type": "shell",
-            "command": "uv run game_master.py",
+            "command": "uv run -m games.vault.game_master.py",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -12,7 +12,7 @@
         {
             "label": "Agent 1",
             "type": "shell",
-            "command": "uv run agent_server.py 0",
+            "command": "uv run -m framework.agent_server 0",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -20,7 +20,7 @@
         {
             "label": "Agent 2",
             "type": "shell",
-            "command": "uv run agent_server.py 1",
+            "command": "uv run -m framework.agent_server 1",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -28,7 +28,7 @@
         {
             "label": "Agent 3",
             "type": "shell",
-            "command": "uv run agent_server.py 2",
+            "command": "uv run -m framework.agent_server 2",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -36,7 +36,7 @@
         {
             "label": "Agent 4",
             "type": "shell",
-            "command": "uv run agent_server.py 3",
+            "command": "uv run -m framework.agent_server 3",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -44,7 +44,7 @@
         {
             "label": "Agent 5",
             "type": "shell",
-            "command": "uv run agent_server.py 4",
+            "command": "uv run -m framework.agent_server 4",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
