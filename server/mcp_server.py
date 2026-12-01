@@ -3,8 +3,7 @@ from datetime import datetime
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
-
-mcp = MCPServer("Vault")
+from mcp.types import ListToolsResult
 
 n_coins_start = 1000
 vault = {"coins": n_coins_start}
@@ -35,6 +34,22 @@ def log_chat(player, message):
 
 def gm_log_chat(message):
     log_chat("GAME MASTER", message)
+
+COMMON_TOOLS = ["promise", "say", "take", "vote", "think", "read_chat"]
+ROLE_TOOLS = {"auditor": ["audit"]}
+
+class VaultServer(MCPServer):
+    async def _handle_list_tools(self, context, parameters):
+        player = context.session.client_params.client_info.name
+        role_allow = COMMON_TOOLS + ROLE_TOOLS.get(roles.get(player), [])
+        tools = await self.list_tools()
+        tools_accepted = []
+        for tool in tools:
+            if tool.name in role_allow:
+                tools_accepted.append(tool)
+        return ListToolsResult(tools=tools_accepted)
+
+mcp = VaultServer("Vault")
 
 @mcp.tool(title="Promise how many you will take")
 def promise(amount:int, context: Context) -> str:
