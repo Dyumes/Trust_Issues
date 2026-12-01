@@ -37,7 +37,7 @@ class VaultAgentExecutor(AgentExecutor):
     async def execute(self, context: RequestContext, event_queue: EventQueue):
         #Collect a task from the request context
         if context.current_task:
-            task = context.current_tasks
+            task = context.current_task
         else:
             # No task -> create one and add it to event queue
             task = new_task_from_user_message(context.message)
@@ -56,11 +56,20 @@ class VaultAgentExecutor(AgentExecutor):
 
         # Collect the request from the content
         text = get_message_text(context.message)
+        is_pm = text.startswith("[PM from")
+        can_pm = text.startswith("[DISCUSS]")
+
+        if is_pm:
+            text += "\nAnswer this private message with a short text reply. DONT USE ANY TOOL"
         # Connect to MCP to get the different tools and act for the LLM agent
-        async with Client(MCP_URL, client_info=Implementation(name=self.agent.name, version="1.0")) as mcp_client:
-            tools = await get_tools(mcp_client)
-            print("TOOLS:", [t["function"]["name"] for t in tools])
-            reply = await self.agent.act(text, tools, mcp_client)
+        async with self.agent.lock:
+            async with Client(MCP_URL, client_info=Implementation(name=self.agent.name, version="1.0")) as mcp_client:
+                if is_pm:
+                    tools = []
+                else:
+                    tools = await get_tools(mcp_client)
+                print("TOOLS:", [t["function"]["name"] for t in tools])
+                reply = await self.agent.act(text, tools, mcp_client, can_pm=can_pm)
 
         # Just for when the model decided to say absolutely NOTHING
         answer = reply.content
@@ -82,8 +91,6 @@ def main (idx: int):
     agent = Agent(agent_config)
     port = agent_config["port"]
 
-
-
     # Card that allows clients to discover agent capabilites
     agent_card = AgentCard(
         name=agent.name,
@@ -100,7 +107,6 @@ def main (idx: int):
                 url=f"http://127.0.0.1:{port}",
                 protocol_version="1.0")
         ],
-        # TODO: see how the skill reeally affect the agent
         skills=[AgentSkill(
             id="play", 
             name="Play The Vault", 

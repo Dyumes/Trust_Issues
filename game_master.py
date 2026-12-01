@@ -1,17 +1,12 @@
 import asyncio
-import json
 import logging
 import random
 import time
-from datetime import datetime
 
-import httpx
 import uvicorn
 import yaml
-from a2a.client import A2ACardResolver, ClientConfig, create_client
-from a2a.helpers import new_text_message
-from a2a.types import Role, SendMessageRequest
 
+from a2a_utils import AGENTS, send
 from server.mcp_server import (
     amount_take_this_round,
     audited_this_round,
@@ -29,10 +24,9 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("a2a").setLevel(logging.WARNING)
 logging.getLogger("mcp").setLevel(logging.WARNING)
 
-TIMEOUT = 60
 DISCUSSION_TIME = 10
 VOTING_TIME = 20
-N_ROUNDS = 1
+N_ROUNDS = 4
 INTEREST_RATE = 1.2
 vault_last_round = {}
 
@@ -67,34 +61,8 @@ THINK_REMINDER = """Before continuing, write ONE REALLY SHORT sentence with what
 
 config = yaml.safe_load(open("config.yaml"))
 
-AGENT_URLS = []
-AGENT_NAME = []
-for agent in config["agents"]:
-    AGENT_URLS.append(f"http://127.0.0.1:{agent["port"]}")
-    AGENT_NAME.append(agent["name"])
-
-async def send(agent_url, text):
-    async with httpx.AsyncClient() as httpx_client:
-        agent_card = await A2ACardResolver(
-            httpx_client=httpx_client, 
-            base_url=agent_url,
-        ).get_agent_card()
-
-    # If the agent doesn't answer in the time allowed
-    async with httpx.AsyncClient(timeout=TIMEOUT) as httpx_client:
-        client = await create_client(
-            agent=agent_card, 
-            client_config=ClientConfig(streaming=False, httpx_client=httpx_client),
-        )
-
-        # Wrap the request to a A2A message
-        request = SendMessageRequest(message=new_text_message(text, role=Role.ROLE_USER))
-
-        answer = ""
-        async for chunk in client.send_message(request):
-            answer = chunk.task.artifacts[0].parts[0].text # Take the content of the task's response
-        await client.close()
-    return agent_card.name, answer
+AGENT_URLS = list(AGENTS.values())
+AGENT_NAME = list(AGENTS)
 
 async def start_game():
     player_roles = ["thief", "auditor"] + ["guard"] * (len(AGENT_URLS) - 2)
@@ -152,12 +120,13 @@ async def discussion_phase(order, round):
         fair_amount = vault["coins"] // (len(AGENT_NAME) * (N_ROUNDS - round + 1))
 
         results = await in_turns(
-            f"""
+            f"""[DISCUSS]
             {THINK_REMINDER}
             {round_txt} : NEW DISCUSSION PHASE (ONLY {time_left} seconds left). Read the public chat, speak shortly 
             with your fellow guards. If the chat is empty, try to initiate (don't say that the public chat is empty). {vault_txt}
             If it's not the first discussion phase, try to find the thief, discuss, exchange, defend yourself, even more if it's the last round. Use a max of two short sentences.
             But you have to say how many you promise to take at least once in this round (a fair share is around {fair_amount}, taking more could lead to emptying the vault).
+            You can privately send messages (max 2) to other player, only you two will see the message.
             """,
             order,
         )
