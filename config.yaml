@@ -1,3 +1,9 @@
+#TODO:maybe put some of the other global variable here...
+settings:
+  game_name: The Vault
+  memory: isolated
+  private_messages: true
+  n_games : 1
 agents:
   - name: test1
     # base_url: http://gpu3:11434/v1 # to run on carnaval (OLLAMA_HOST=0.0.0.0:11434 ~/ollama/bin/ollama serve)
@@ -5,25 +11,31 @@ agents:
     model: gemma4:e4b-it-qat
     api_key: ollama
     port : 9001
+    context_length : 16384
   - name: test2
     base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
     api_key: ollama
     port : 9002
+    context_length : 16384
   - name: test3
     base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
     api_key: ollama
     port : 9003
+    context_length : 16384
   - name: test4
     base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
     api_key: ollama
     port : 9004
+    context_length : 16384
   - name: test5
     base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
     api_key: ollama
     port : 9005
+    context_length : 16384
+
 
 

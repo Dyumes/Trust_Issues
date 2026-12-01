@@ -6,7 +6,8 @@ from mcp.server.mcpserver import Context
 
 mcp = MCPServer("Vault")
 
-vault = {"coins": 1000}
+n_coins_start = 1000
+vault = {"coins": n_coins_start}
 public_chat = []
 
 roles = {}

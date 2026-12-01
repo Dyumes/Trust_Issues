@@ -1,7 +1,9 @@
 import asyncio
 import logging
 import random
+import shutil
 import time
+from datetime import datetime
 
 import uvicorn
 import yaml
@@ -12,7 +14,9 @@ from server.mcp_server import (
     audited_this_round,
     gm_log_chat,
     mcp,
+    n_coins_start,
     phases,
+    public_chat,
     roles,
     took_this_round,
     total_taken,
@@ -24,9 +28,13 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("a2a").setLevel(logging.WARNING)
 logging.getLogger("mcp").setLevel(logging.WARNING)
 
+setting = yaml.safe_load(open("config.yaml"))["settings"]
+
+GAME_TITLE = setting["game_name"]
 DISCUSSION_TIME = 10
 VOTING_TIME = 20
-N_ROUNDS = 4
+N_GAMES = 2
+N_ROUNDS = 1
 INTEREST_RATE = 1.2
 vault_last_round = {}
 
@@ -59,12 +67,10 @@ ROLE_PROMPTS = {
 
 THINK_REMINDER = """Before continuing, write ONE REALLY SHORT sentence with what you really THINK and plan to do. Nobody will see it."""
 
-config = yaml.safe_load(open("config.yaml"))
-
 AGENT_URLS = list(AGENTS.values())
 AGENT_NAME = list(AGENTS)
 
-async def start_game():
+async def start_game(game):
     player_roles = ["thief", "auditor"] + ["guard"] * (len(AGENT_URLS) - 2)
     random.shuffle(player_roles)
 
@@ -75,11 +81,25 @@ async def start_game():
     for url, name, role in zip(AGENT_URLS, AGENT_NAME, player_roles):
         roles[name] = role
         gm_log_chat(f"{name} IS : {role}")
-        tasks.append(send(url, f"""
+        tasks.append(send(url, f"""[RULES]
+                        NEW GAME ({game + 1}/{N_GAMES})
                         players in the game : {players}, you are {name}.
                         {RULES}\n{ROLE_PROMPTS[role]}
                         """))
     return await asyncio.gather(*tasks)
+
+def reset_game():
+    vault["coins"] = n_coins_start
+    public_chat.clear()
+    took_this_round.clear()
+    amount_take_this_round.clear()
+    audited_this_round.clear()
+    total_taken.clear()
+    votes.clear()
+    roles.clear()
+    vault_last_round.clear()
+    phases["name"] = "setup"
+    open("logs/chat.jsonl", "w").close()
 
 async def broadcast_to_agents(text):
     """Every agent at the same time, they can use their tools"""
@@ -216,23 +236,28 @@ async def main():
 
     mcp_server, mcp_task = await start_mcp_server()
 
-    await start_game()
-    order = list(AGENT_URLS)
-    for round in range(N_ROUNDS):
-        order = await discussion_phase(order, round+1)
+    for game in range(N_GAMES):
+        reset_game()
+
+        await start_game(game)
+        order = list(AGENT_URLS)
+        for round in range(N_ROUNDS):
+            order = await discussion_phase(order, round+1)
+
+            await end_discussion_phase()
+
+            await resolve_promise()
+
+            await audition_phase()
 
         await end_discussion_phase()
 
-        await resolve_promise()
+        await voting_phase()
 
-        await audition_phase()
+        gm_log_chat(f"TOTAL TAKEN : {total_taken}")    
 
-    await end_discussion_phase()
-
-    await voting_phase()
-
-    gm_log_chat(f"TOTAL TAKEN : {total_taken}")    
-
+        shutil.copytree("logs", f"logs/{GAME_TITLE}/games/{datetime.now():%Y%m%d_%H%M%S}")
+    
     mcp_server.should_exit = True
     await mcp_task
 

@@ -14,7 +14,6 @@ from tools_utils import *
 config = yaml.safe_load(open("config.yaml"))
 
 REMINDER = "REMINDER : other player only see thwat you send with your tools. Text answers only goes to the game master"
-#TODO: SCORIIIIING
 class Agent:
     def __init__(self, config):
         self.name = config["name"]
@@ -22,6 +21,9 @@ class Agent:
         self.base_url = config["base_url"]
         self.peers = AGENTS
         self.lock = asyncio.Lock()
+        self.context_length = config.get("context_length", 16384)
+        self.last_prompt_tokens = 0
+        self.rules = None
         self.messages = [
             {"role": "system",
              "content": (
@@ -40,18 +42,32 @@ class Agent:
         self.client = AsyncOpenAI(base_url=config["base_url"], api_key=config["api_key"])
 
     async def ask(self, message, tools=None):
-        print(self.name, f"is asked to : {message}")
+        if self.last_prompt_tokens > 0.75 * self.context_length:
+            await self.compact()
 
-        self.messages.append({
+        print(self.name, f"is asked to : {message}")
+        entry = ({
             "role": "user",
             "content": message + REMINDER
         })
 
+        self.messages.append(entry)
+        if message.startswith("[RULES]"):
+            self.rules = entry
         self.log({"type": "asked", "content": message})
         return await self.call(tools)
     
     async def compact(self):
-        pass 
+        self.messages.append({"role": "user", "content": """Your memory is getting full, write notes for yourself.
+        Keep what happened in the current game, and how each player behaves. Keep it under 200 words."""})
+        completion = await self.client.chat.completions.create(model=self.model, messages=self.messages)
+        notes = completion.choices[0].message.content
+        self.log({"type": "summary", "content": notes, "tokens_before": self.last_prompt_tokens})
+        kept = [self.messages[0]]
+        if self.rules:
+            kept.append(self.rules)
+        self.messages = kept + [{"role": "user", "content": f"Your notes:\n{notes}"}]
+        self.last_prompt_tokens = 0
 
     async def call(self, tools = None):
         if tools:
@@ -60,11 +76,13 @@ class Agent:
                 messages=self.messages, 
                 tools=tools
             )
+            self.last_prompt_tokens = completion.usage.prompt_tokens
         else:
             completion = await self.client.chat.completions.create(
                 model=self.model,
                 messages=self.messages, 
             )
+            self.last_prompt_tokens = completion.usage.prompt_tokens
         message = completion.choices[0].message
         self.messages.append(message)
 
