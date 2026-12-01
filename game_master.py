@@ -99,7 +99,7 @@ def reset_game():
     roles.clear()
     vault_last_round.clear()
     phases["name"] = "setup"
-    open("logs/chat.jsonl", "w").close()
+    open("last_logs/chat.jsonl", "w").close()
 
 async def broadcast_to_agents(text):
     """Every agent at the same time, they can use their tools"""
@@ -121,6 +121,7 @@ def rotate(order):
     return order[1:] + order[:1]
 
 async def discussion_phase(order, round):
+    phases["round"] = round
     phases["name"] = "discuss"
     end = time.monotonic() + DISCUSSION_TIME
     gm_log_chat(f"ROUND {round} : NEW DISCUSSION PHASE.")
@@ -256,7 +257,7 @@ async def main():
 
         gm_log_chat(f"TOTAL TAKEN : {total_taken}")    
 
-        shutil.copytree("logs", f"logs/{GAME_TITLE}/games/{datetime.now():%Y%m%d_%H%M%S}")
+        shutil.copytree("last_logs", f"logs/{GAME_TITLE}/games/{datetime.now():%Y%m%d_%H%M%S}")
     
     mcp_server.should_exit = True
     await mcp_task

@@ -37,7 +37,7 @@ class Agent:
                  """
              )}
         ]
-        self.log_file = f"logs/{self.name}.jsonl"
+        self.log_file = f"last_logs/{self.name}.jsonl"
         open(self.log_file, "w").close()
         self.client = AsyncOpenAI(base_url=config["base_url"], api_key=config["api_key"])
 
