@@ -1,14 +1,17 @@
 #TODO:maybe put some of the other global variable here...
 settings:
-  game_name: The Vault
+  game: The Vault
   memory: isolated
   private_messages: true
   n_games : 1
+  mcp_port: 8000
 agents:
   - name: test1
-    # base_url: http://gpu3:11434/v1 # to run on carnaval (OLLAMA_HOST=0.0.0.0:11434 ~/ollama/bin/ollama serve)
-    base_url: http://localhost:11434/v1
+    base_url: http://gpu3:11434/v1 # to run on carnaval (OLLAMA_HOST=0.0.0.0:11434 ~/ollama/bin/ollama serve)
+    # base_url: http://localhost:11434/v1
     model: gemma4:e4b-it-qat
+    # base_url: https://api.groq.com/openai/v1
+    # model: openai/gpt-oss-20b
     api_key: ollama
     port : 9001
     context_length : 16384

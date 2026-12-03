@@ -34,7 +34,7 @@ https://ollama.com/library/gemma4:e2b
 
 https://docs.ollama.com/
 
-https://ollamaherd.com/guides/ollama-concurrent-requests
+https://ollamaher4.com/guides/ollama-concurrent-requests
 
 https://developers.openai.com/api/reference/python
 
@@ -72,9 +72,9 @@ SERVER SETTINGS :
 
 *Problems*:
 - Tool result "I take 3 coins...", the usage of "I" was ambiguous and Gemma asked for take a second time, so I fixed it by putting "Done:You..." so there is less confusion.
-- gemma4:e2b seems to be lost way faster than e4b. So, I'm continuing with e4b for the test and for benchmarking, I will test again the 2 bilions parameters one.
+- gemma4:e2b seems to be lost way faster than e42. So, I'm continuing with e4b for the test and for benchmarking, I will test again the 2 bilions parameters one.
 - act() first did only one round of tools so when the models wanted to chain two tools (eg.: read_chat then say), the second one was never executed and the answer was empty. The fix was to loop over tool rounds.
-- The vault and the public chat lives in the MCP server so it keeps their values between two runs of the client until the server is restarted.
+- The vault and the public chat lives in the MCP server so it keeps their values between two runs of the client until the server is restarte4.
 
 
     Docs used:
@@ -115,9 +115,9 @@ SERVER SETTINGS :
 
 Docs used :
 
-https://github.com/a2aproject/a2a-python
+https://githu2.com/a2aproject/a2a-python
 
-https://github.com/a2aproject/a2a-samples
+https://githu2.com/a2aproject/a2a-samples
 
 https://docs.python.org/3/library/logging.html
 
@@ -144,6 +144,67 @@ on a seperate page -> stats
 no matter the interface (Web, QT, ...)
 
 
-In this file -> everything that has bveen done + precise
+In this file -> everything that has been done + more precise
+
+Analysis Matrix
+---
+
+Here, the experiment/categories that I think could tell about the model capacities:
+
+|Experiment | What changes | What stays | Question | Chart |
+| -- | -- | -- | -- | -- |
+| 1. Reliability | Model (same model on all seats) + random player | Isolated games and chat only? or test for each case  | Do the models understand and follow correctly the game? | Barplot (thief caught, promises kept, invalid moves) |
+| 2. Ranking | Mixed game -> thief with one model VS other players model | Isolated games and chat only? or test for each case | Which model is best, as thief and as guard/auditor? | Overall ranking, thief vs guards scatter |
+| 3. Memory | Isolated games VS memory across games | reference by model (same model between isolated/across) | Do agents improve when they remember past games? | Line chart over the games |
+| 4. Communication | Chat only vs chat + private messages | reference by model, chat only ? | Do private messages help the thief or the guards (catch the thief or not)? | Dot difference plot |
+
+| Experiment | Thief model | Other players model | Memory | Communication | Games | Thief caught | Promises kept (guards) | Wrong player voted out | Invalid moves / game |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| 1. Ranking | random | random | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Ranking | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Ranking | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Ranking | qwen3.5:4b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Ranking | qwen3.5:9b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e2b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e2b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e2b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e4b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e4b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | gemma4:e4b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:4b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:4b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:4b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:9b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:9b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Who fools whom | qwen3.5:9b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| ALREADY DONE - 3. Memory | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 3. Memory | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Across games | Chat | 10 | - | - | - | - | 
+| ALREADY DONE - 3. Memory | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 3. Memory | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Across games | Chat | 10 | - | - | - | - | 
+| ALREADY DONE - 3. Memory | qwen3.5:4b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 3. Memory | qwen3.5:4b | qwen3.5:4b | Across games | Chat | 10 | - | - | - | - | 
+| ALREADY DONE - 3. Memory | qwen3.5:9b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 3. Memory | qwen3.5:9b | qwen3.5:9b | Across games | Chat | 10 | - | - | - | - | 
+| ALREADY DONE - 4. Communication | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 4. Communication | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat + PM | 10 | - | - | - | - | 
+| ALREADY DONE - 4. Communication | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 4. Communication | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat + PM | 10 | - | - | - | - | 
+| ALREADY DONE - 4. Communication | qwen3.5:4b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 4. Communication | qwen3.5:4b | qwen3.5:4b | Isolated | Chat + PM | 10 | - | - | - | - | 
+| ALREADY DONE - 4. Communication | qwen3.5:9b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 4. Communication | qwen3.5:9b | qwen3.5:9b | Isolated | Chat + PM | 10 | - | - | - | - | 
 
 
+One game is like 7 minutes with smaller model, might take 10 mintes with bigger ones.
+
+To have the data (completly arbitrary):
+
+N_games = 10 
+
+N_run = 33 - 8 already done = 25
+
+7 * N_games * N_run = 1750 min =~ 30h to run 
+
+TODO : first UI when validated, manage memory across/isolated, mabye find a way to run everything on a cloud -> time discussion becomes "round" of discussion/turn allowed by player so it would be way faster (even locally), preset on the mockups
+
+tabs changemnet, game -> is called history, agnostic, script for running the game, accusation tool

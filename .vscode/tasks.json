@@ -2,9 +2,9 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "MCP server + Game Master",
+            "label": "MCP server + Runner",
             "type": "shell",
-            "command": "uv run -m games.vault.game_master.py",
+            "command": "uv run -m framework.runner",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "group": "servers" }
@@ -51,7 +51,7 @@
         },
         {
             "label": "Run all",
-            "dependsOn": ["MCP server + Game Master", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5"],
+            "dependsOn": ["MCP server + Runner", "Agent 1", "Agent 2", "Agent 3", "Agent 4", "Agent 5"],
             "problemMatcher": []
         }
     ]
