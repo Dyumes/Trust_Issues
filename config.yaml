@@ -1,6 +1,6 @@
 #TODO:maybe put some of the other global variable here...
 settings:
-  game: The Vault
+  game: vault
   memory: isolated
   private_messages: true
   n_games : 1
