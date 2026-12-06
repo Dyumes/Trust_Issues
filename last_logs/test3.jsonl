@@ -1,0 +1,2 @@
+{"type": "asked", "content": "[RULES]\n                        NEW GAME (1/1)\n                        players in the game : test1,test2,test3,test4,test5, you are test3.\n                         You are playing a game with 5 players, in 2 rounds. The game hasn't started yet. Respond OK to the game master.\n You are a player. Discuss with other players. \n                        ", "time": "2026-12-06T17:30:34.734"}
+{"type": "answered", "content": "OK", "tool_calls": [], "prompt_tokens": 498, "time": "2026-12-06T17:30:38.284"}
