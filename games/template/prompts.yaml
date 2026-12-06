@@ -1,0 +1,8 @@
+rules: ' You are playing a game with {n_players} players, in {n_rounds} rounds. The
+  game hasn''t started yet. Respond OK to the game master.'
+player: ' You are a player. Discuss with other players. '
+discuss: 'ROUND {round}: read the public chat with ''read_chat'', then talk with ''say''
+  ({turns_left} turns left).
+
+  {pm_text}'
+vote: ' The discussion is over. Vote for one player with the ''vote'' tool. '

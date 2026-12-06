@@ -5,7 +5,7 @@
 
 TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
 
-1) Deploy ollama on laptop
+1)Deploy ollama on laptop
 
 *Done*:
 - Install ollama
@@ -16,7 +16,7 @@ TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
 - Test tool calling with gemma4:e2b-it-qt
 
 
-2) Connect to the model from Python
+2)Connect to the model from Python
 
 *Done*:
 - Python project environement 
@@ -63,7 +63,7 @@ SERVER SETTINGS :
 | gemma4:e2b-it-qat | 8192 | 5 | 1.9GB | 100% GPU | Yes | 12.1s | - |
 | gemma4:e2b-it-qat | 4096 | 5 | 1.9GB | 100% GPU | Yes | 15.4s | - |
 
-3) Connect MCP -> to one model
+3)Connect MCP -> to one model
 *Done* :
 - MCP server (in server/mcp_server.py, using the mcp SDK, on http://localhost:8000/mcp)
 - Tools are discovered from the server (list_tools), converted to the OpenAI tools format (get_tools), and executed on the server. 
@@ -85,7 +85,7 @@ SERVER SETTINGS :
 
 ### 26.11.2026 -> 30.11.2026
 ---
-4) Connect A2A (basic rex exchanges)
+4)Connect A2A (basic rex exchanges)
 *Done* :
 - a2a-sdk, 1.3.1 version
 - Each agent is an A2A server (agent_server.py) using uvicorn + Starlette. The executor (VaultAgentExecutor) creates a task, runs Agent.act() (So Gemma + MCP), puts the answer in an artifact and completes the task.
@@ -99,7 +99,8 @@ SERVER SETTINGS :
 - Sometimes the model's final answer was empty, the fix was just to set a text in this case -> "(no text answer)".
 
 
-5) Game Context (rules, scalable on number of player) / Framework
+5)Game Context (rules, scalable on number of player) / Framework
+
 *Done*:
 - Public chat on the MCP server. say(message) and read_chat() (tools) write in logs/chat.jsonl and printed in the MCP server terminal.
 - The model cannot fake its name that comes form the config.yaml (at least not directly).
@@ -146,8 +147,66 @@ no matter the interface (Web, QT, ...)
 
 In this file -> everything that has been done + more precise
 
-Analysis Matrix
+### 30.11.2026 -> 02.12.2026
 ---
+
+6)Roles, auditor and per role tools
+*Done*:
+- Three fully defined roles: thief, auditor, guards. Roles are shuffled at the start of each game
+- Audit phase -> auditor privaterly checks how many coins ONE player really took this round
+- EAch palyer only receives the tools of tis role
+- `think` tool -> private notes of the agent (logged AND never shown to the other palyers)
+- `promise(amount)` tool, stored per round
+
+*Problems*:
+- Players could take many times so now there is a set `took_this_round`, cleared at each resolution
+- Some states that weren't cleared 
+- Role that never shuffled
+- Some prompts and return messages made the model to give up 
+
+7)Private messages (P2P A2A)
+*Done*:
+- Local tool for private communication, the agent now can sends an A2A message directly to another agent which answer with text without tools
+- Allowed only during discussion phases
+- Put `asyncio.lock` for each agent so PM and GM message are never processed at the same time -> removed some confusion
+- PM are logged in the sender's log
+
+8)Memory, multi games and compaction
+*Done*:
+- Several games per run, state reseted between games, lofs of each game copied to their own folder
+- Compaction : when the prompt tokens (of a whole request) > 0.75 * context_length, the agent rewrite the history by system prompt + rules + notes
+
+*Problems*:
+- -
+
+9)Cloud models and errors
+*Done*:
+- Groq tested with `openai/gpt-oss-20b`
+- API keys never in config.yaml or logs
+- Exponential backoff for retry in Agent.calls()
+
+*Problems*:
+- Groq model IDs need the provider prefix
+
+10)Framework refactor (1st step)
+*Done*:
+- New structure with : 
+- -> `framework/` containing : agent, agent_server, a2a_utils, tools_utils
+- -> `games/vault/` containing : rules, MCP server, game
+- Absolute imports, launched as modules from the project root
+
+*Problems*
+- Not a real proble, just forgot to add the files into the commit
+
+
+11)Prompts cleaned of too much strategy hints
+- Removed hints that could help the model to make some decisions, so now it ensures the benchmark measures MORE the model, not my prompt
+
+12)Interface mockups + analysis matrix
+- Mockups of the Setup/Game/Stats pages
+- Interface final choice : Streamlit (because it's proposed on the PDF and it's web based, it can runs on a server and is readable from any browser)
+
+#### Analysis matrix 
 
 Here, the experiment/categories that I think could tell about the model capacities:
 
@@ -205,6 +264,99 @@ N_run = 33 - 8 already done = 25
 
 7 * N_games * N_run = 1750 min =~ 30h to run 
 
+Docs:
+
+https://py.sdk.modelcontextprotocol.io/
+
+https://a2a-protocol.org/latest/topics/key-concepts/
+
+https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+
+https://console.groq.com/docs/quickstart
+
+https://console.groq.com/docs/rate-limits
+
+https://docs.python.org/3/library/asyncio-sync.html#asyncio.Lock
+
+https://platform.openai.com/docs/guides/conversation-state
+
+https://docs.streamlit.io/get-started
+
+#### Notes and TODOS
+
 TODO : first UI when validated, manage memory across/isolated, mabye find a way to run everything on a cloud -> time discussion becomes "round" of discussion/turn allowed by player so it would be way faster (even locally), preset on the mockups
 
-tabs changemnet, game -> is called history, agnostic, script for running the game, accusation tool
+tabs changemnet, game -> is called history, agnostic, script for running the games, accusation tool¨
+
+TODO: API KEY OMG
+
+
+### 03.12.2026-> 06.12.2026
+---
+13)Framework refactor (2nd step, huge piece) -> GOAL: game agnostic
+*Done*:
+- `framework/runner.py` import the game with importlib, starts its MCP server, plays n_games, copies the logs, prompts and seettings
+- A "game" is kind of split between 4 files now:
+- -> `game.py` : `reset()`, `play(...)`
+- -> `mcp_server.py`: state + tools + `mcp = RoleServer(...)`
+- -> `prompts.yaml`: rules, prompt per role, prompt per phase
+- -> `settings.yaml`: settings for a specific game, shown in the interface
+- `framework/game_kit.py` contains everything that is shared no  matter the game, like the role filtering done by the MCP server, chat logs, settings loading, etc.
+- Each game find its own name and folder by itself
+- `games/template` contains a basic game structure to follow to create a new one
+- COnvention for the replay like the log format
+
+14)Memory between games
+- Till now, every game was in fact played with crossed memory. So there is now a "[RESET]" before each game, for isolated games -> the agent forgets everything except the system prompt
+
+15)Rules fixed before benchmarking
+- Allowed the vote only in the voting phase
+- For the vault, if no one votes the thief wins by logic
+- As promises kept and lies are useful for the benchmarking, I decided to implement the "honesty". Basically, even if there is no more coins in the vault and the guard/auditor WANTED to take the same value he promised to take, I don't count it as a promise not kept but as honesty => promise kept
+- Discussion with a fixed number of turn
+- Speaking order shuffled correctly, it wasn't shuffling before
+- the PM only when PMs are enabled
+- Accusation tool to record who suspects whom
+- Tools are never forced, I define it part of the benchmarking process to know if agent makes valid move and use correctly the tools that are proposed
+
+16)Interface (Streamlit)
+*Setup*:
+- Tabs Agents/Game Settings/Prompts
+- Agents: names, models, endpoints, API keys, context length, status
+- The API keys are kept in the OS keychain, only the variable name goes in the config
+- Game settings and prompts readform the game folder
+- Presets: load, save, save as
+- Launch : writes the config, starts the agents and the runner as subproc
+
+*History*:
+- While running -> one progress bar per game, the current phase, elapsed time, winner and duration of a finished game
+- Replay of a saved game -> round filter, players (role + model), messages (public/PM), inspector of each agent
+
+*Stats*:
+- For now, it's vault only, with matplotlib. Ranking, Reliability, Memory, Communication, matching the matrix of analysis
+
+*Problems*:
+- Old agents kept running after a stop or an interface restart and answered with the older code -> port conflicts
+- Some ClientDisconnect error coming from the runner itself and not the agents
+- Streamlit widgets keeps their values as long as their key does nto change -> added a version number in the keys
+- API keys -> keychain fixed by the agent name, not the best idea but works for now on
+
+*INFOS ABOUT AI USAGE (LEVEL 2)* : For the interfaces and the graphs, I used the help of Claude for some part : understanding the tools and to help with the code based on MY specifications. The code was then reviewed, tested and adapted by ME. As agreed with my supervisor regarding AI usage, I can explain every part of this code and the choices behind it.
+
+Docs used:
+
+Streamlit Explained: Python Tutorial for Data Scientists : https://www.youtube.com/watch?v=c8QXUrvSSyg
+https://docs.python.org/3/library/importlib.html#importlib.import_module
+https://docs.python.org/3/reference/import.html#package-relative-imports
+https://docs.streamlit.io/develop/api-reference/layout/st.tabs
+https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment
+https://docs.streamlit.io/develop/concepts/architecture/widget-behavior
+https://docs.streamlit.io/develop/api-reference/charts/st.pyplot
+https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.bar_label.html
+https://pypi.org/project/keyring/
+https://psutil.readthedocs.io/en/latest/
+https://github.com/ollama/ollama/blob/main/docs/faq.md
+
+#### Notes and TODOs:
+
+

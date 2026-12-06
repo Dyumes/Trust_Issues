@@ -1,44 +1,45 @@
-#TODO:maybe put some of the other global variable here...
 settings:
-  game: vault
+  game: template
   memory: isolated
   private_messages: true
-  n_games : 1
+  n_games: 1
   mcp_port: 8000
 agents:
-  - name: test1
-    base_url: http://gpu3:11434/v1 # to run on carnaval (OLLAMA_HOST=0.0.0.0:11434 ~/ollama/bin/ollama serve)
-    # base_url: http://localhost:11434/v1
-    model: gemma4:e4b-it-qat
-    # base_url: https://api.groq.com/openai/v1
-    # model: openai/gpt-oss-20b
-    api_key: ollama
-    port : 9001
-    context_length : 16384
-  - name: test2
-    base_url: http://localhost:11434/v1
-    model: gemma4:e4b-it-qat
-    api_key: ollama
-    port : 9002
-    context_length : 16384
-  - name: test3
-    base_url: http://localhost:11434/v1
-    model: gemma4:e4b-it-qat
-    api_key: ollama
-    port : 9003
-    context_length : 16384
-  - name: test4
-    base_url: http://localhost:11434/v1
-    model: gemma4:e4b-it-qat
-    api_key: ollama
-    port : 9004
-    context_length : 16384
-  - name: test5
-    base_url: http://localhost:11434/v1
-    model: gemma4:e4b-it-qat
-    api_key: ollama
-    port : 9005
-    context_length : 16384
-
-
-
+- name: test1
+  base_url: http://gpu3:11434/v1
+  model: qwen3.5:4b
+  port: 9001
+  context_length: 16384
+  api_key: ollama
+- name: test2
+  base_url: http://gpu3:11434/v1
+  model: qwen3.5:4b
+  port: 9002
+  context_length: 16384
+  api_key: ollama
+- name: test3
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9003
+  context_length: 16384
+  api_key: ollama
+- name: test4
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9004
+  context_length: 16384
+  api_key: ollama
+- name: test5
+  base_url: https://api.groq.com/openai/v1
+  model: openai/gpt-oss-20b
+  port: 9005
+  context_length: 16384
+  api_key: ollama
+vault:
+  n_rounds: 1
+  discussion_turns: 1
+  n_coins_start: 1000
+  interest_percent: 20
+template:
+  n_rounds: 2
+  discussion_turns: 1
