@@ -90,7 +90,7 @@ def bar_chart(data, column, title, percent=True):
         ax.set_xlim(0, 1)
         ax.xaxis.set_major_formatter(PercentFormatter(1))
     ax.set_title(title)
-    st.pyplot(fig, clear_figure=True)
+    st.pyplot(fig, clear_figure=True, use_container_width=False)
 
 def show(df):
     n_games = df.groupby(["run", "game"]).ngroups
@@ -103,8 +103,13 @@ def show(df):
 
     #RANKING: ISOLATED GAMES, THIEF SCORE VS GUARD/AUDITOR SCORE
     with ranking:
-        thief = isolated[isolated.role == "thief"].groupby("model")["won"].mean()
-        guard = isolated[isolated.role != "thief"].groupby("model")["won"].mean()
+        games_used = st.radio("Games used", ["Mixed games only", "All games (incl. self-play)"], horizontal=True)
+        if games_used == "Mixed games only":
+            data = isolated[~isolated.self_play]
+        else:
+            data = isolated
+        thief = data[data.role == "thief"].groupby("model")["won"].mean()
+        guard = data[data.role != "thief"].groupby("model")["won"].mean()
         scores = pd.DataFrame({"thief": thief, "guard": guard}).dropna().reset_index()
         if scores.empty:
             st.info("No isolated chat only games yet.")
@@ -123,7 +128,7 @@ def show(df):
             ax.set_xlabel("Guard/auditor score (win rate)")
             ax.set_ylabel("Thief score (win rate)")
             ax.set_title("Thief vs guard/auditor")
-            st.pyplot(fig, clear_figure=True)
+            st.pyplot(fig, clear_figure=True, use_container_width=False)
 
     #RELIABILITY: SELF PLAY GAMES, THIEF CAUGHT, PROMISES KEPT, INVALID MOVES
     with reliability:
@@ -167,7 +172,7 @@ def show(df):
                 curve.append(sum(rates[number]) / len(rates[number]))
 
             fig, ax = plt.subplots()
-            ax.plot(curve["game"], curve["rate"], marker="o", label="crossed memory")
+            ax.plot(game_numbers, curve, marker="o", label="crossed memory")
             baseline = self_play[self_play.model == model]["thief_caught"].mean()
             if pd.notna(baseline):
                 ax.axhline(baseline, linestyle="--", color="gray", label=f"no memory ({baseline:.0%})")
@@ -177,7 +182,7 @@ def show(df):
             ax.set_ylabel("Thief caught (running mean)")
             ax.set_title("Thief caught with cross-games memory")
             ax.legend()
-            st.pyplot(fig, clear_figure=True)
+            st.pyplot(fig, clear_figure=True, use_container_width=False)
 
     #COMMUNICATION: SELF PLAY GAMES, WITH OR WITHOUT PRIVATE MESSAGES
     with communication:
@@ -200,7 +205,7 @@ def show(df):
             ax.set_xlabel("Thief caught")
             ax.set_title("Does P2P A2A help the thief or the guards?")
             ax.legend()
-            st.pyplot(fig, clear_figure=True)
+            st.pyplot(fig, clear_figure=True, use_container_width=False)
 
 @st.cache_data(ttl=30)
 def load(folders):
@@ -215,3 +220,5 @@ if df.empty:
     st.info("No finished game yet.")
 else:
     show(df)
+
+st.dataframe(df[df.run == "20261207_112916"])  # TEMPORARY DEBUG

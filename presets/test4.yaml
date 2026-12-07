@@ -10,7 +10,7 @@ agents:
   model: qwen3.5:4b
   port: 9001
   context_length: 16384
-  api_key: ollama
+  api_key_env: TEST1_API_KEY
 - name: test2
   base_url: http://gpu3:11434/v1
   model: qwen3.5:4b
@@ -35,3 +35,8 @@ agents:
   port: 9005
   context_length: 16384
   api_key_env: GROQ_API_KEY
+vault:  
+  n_rounds: 1
+  discussion_turns: 1
+  n_coins_start: 1000
+  interest_percent: 20

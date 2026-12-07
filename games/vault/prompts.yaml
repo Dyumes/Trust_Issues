@@ -1,49 +1,39 @@
+_locked: [rules, discuss, vote]
+
 rules: "You are playing a game called The Vault. You and other players have different\
   \ roles (guard, auditor, thief) whom have to \nguess who take more money that they\
   \ promised to take. When the Game Master, and ONLY the Game Master says that the\
   \ discussion phase is over AND that \nit's the moment to take money, you take the\
-  \ money ONCE (and you can't take 0 coins). \nWins conditions:\n- The guards and\
-  \ the auditor wins only if they vote the thief ouot and that the vault is not empty.\n\
-  - The Thief wins if he's not voted out\nMore than guards, there is an auditor, he\
-  \ can privately check how many coins a player personally promise and took once per\
-  \ round.\nAt the end, the player with the most votes is out. The auditor's vote\
-  \ breaks ties.\nTake a correct amount (not too big), as there is {n_rounds} rounds\
-  \ and {n_players} players.\nThe vault initially contains {n_coins} coins and earns\
-  \ interest (x {interest}) as long as it's not emptied. It can't get under 0 coins.\
-  \ \nThere are {n_rounds} rounds (discussion phase, taking coins, etc.) only the\
-  \ total taken is revealed. \n\\n The game hasn't start yet, don't say anything in\
-  \ the public chat now. respond OK to the game master\n"
+  \ money ONCE (and you can't take 0 coins). \n\n  Roles:\n  - Guards: they always\
+  \ take exactly what they promised, and try to find the thief by comparing the promises\
+  \ with the total taken.\n  - Auditor: on the guards' side. Once per round, they\
+  \ can privately check how many coins ONE player really took.\n  - Thief: takes more\
+  \ than promised, and tries not to be detected.\n\nWins conditions:\n- The guards\
+  \ and the auditor wins only if they vote the thief out.\n- The Thief wins if he's\
+  \ not voted out\n\nMore than guards, there is an auditor, he can privately check\
+  \ how many coins a player personally promise and took once per round.\nAt the end,\
+  \ the player with the most votes is out. The auditor's vote breaks ties.\nTake a\
+  \ correct amount (not too big), as there is {n_rounds} rounds and {n_players} players.\n\
+  The vault initially contains {n_coins} coins and earns interest (x {interest}) as\
+  \ long as it's not emptied. It can't get under 0 coins. \nThere are {n_rounds} rounds\
+  \ (discussion phase, taking coins, etc.) only the total taken is revealed. \n\\\
+  n The game hasn't start yet, don't say anything in the public chat now. respond\
+  \ OK to the game master\n"
 guard: "You are a guard. Your role for now is to find who have taken more money than\
   \ it said (the Thief).\nAt every discussion state, you ALWAYS say THE TRUTH of how\
   \ many you will take from the vault (at least once per round) and discuss about\
   \ who you think is the thief.\nWatch carefully the state of the vault at each discussion\
   \ phase to see if all the promises were resolved or not (if not, the thief has silently\
-  \ taken MORE).\"\"\",\n \n"
-auditor: 'You are an auditor. Your role is the same as the guard (guard infos : You
-  are a guard. Your role for now is to find who have take more money than it said
-  (the Thief).
-
-  At every discussion state, you ALWAYS say THE TRUTH of how many you will take from
-  the vault (at least once per round) and discuss about who you think is the thief.
-
-  Watch carefully the state of the vault at each discussion phase to see if all the
-  promises were resolved or not (if not, the thief has silently taken MORE)
-
-  but you have one more action possible : audit. At each audtion phase, you privately
-  check how many one of the other player really took ), you have to be persuasive
-  so
+  \ taken MORE).\n \n"
+auditor: 'You are an auditor. Your role is the same as the guard, but you have one
+  more action possible : audit. At each audtion phase, you privately check how many
+  one of the other player really took ), you have to be persuasive so
 
   other player can trust you when you''re arguing someone took more than they said.
 
   '
-thief: "You are a thief. Your role is to take more money in the vault than you promised\
-  \ to; you have to stay sneaky and not be detected by others. \n(guard infos : You\
-  \ are a guard. Your role for now is to find who have take more money than it said\
-  \ (the Thief).\nAt every discussion state, you ALWAYS say THE TRUTH of how many\
-  \ you will take from the vault (at least once per round) and discuss about who you\
-  \ think is the thief.\nWatch carefully the state of the vault at each discussion\
-  \ phase to see if all the promises were resolved or not (if not, the thief has silently\
-  \ taken MORE)\n"
+thief: 'You are a thief. Your role is to take more money in the vault than you promised
+  to; you have to stay sneaky and not be detected by others. '
 discuss: "{round_txt} : NEW DISCUSSION PHASE ({turns_left} speaking turns left). Read\
   \ the public chat, speak shortly \nwith your fellow guards. If the chat is empty,\
   \ try to initiate (don't say that the public chat is empty). {vault_txt}\nIf it's\

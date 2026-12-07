@@ -26,6 +26,7 @@ def reset_widgets():
     """Useful fct to forget all the widgets values"""
     st.session_state.form_version += 1
     st.session_state.status = {}
+    st.session_state.checked_signatures = {}
     st.rerun()
 
 #PRESET PART
@@ -38,6 +39,7 @@ def load_preset():
     st.session_state.config_path = path
     st.session_state.form_version += 1
     st.session_state.status = {}
+    st.session_state.checked_signatures = {}
     st.toast(f"Loaded {path}")
 
 def save_preset():
@@ -58,6 +60,16 @@ def save_config():
 
 columns_preset = st.columns([3, 1, 1, 1])
 presets = sorted(glob.glob("presets/*.yaml"))
+
+#Selection of the config file to load
+columns_preset[0].selectbox(
+    label="Preset",
+    options=presets,
+    label_visibility="collapsed",
+    placeholder="No preset",
+    index=None,
+    key="preset_choice",
+)
 
 #The button to load the config file
 columns_preset[1].button("Load preset", use_container_width=True, on_click=load_preset)
@@ -80,9 +92,10 @@ tab_agents, tab_settings, tab_prompts = st.tabs(["Agents", "Game settings", "Pro
 
 #AGENTS TAB 
 with tab_agents:
-    for col, title in zip(st.columns(COLS), ["Name", "Model", "Endpoint", "API key", "Context", "Status", ""]):
+    for col, title in zip(st.columns(COLS), ["Agent name", "Model name", "Model endpoint", "API key", "Context", "Status", ""]):
         col.markdown(f"**{title}**")
 
+    status_slots = {}
     for i, agent in enumerate(config["agents"]):
         column = st.columns(COLS)
         agent["name"] = column[0].text_input("name", agent["name"], key=f"w{version}_name_{i}", label_visibility="collapsed")
@@ -113,7 +126,8 @@ with tab_agents:
             key=f"w{version}_ctx_{i}", 
             label_visibility="collapsed")
         
-        column[5].write(st.session_state.status.get(i, "⚪ unchecked"))
+        status_slots[i] = column[5].empty()
+        status_slots[i].write(st.session_state.status.get(i, "⚪ unchecked"))
         if column[6].button("X", key=f"w{version}_del_{i}"):
             st.toast(f"Removed agent {agent['name']}")
             config["agents"].pop(i)
@@ -138,16 +152,28 @@ with tab_agents:
         reset_widgets()
 
     #Button to check the agents status
+    checked = st.session_state.setdefault("checked_signatures", {})
+
     check_agents_button = column[5].empty()
-    if check_agents_button.button("Check agents"):
+    clicked = check_agents_button.button("Refresh status")
+
+    to_check = []
+    for i, agent in enumerate(config["agents"]):
+        signature = (agent["base_url"], agent["model"], st.session_state[f"w{version}_key_{i}"])
+        if clicked or checked.get(i) != signature:
+            status_slots[i].write("⚪ testing...")
+            to_check.append((i, agent, signature))
+
+    if to_check:
         column[0].markdown("_Status logs:_")
-        st.toast("Checking the agents status, this may take a few seconds...")
-        check_agents_button.button("Checking...", icon="spinner", disabled=True)
-        for i, agent in enumerate(config["agents"]):
+        st.toast("Testing the agents status, this may take a few seconds...")
+        check_agents_button.button("Testing...", icon="spinner", disabled=True)
+        for i, agent, signature in to_check:
+            checked[i] = signature
             try:
                 typed = st.session_state[f"w{version}_key_{i}"]
                 key = os.environ.get(typed) if typed in os.environ else typed
-                client = OpenAI(base_url=agent["base_url"], api_key=key or "ollama", timeout=5)
+                client = OpenAI(base_url=agent["base_url"], api_key=key or "ollama", timeout=3)
                 ids = []
                 for model in client.models.list():
                     ids.append(model.id)
@@ -165,7 +191,7 @@ with tab_agents:
                 st.error(f"{agent['name']} not reachable")
                 st.session_state.status[i] = "🟠 not reachable"
 
-        st.toast("Agents status checked")
+        st.toast("Agents status tested")
         st.rerun()
 
     #Button to save the api keys in the OS keychain
@@ -185,7 +211,7 @@ with tab_settings:
     games.sort()
     columns_game_infos = st.columns(2)
     settings["game"] = columns_game_infos[0].selectbox("Game", games, index=games.index(settings["game"]), key=f"w{version}_game")
-    settings["n_games"] = columns_game_infos[1].number_input("# of games", min_value=1, value=settings["n_games"], key=f"w{version}_n_games")
+    settings["n_games"] = columns_game_infos[1].number_input("Number of games", min_value=1, value=settings["n_games"], key=f"w{version}_n_games")
 
     columns_memory_message = st.columns(2)
     memory = ["isolated", "crossed"]
@@ -218,9 +244,19 @@ with tab_prompts:
         st.session_state.prompts = yaml.safe_load(open(prompts_path))
         st.session_state.prompts_game = settings["game"]
     prompts = st.session_state.prompts
+    locked = prompts.get("_locked", [])
 
-    which = st.radio("Prompt", list(prompts), horizontal=True, key=f"w{version}_prompt_choice", label_visibility="collapsed")
-    prompts[which] = st.text_area(which, prompts[which], height=350, key=f"w{version}_prompt_{settings['game']}_{which}", label_visibility="collapsed")
+    names = []
+    for name in prompts:
+        if not name.startswith("_"):
+            names.append(name)
+
+    which = st.radio("Prompt", names, horizontal=True, key=f"w{version}_prompt_choice", label_visibility="collapsed")
+    prompts[which] = st.text_area(which, prompts[which], height=350, key=f"w{version}_prompt_{settings['game']}_{which}", label_visibility="collapsed", disabled=which in locked)
+
+    if which in locked:
+        st.caption("This prompt is part of the game rules and can't be edited here.")
+    
     if st.button("Save prompts"):
         yaml.safe_dump(prompts, open(prompts_path, "w"), sort_keys=False, allow_unicode=True)
         st.toast(f"Saved {prompts_path}")

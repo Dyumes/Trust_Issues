@@ -162,7 +162,7 @@ async def voting_phase():
                 if roles[player] == "auditor" and player in votes[l]:
                     voted_out = (l, leader[l])
 
-    if roles[voted_out[0]] == "thief" and vault["coins"] > 0:
+    if roles[voted_out[0]] == "thief":# and vault["coins"] > 0:
         who_win = "guards/auditor"
     else:
         who_win = "thief"

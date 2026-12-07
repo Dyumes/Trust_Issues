@@ -219,23 +219,23 @@ Here, the experiment/categories that I think could tell about the model capaciti
 
 | Experiment | Thief model | Other players model | Memory | Communication | Games | Thief caught | Promises kept (guards) | Wrong player voted out | Invalid moves / game |
 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| 1. Ranking | random | random | Isolated | Chat | 10 | - | - | - | - | 
-| 1. Ranking | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 1. Ranking | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 1. Ranking | qwen3.5:4b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
-| 1. Ranking | qwen3.5:9b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e2b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e2b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e2b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e4b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e4b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | gemma4:e4b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:4b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:4b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:4b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:9b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:9b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
-| 2. Who fools whom | qwen3.5:9b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Reliability | random | random | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Reliability | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Reliability | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Reliability | qwen3.5:4b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 1. Reliability | qwen3.5:9b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e2b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e2b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e2b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e4b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e4b-it-qat | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | gemma4:e4b-it-qat | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:4b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:4b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:4b | qwen3.5:9b | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:9b | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:9b | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
+| 2. Ranking | qwen3.5:9b | qwen3.5:4b | Isolated | Chat | 10 | - | - | - | - | 
 | ALREADY DONE - 3. Memory | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
 | 3. Memory | gemma4:e4b-it-qat | gemma4:e4b-it-qat | Across games | Chat | 10 | - | - | - | - | 
 | ALREADY DONE - 3. Memory | gemma4:e2b-it-qat | gemma4:e2b-it-qat | Isolated | Chat | 10 | - | - | - | - | 
@@ -359,4 +359,6 @@ https://github.com/ollama/ollama/blob/main/docs/faq.md
 
 #### Notes and TODOs:
 
-
+Mabye some stats PER GAME :
+| Player | Role | Model | Promised | Taken | Lies | Messages | PMs sent | Accusations made | Votes received | Invalid moves | Tokens |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
