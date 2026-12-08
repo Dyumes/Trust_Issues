@@ -73,6 +73,25 @@ h1, h2, h3 {
     margin: 0;
 }
 
+.ti-intro {
+    border-left: 3px solid #E5575B;
+    padding: 0.2rem 0 0.2rem 0.9rem;
+    margin: 0.6rem 0 1rem;
+}
+
+.ti-intro b {
+    display: block;
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+}
+
+.ti-intro small {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
 /*FOR THE FEED OF MESSAGES*/
 .st-key-feed_head {
     border-top: 3px solid currentColor;
@@ -136,4 +155,8 @@ h1, h2, h3 {
 .ti-stat .l {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.75rem;
+}
+
+.ti-stats.ti-wide .ti-stat {
+    flex: 1;
 }

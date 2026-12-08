@@ -367,15 +367,17 @@ on the same page than the resume of a game
 
 - real homepage to explain how it works and so on
 - info bubble for each parts
-- use the entire space properly
-- prettier pages
 - the number of agents need to be coherent with what the game excpect
-- game settings -> communication something else like public chat is already checked in a box but we can check +private chat too
 - Best names for the settings and prettier
-- maybe separate prompts into two categories, the game ones and the framework one idk
-- On the history, best visual and representation, players next to message and add a selected circle to show the message of the player and so remove the inspector, maybe the received message are not that important to show. Better usage of the space
 
 - The entire stats page 
 
 - responsivness
-- pas l'air d'utiliser les messages privés ?
+- can't run another game if one's running
+
+- info of what represents the benchark
+- try another lib than matplotlib, maybe check altair ?
+
+- hide the feed and the players when switching pages
+-fix temperature 
+- does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?

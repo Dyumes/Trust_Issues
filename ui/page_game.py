@@ -192,7 +192,7 @@ def show_replay():
         if line["player"] == "GAME MASTER" and line["message"].startswith("VOTES :"):
             votes = ast.literal_eval(line["message"].split(":", 1)[1].strip())
 
-    extra = game_stats(game_settings.get("game", ""), round_chat, round_logs)
+    extra = game_stats(game_settings.get("game", ""),round_logs)
     rows = []
     for agent in agents:
         name = agent["name"]

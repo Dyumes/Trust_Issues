@@ -18,7 +18,7 @@ CONTEXTS = [4096, 8192, 16384, 32768]
 st.header("Setup", anchor=False)
 
 if "config" not in st.session_state:
-    st.session_state.config = yaml.safe_load(open("presets/EXAMPLE.yaml"))
+    st.session_state.config = yaml.safe_load(open("config.yaml"))
     st.session_state.config_path = "config.yaml"
     st.session_state.status = {}
 
@@ -336,7 +336,7 @@ with side:
                 if typed and typed not in os.environ: 
                     env[f"{agent['name'].upper()}_API_KEY"] = typed
 
-            yaml.safe_dump(config, open("presets/EXAMPLE.yaml", "w"), sort_keys=False)
+            yaml.safe_dump(config, open("config.yaml", "w"), sort_keys=False)
             yaml.safe_dump(prompts, open(prompts_path, "w"), sort_keys=False, allow_unicode=True)
             
             with open("run_status.json", "w") as f:

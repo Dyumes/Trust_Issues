@@ -19,3 +19,7 @@ def section(title, subtitle="", rule=True):
     """Thick rules, big title, small subtitle"""    
     css = "ti-section" if rule else "ti-section ti-no-rule"
     st.html(f"<div class='{css}'><b>{title}</b><small>{subtitle}</small></div>")
+
+def intro(question, details=""):
+    """Big question of a tab, small details under it"""
+    st.html(f"<div class='ti-intro'><b>{question}</b><small>{details}</small></div>")

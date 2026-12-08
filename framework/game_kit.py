@@ -10,7 +10,10 @@ THINK_REMINDER = "Before continuing, write ONE REALLY SHORT sentence with what y
 config = yaml.safe_load(open("config.yaml"))
 PM_TEXT = ""
 if config["settings"].get("private_messages"):
-    PM_TEXT = "You can privately send messages (max 2) to other players, only you two will see the message."
+    PM_TEXT = """
+    PRIVATE MESSAGES: BEFORE speaking in the public chat (speaking ends your turn), you can use the private message tool
+    to send a message to ONE player (max 2 per turn). Only you and this player will see it.
+    Use it to share something you don't want everyone to know, to build trust with someone, or to ask a question discretly."""
 
 def load_settings(here, game):
     """Defaults of the game (settings.yaml), overwritten by the UI"""

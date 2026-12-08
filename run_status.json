@@ -1,1 +1,1 @@
-{"state": "stopped", "n_games": 1, "game": 0, "results": [], "durations": [], "step": 0, "n_steps": 1, "phase": "starting agents"}
+{"state": "done", "n_games": 1, "game": 0, "results": ["guards/auditor win"], "durations": [172.99855303764343], "step": 3, "n_steps": 4, "phase": "voting phase", "game_start": 1796748992.174886}
