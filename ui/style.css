@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/*GLOBAL*/
+html, body, [data-testid="stAppViewContainer"], button, input, textarea, select {
+    font-family: 'Archivo', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Archivo Black', sans-serif !important;
+}
+
+[data-testid="stCaptionContainer"], code {
+    font-family: 'IBM Plex Mono', monospace !important;
+}
+
+[data-testid="stMainBlockContainer"], .block-container {
+    max-width: none;
+    padding: 4.5rem 2.5rem 2rem 2.5rem;
+}
+
+.ti-red {
+    color: #E5575B;
+}
+
+/*HEADER*/
+.ti-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid currentColor;
+    padding-bottom: .8rem;
+}
+
+.ti-top-right {
+    text-align: right;
+}
+
+.ti-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+}
+
+.ti-logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1.15;
+    margin: 0.25rem 0;
+}
+
+/*SECTIONS*/
+.ti-section {
+    border-top: 3px solid currentColor;
+    padding-top: 0.45rem;
+    margin: 0.6rem 0 0.4rem;
+}
+
+.ti-section b {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.ti-section small {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: #6B655A;
+    margin-left: 0.6rem;
+}
+
+/*TABS*/
+[data-testid="stTab"] p {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/*WIDGET*/
+[data-testid="stWidgetLabel"] p, .ti-label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ti-label {
+    margin-bottom: .25rem;
+}
+
+[data-testid="stRadioOption"] > div > div:first-child {
+    transform: scale(1);
+}
+
+[data-testid="stRadioOption"] [data-testid="stMarkdownContainer"] p {
+    font-size: 1rem;
+}
+
+/*PROMPT LIST*/
+[class*="prompt_choice"] [role="radiogroup"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .4rem 1rem;
+}
+
+/*NUMBERS ON THE RUN PANNEL*/
+.ti-stats {
+    display: flex;
+    margin: 0.2rem 0 0.6rem;
+}
+
+.ti-stat {
+    padding: 0 1.1rem;
+    border-left: 2px solid currentColor;
+}
+
+.ti-stat:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.ti-stat .v {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1.1;
+}
+
+.ti-stat .l {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+}

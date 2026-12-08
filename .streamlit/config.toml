@@ -1,0 +1,19 @@
+[theme]
+primaryColor = "#E5575B"
+baseRadius = "none"
+showWidgetBorder = true
+baseFontSize = 19
+
+#KINDA CORRESPOND TO THE PDF IMAGE
+
+[theme.light]
+backgroundColor = "#ECE7DC"
+secondaryBackgroundColor = "#E2DBCB"
+textColor = "#161616"
+borderColor = "#161616"
+
+[theme.dark]
+backgroundColor = "#141414"
+secondaryBackgroundColor = "#1E1E1E"
+textColor = "#E8E8E8"
+borderColor = "#3A3A3A"

@@ -1,5 +1,7 @@
-_locked: [rules, discuss, vote]
-
+_locked:
+- rules
+- discuss
+- vote
 rules: "You are playing a game called The Vault. You and other players have different\
   \ roles (guard, auditor, thief) whom have to \nguess who take more money that they\
   \ promised to take. When the Game Master, and ONLY the Game Master says that the\
