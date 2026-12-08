@@ -377,3 +377,5 @@ on the same page than the resume of a game
 
 - The entire stats page 
 
+- responsivness
+- pas l'air d'utiliser les messages privés ?

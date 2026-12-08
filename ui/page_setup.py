@@ -9,6 +9,7 @@ import psutil
 import streamlit as st
 import yaml
 from openai import AuthenticationError, OpenAI
+from utils import section
 
 KEYRING = "trust-issues"
 COLS = [1.2, 2, 2.5, 2, 1.2, 1.5, 0.4] #Choose completely arbitrary, looks good
@@ -83,10 +84,6 @@ def save_config():
     path = st.session_state.config_path
     yaml.safe_dump(st.session_state.config, open(path, "w"), sort_keys=False)
     st.toast(f"Saved {path}")
-
-def section(title, subtitle=""):
-    """Thick rules, big title, small subtitle"""    
-    st.html(f"<div class='ti-section'><b>{title}</b><small>{subtitle}</small></div>")
 
 #KILL ALL THE PTROCESS (AGENTS + RUNNER)
 def stop_all():

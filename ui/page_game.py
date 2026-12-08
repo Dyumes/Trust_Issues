@@ -1,12 +1,25 @@
+import ast
 import glob
+import importlib.util
 import json
+import os
 import time
 
 import streamlit as st
+import streamlit.components.v1 as components
 import yaml
-from utils import game_label, read_jsonl
+from utils import game_label, read_jsonl, section
 
-st.header("Games")
+st.header("History", anchor=False)
+
+ROLE_COLORS = ["blue", "orange", "violet", "green", "red", "gray"] #ONE COLOR PER ROLE, IN ORDER OF APPEARANCE (GAME AGNOSTIC)
+HIDDEN_TOOLS = ["say", "private_message"] #ALREADY SHOWN AS MESSAGES -> NOT REPEATED AS ACTIONS
+AVATARS = {
+    "game master": ":material/gavel:",
+    "public": ":material/smart_toy:",
+    "private": ":material/lock:",
+    "action": ":material/bolt:",
+}
 
 def read_status():
     """Read the run_status.json and return a dict with the current status of the running games"""
@@ -22,6 +35,21 @@ def duration(seconds):
     minutes = seconds// 60
     seconds = seconds % 60
     return f"{minutes}:{seconds:02d}"
+
+#TO SHOW THE PLAYER LIST AND MESSAGES 
+def toggle_feed():
+    st.session_state.show_feed = not st.session_state.get("show_feed", False)
+    st.session_state.scroll_feed = st.session_state.show_feed #JUST FOR SCROLLING TO THE BOTTOM WHEN OPENING THE FEED
+
+#GAME SPECIFIC COLOMNS
+def game_stats(game, chat, logs):
+    path = f"games/{game}/stats.py"
+    if not os.path.exists(path):
+        return {}
+    spec = importlib.util.spec_from_file_location(f"{game}_stats", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.extra_stats(chat, logs)
 
 #RUNNING PROGRESS
 @st.fragment(run_every=1)
@@ -59,17 +87,22 @@ def show_replay():
         st.info("No saved game yet. Launch one from Setup.")
         return
 
-    folder = st.selectbox("Game", folders, label_visibility="collapsed", format_func=game_label)
+    #TOP -> GAME SELECTION, ROUNDS AND INFOS ON THE LEFT, NUMBERS ON THE RIGHT
+    top = st.container(border=True)
+    info, numbers = top.columns([2, 3], gap="large", vertical_alignment="center")
+    folder = info.selectbox("Game", folders, label_visibility="collapsed", format_func=game_label)
 
     chat = read_jsonl(f"{folder}/chat.jsonl")
-    agents = yaml.safe_load(open(f"{folder}/config.yaml"))["agents"]
+    game_config = yaml.safe_load(open(f"{folder}/config.yaml"))
+    agents = game_config["agents"]
     logs = {}
     for agent in agents:
         logs[agent["name"]] = read_jsonl(f"{folder}/{agent['name']}.jsonl")
 
-    #ROLES AND ROUNDS STARTS
+    #ROLES AND ROUNDS STARTS (+ WINNER)
     roles = {}
     starts = []  #(label, time) for each round start
+    winner = "-"
     for line in chat:
         if line["player"] == "GAME MASTER":
             if " IS : " in line["message"]:
@@ -77,88 +110,176 @@ def show_replay():
                 roles[name] = role.strip()
             if line["message"].startswith("ROUND "):
                 starts.append((line["message"].split(" :")[0], line["time"]))
+            if "WINS" in line["message"]:
+                winner = line["message"].replace("WINS", "").strip()
 
-    left, middle, right = st.columns([1, 2, 2])
+    role_color = {}
+    for role in roles.values():
+        if role not in role_color:
+            role_color[role] = ROLE_COLORS[len(role_color) % len(ROLE_COLORS)]
 
-    #LEFT -> ROUND + PLAYER SELECTION
+    def badge(name):
+        """Colored role badge of a player, empty for the game master"""
+        role = roles.get(name)
+        return f":{role_color[role]}-badge[{role}]" if role else ""
+
+    #ROUND SELECTION
     labels = ["All rounds"]
     for label, _ in starts:
         labels.append(label)
-    chosen = left.selectbox("Round", labels)
-    if chosen == "All rounds":
-        t_start, t_end = "0000", "9999" # will be ok till 9999-12-31T23:59:59.999Z 
+    chosen = info.segmented_control("Round", labels, default="All rounds", label_visibility="collapsed", key=f"round_{folder}")
+    if chosen is None or chosen == "All rounds": #NONE = BUTTON CLICKED AGAIN TO UNSELECT IT
+        t_start, t_end = "0000", "9999" # will be ok till 9999-12-31T23:59:59.999Z
     else:
         i = labels.index(chosen) - 1
         t_start = starts[i][1]
         t_end = starts[i + 1][1] if i + 1 < len(starts) else "9999"
 
-    names = []
-    models = []
-    for agent in agents:
-        names.append(agent["name"])
-        models.append(agent["model"])
-    selected = left.radio("Players",
-                          names,
-                          format_func=lambda n: f"{n} - {roles.get(n, '?')}",
-                          captions=models)
+    #INFOS OF THIS GAME (FROM ITS SAVED CONFIG)
+    game_settings = game_config.get("settings", {})
+    communication = "chat + PM" if game_settings.get("private_messages") else "chat only"
 
-    #MIDDLE -> CHAT + GM + PRIVATE MESSAGES
-    middle.markdown("**Messages**")
-    kind = middle.radio("Filter", ["All", "Public", "Private"], horizontal=True, label_visibility="collapsed")
-
+    #ALL MESSAGES: (time, who, text, tag, players involved)
     messages = []
     for line in chat:
-        tag = "system" if line["player"] == "GAME MASTER" else "public"
-        messages.append((line["time"], line["player"], line["message"], tag))
+        if line["player"] == "GAME MASTER":
+            messages.append((line["time"], "GAME MASTER", line["message"], "game master", []))
+        else:
+            messages.append((line["time"], line["player"], line["message"], "public", [line["player"]]))
     for name, events in logs.items():
         for event in events:
             if event["type"] == "private_msg":
-                text = f"{event['message']}  \n'-> *{event['answer']}*"
-                messages.append((event["time"], f"{name} -> {event['to']}", text, "private"))
-    messages.sort()
+                text = f"{event['message']}  \n↳ *{event['answer']}*"
+                messages.append((event["time"], f"{name} -> {event['to']}", text, "private", [name, event["to"]]))
+            elif event["type"] == "answered": #WHAT THE AGENT DOES (TOOLS), RECEIVED MESSAGES ARE NOT SHOWN
+                calls = []
+                for call in event["tool_calls"]:
+                    if call["tool"] not in HIDDEN_TOOLS:
+                        calls.append(f"`{call['tool']}` {call['args']}")
+                if calls:
+                    messages.append((event["time"], name, "  \n".join(calls), "action", [name]))
+    messages.sort(key=lambda m: m[0]) #ONLY BY TIME, SAME TIME KEEPS THE LOG ORDER
 
-    box = middle.container(height=600)
-    for time, who, text, tag in messages:
-        if not (t_start <= time < t_end):
-            continue
-        if kind == "Public" and tag != "public":
-            continue
-        if kind == "Private" and tag != "private":
-            continue
-        with box.container(border=True):
-            st.markdown(f"**{who}** `{tag}`  \n{text}")
+    #NUMBERS AND INFOS OF THE GAME (FROM ITS SAVED CONFIG)
+    game_settings = game_config.get("settings", {})
+    communication = "chat + PM" if game_settings.get("private_messages") else "chat"
+    numbers.html(f"""
+    <div class="ti-stats">
+        <div class="ti-stat"><div class="v ti-red">{winner}</div><div class="l">winner</div></div>
+        <div class="ti-stat"><div class="v">{len(agents)}</div><div class="l">players</div></div>
+        <div class="ti-stat"><div class="v">{len(starts)}</div><div class="l">rounds</div></div>
+        <div class="ti-stat"><div class="v">{game_settings.get('memory', '?')}</div><div class="l">memory</div></div>
+        <div class="ti-stat"><div class="v">{communication}</div><div class="l">communication</div></div>
+    </div>
+    """)
 
-    #RIGHT -> INSPECTOR
-    right.markdown(f"**Inspector - {selected}**")
-    box = right.container(height=600)
-    for event in logs[selected]:
-        if not (t_start <= event["time"] < t_end):
-            continue
-        if event["type"] == "asked": #ASKED
-            label, body = "received", event["content"]
-        elif event["type"] == "answered": #ANSWERED
-            calls = []
-            tools_called = []
-            for call in event["tool_calls"]:
-                calls.append(f"{call['tool']} {call['args']}")
-                tools_called.append(call["tool"])
-            if calls:
-                label = "calls " + ", ".join(tools_called)
-            else:
-                label = "answer"
-            body = "\n".join(calls)
-            if event["content"]:
-                body += "\n\n" + event["content"]
-        elif event["type"] == "tool_result": #TOOL RESULT
-            label, body = f"result - {event['tool']}", event["result"]
-        elif event["type"] == "private_msg": #PRIVATE MESSAGE
-            label, body = f"pm -> {event['to']}", f"{event['message']}\n\n↳ {event['answer']}"
-        else:
-            label, body = event["type"], json.dumps(event, indent=2)
+    #STATS TABLE
+    #CHANGE WITH THE ROUND SELECTED
+    round_chat = []
+    for line in chat:
+        if t_start <= line["time"] < t_end:
+            round_chat.append(line)
+    round_logs = {}
+    for name, events in logs.items():
+        round_logs[name] = []
+        for event in events:
+            if t_start <= event["time"] < t_end:
+                round_logs[name].append(event)
 
-        with box.expander(f"{label} - {body[:50]}"):
-            st.text(body)   
+    section("Stats", f"per player - {chosen or 'All rounds'}")
+    votes = {}
+    for line in round_chat:
+        if line["player"] == "GAME MASTER" and line["message"].startswith("VOTES :"):
+            votes = ast.literal_eval(line["message"].split(":", 1)[1].strip())
 
+    extra = game_stats(game_settings.get("game", ""), round_chat, round_logs)
+    rows = []
+    for agent in agents:
+        name = agent["name"]
+        row = {"Player": name, "Role": roles.get(name, "?"), "Model": agent["model"]}
+        row.update(extra.get(name, {}))
+
+        n_messages = 0
+        for line in round_chat:
+            if line["player"] == name:
+                n_messages += 1
+        n_pm = 0
+        invalid = 0
+        tokens = 0
+        for event in round_logs[name]:
+            if event["type"] == "private_msg":
+                n_pm += 1
+            elif event["type"] == "tool_result" and str(event["result"]).startswith("ERROR"):
+                invalid += 1
+            elif event["type"] == "answered":
+                tokens += event.get("prompt_tokens", 0)
+
+        row["Messages"] = n_messages
+        row["PMs sent"] = n_pm
+        row["Votes received"] = len(votes.get(name, []))
+        row["Invalid moves"] = invalid
+        row["Tokens"] = tokens if tokens else "-"
+        rows.append(row)
+    st.dataframe(rows, hide_index=True, use_container_width=True)
+
+    #BUTTON TO SHOW AND HIDE THE FEED
+    opened = st.session_state.get("show_feed", False)
+    _, center,_ = st.columns([2, 1, 2])
+    center.button(
+        "Hide players and messages" if opened else "Show players and messages",
+        icon=":material/expand_less:" if opened else ":material/expand_more:",
+        on_click=toggle_feed, 
+        use_container_width=True
+        )
+    if not opened:
+        return
+    
+    left, middle = st.columns([1, 3], gap="large")
+
+    #LEFT -> PLAYER SELECTION
+    with left:
+        section("Players")
+        options = ["Everyone"]
+        captions = [""]
+        for agent in agents:
+            options.append(agent["name"])
+            captions.append(f"{badge(agent['name'])} {agent['model']}")
+        selected = st.radio("Players", options, captions=captions, label_visibility="collapsed", key=f"player_{folder}")
+
+    #MIDDLE -> CHAT + GM + PRIVATE MESSAGES + ACTIONS IN ONE FEED, FILTERS NEXT TO THE TITLE
+    with middle:
+        with st.container(key="feed_head"): #THE RULE IS ON THIS ROW, NOT ON THE TITLE
+            title, filters = st.columns([1, 2], vertical_alignment="center")
+            with title:
+                section("Feed", "Everyone" if selected == "Everyone" else f"only what {selected} said and did", rule=False)
+            kinds = ["public", "private", "game master", "action"]
+            shown = filters.segmented_control("Show", kinds, selection_mode="multi", default=kinds, label_visibility="collapsed")
+
+        box = st.container(height=750)
+        for time, who, text, tag, involved in messages:
+            if not (t_start <= time < t_end):
+                continue
+            if tag not in shown:
+                continue
+            if selected != "Everyone" and involved and selected not in involved: #GAME MASTER ALWAYS SHOWN
+                continue
+            with box.chat_message(who, avatar=AVATARS[tag]):
+                sender = who.split(" -> ")[0]
+                st.markdown(f"**{who}** {badge(sender)} `{tag}` :gray[{time[11:19]}]  \n{text}")
+
+    #SCROLL TO THE BOTTOOM WHEN OPENING THE FEED
+    if st.session_state.get("scroll_feed"):
+        st.session_state.scroll_feed = False
+        components.html("""
+        <script>
+            setTimeout(function() {
+                var target = window.parent.document.querySelector(".st-key-feed_head");
+                if (target) { 
+                    target.scrollIntoView({behavior: "smooth", block: "start"
+                }); }
+            }, 50);
+        </script>
+        """, height=0)
 status = read_status()
 if status and status["state"] == "running":
     show_progress()

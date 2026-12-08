@@ -67,6 +67,19 @@ h1, h2, h3 {
     margin-left: 0.6rem;
 }
 
+.ti-section.ti-no-rule {
+    border-top: none;
+    padding-top: 0;
+    margin: 0;
+}
+
+/*FOR THE FEED OF MESSAGES*/
+.st-key-feed_head {
+    border-top: 3px solid currentColor;
+    padding-top: 0.45rem;
+    margin-top: 0.6rem;
+}
+
 /*TABS*/
 [data-testid="stTab"] p {
     font-size: 1.25rem;
