@@ -132,7 +132,7 @@ def rate(data, column):
 
 #THE LINE OF THE CHANCE BASELINE
 def chance_baseline(value, axis="x"):
-    line = alt.Chart(pd.DataFrame({"value": [value]})).mark_rule(color=GRAY, strokeDash=[4, 4], size=1.5)
+    line = alt.Chart(pd.DataFrame({"value": [value]})).mark_rule(color=RED, strokeDash=[4, 4], size=1.5)
     if axis == "x":
         return line.encode(x="value:Q")
     else:
