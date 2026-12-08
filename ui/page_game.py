@@ -42,14 +42,14 @@ def toggle_feed():
     st.session_state.scroll_feed = st.session_state.show_feed #JUST FOR SCROLLING TO THE BOTTOM WHEN OPENING THE FEED
 
 #GAME SPECIFIC COLOMNS
-def game_stats(game, chat, logs):
+def game_stats(game, logs):
     path = f"games/{game}/stats.py"
     if not os.path.exists(path):
         return {}
     spec = importlib.util.spec_from_file_location(f"{game}_stats", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.extra_stats(chat, logs)
+    return module.extra_stats(logs)
 
 #RUNNING PROGRESS
 @st.fragment(run_every=1)
