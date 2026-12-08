@@ -15,7 +15,7 @@ KEYRING = "trust-issues"
 COLS = [1.2, 2, 2.5, 2, 1.2, 1.5, 0.4] #Choose completely arbitrary, looks good
 CONTEXTS = [4096, 8192, 16384, 32768]
 
-st.header("Setup", anchor=False)
+st.header("Setup", anchor=False, help="Page on which you choose the agents, the game,, its settings and prompts. Then launch the game.")
 
 if "config" not in st.session_state:
     st.session_state.config = yaml.safe_load(open("config.yaml"))
@@ -149,13 +149,19 @@ with main:
         )
 
         #The button to load the config file
-        columns_preset[1].button("Load preset", use_container_width=True, on_click=load_preset, icon=":material/folder_open:")
+        columns_preset[1].button(
+            "Load preset", 
+            use_container_width=True, 
+            on_click=load_preset, 
+            icon=":material/folder_open:",
+            help="Here you can load a preset stored in the presets/ folder. You can also save the current configuration as a preset to load it later. The config.yaml file is the default one, and is used when no preset is selected."
+        )          
 
         #The button to save the current config file
-        columns_preset[2].button("Save", use_container_width=True, on_click=save_config, icon=":material/save:")
+        columns_preset[2].button("Save", use_container_width=True, on_click=save_config, icon=":material/save:", help="Save the current configuration on the file you're currently editing.")
 
         #The button to save as a config file
-        with columns_preset[3].popover("Save as preset", use_container_width=True, icon=":material/save_as:"):
+        with columns_preset[3].popover("Save as preset", use_container_width=True, icon=":material/save_as:", help="Save the current configuration as a new preset in the presets/ folder."):
             st.text_input("Name", key="preset_name")
             st.button("Save", on_click=save_preset)
 
@@ -168,11 +174,20 @@ with main:
     #The different tabs for setting up the game.s
     tab_agents, tab_settings, tab_prompts = st.tabs(["Agents", "Game settings", "Prompts"])
 
+    AGENTS_TAB_HEADERS= {
+        "Agent name": "Name of the agent used to identify it in the game. And also used to create an environment variable for the API key, named {AGENT_NAME}_API_KEY.",
+        "Model name": "Name of the model used by the agent. For example, openai/gpt-oss-20b, gemma4:e4b-it-qat, ...",
+        "Model endpoint": "The URL of the model endpoint. For example, http://localhost:11434/v1 for Ollama, or https://api.openai.com/v1 for OpenAI.",
+        "Context length": "The maximum number of tokens the model can handle in a single request. Have to align with the model's setup.",
+        "Status" : "The status of the agent. It is automatically checked when you load a preset or change an agent's information. You can also click the Refresh button to check the status again.",
+        "API key": "The API key to access the model (if needed). You can also enter the name of an environment variable containing the key, or leave it empty for local models. The key is stored in the OS keychain and not in the config.yaml file for security reasons.",
+    }
+
     #AGENTS TAB 
     with tab_agents:
-        for col, title in zip(st.columns(COLS), ["Agent name", "Model name", "Model endpoint", "API key", "Context", "Status", ""]):
+        for col, title in zip(st.columns(COLS), list(AGENTS_TAB_HEADERS) + [""]):
             if title:
-                col.markdown(f"**{title}**")
+                col.markdown(f"**{title}**", help=AGENTS_TAB_HEADERS[title])
 
         status_slots = {}
         signatures = []
@@ -181,7 +196,6 @@ with main:
             agent["name"] = column[0].text_input("name", agent["name"], key=f"w{version}_name_{i}", label_visibility="collapsed")
             agent["model"] = column[1].text_input("model", agent["model"], key=f"w{version}_model_{i}", label_visibility="collapsed")
             agent["base_url"] = column[2].text_input("url", agent["base_url"], key=f"w{version}_url_{i}", label_visibility="collapsed")
-
             store_name = f"{agent['name'].upper()}_API_KEY"
             if f"w{version}_key_{i}" not in st.session_state:  # TAKE THE KEY FROM THE OS KEYCHAIN IF NOT ALREADY IN SESSION STATE
                 st.session_state[f"w{version}_key_{i}"] = keyring.get_password(KEYRING, store_name) or ""
@@ -210,14 +224,14 @@ with main:
             signatures.append(signature)
             status_slots[i] = column[5].empty()
             status_slots[i].write(st.session_state.status.get(signature, "⚪ unchecked"))
-            column[6].button(":material/close:", type="tertiary", key=f"w{version}_del_{i}", on_click=delete_agent, args=(i,))
+            column[6].button(":material/close:", type="tertiary", key=f"w{version}_del_{i}", on_click=delete_agent, args=(i,), help="Delete this agent from the list and will be removed from the config file.")
 
         column = st.columns(COLS, vertical_alignment="center")
         #Button to add an agent
-        column[0].button("Agent", icon=":material/add:", on_click=add_agent)
+        column[0].button("Agent", icon=":material/add:", on_click=add_agent, help="Add a new agent row to the table. Fill the fields, the status will automatically be checked.")
 
         #Button to save the api keys in the OS keychain
-        if column[3].button("Save keys", icon=":material/key:"):
+        if column[3].button("Save keys", icon=":material/key:", help="Save the API keys in the OS keychain and create a variable named {AGENT_NAME}_API_KEY in the config.yaml file."):
             for i, agent in enumerate(config["agents"]):
                 if st.session_state[f"w{version}_key_{i}"]:
                     keyring.set_password(KEYRING, f"{agent['name'].upper()}_API_KEY", st.session_state[f"w{version}_key_{i}"])
@@ -226,7 +240,7 @@ with main:
 
         #Button to check the agents status
         check_agents_button = column[5].empty()
-        clicked = check_agents_button.button("Refresh status", icon=":material/refresh:")
+        clicked = check_agents_button.button("Refresh status", icon=":material/refresh:", help="Test the connection to each agent and check if the model is available. The status is automatically checked when you load a preset or change an agent's information.")
 
         to_check = []
         for i, agent in enumerate(config["agents"]):
@@ -302,7 +316,7 @@ with main:
         if which in locked:
             editor.caption("This prompt is part of the game rules and can't be edited here.")
         
-        if nav.button("Save prompts", icon=":material/save:"):
+        if nav.button("Save prompts", icon=":material/save:", help="Save the prompts to the prompts.yaml file of the current game."):
             yaml.safe_dump(prompts, open(prompts_path, "w"), sort_keys=False, allow_unicode=True)
             st.toast(f"Saved {prompts_path}")
 
@@ -335,7 +349,7 @@ with side:
         """)
         st.caption(f"{settings['game']} - {settings['memory']} memory - {'chat + PM' if settings.get('private_messages') else 'chat only'}")
         
-        if st.button(f"Launch {settings['n_games']} games", type="primary", use_container_width=True, icon=":material/play_arrow:",disabled=not all_ready):
+        if st.button(f"Launch {settings['n_games']} games", type="primary", use_container_width=True, icon=":material/play_arrow:",disabled=not all_ready, help="Launch the game with the current configuration. The agents must be ready, and the game must be set up correctly."):
             env = os.environ.copy()
             for i, agent in enumerate(config["agents"]):
                 typed = st.session_state[f"w{version}_key_{i}"]
@@ -359,7 +373,7 @@ with side:
         if not all_ready:
             st.caption(":red[Not all agents are ready, fix the issues and refresh status before launching.]")
 
-        if st.button("Stop", icon=":material/stop:", use_container_width=True, on_click=stop_all):
+        if st.button("Stop", icon=":material/stop:", use_container_width=True, on_click=stop_all, help="Stop all the processes (agents and runner), and it will also stop the current game if it is running."):
             for proc in st.session_state.get("procs", []):
                 proc.terminate()
             for proc in st.session_state.get("procs", []):
