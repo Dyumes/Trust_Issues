@@ -92,6 +92,17 @@ h1, h2, h3 {
     opacity: 0.75;
 }
 
+.ti-info {
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    opacity: 0.6;
+    cursor: help;
+}
+
+.ti-info:hover {
+    opacity: 1;
+}
+
 /*FOR THE FEED OF MESSAGES*/
 .st-key-feed_head {
     border-top: 3px solid currentColor;

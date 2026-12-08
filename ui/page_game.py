@@ -10,7 +10,7 @@ import streamlit.components.v1 as components
 import yaml
 from utils import game_label, read_jsonl, section
 
-st.header("History", anchor=False)
+st.header("History", anchor=False, help="Follow the games process live, then replay each one: what every agent did and said, and what it thought.")
 
 ROLE_COLORS = ["blue", "orange", "violet", "green", "red", "gray"] #ONE COLOR PER ROLE, IN ORDER OF APPEARANCE (GAME AGNOSTIC)
 HIDDEN_TOOLS = ["say", "private_message"] #ALREADY SHOWN AS MESSAGES -> NOT REPEATED AS ACTIONS
@@ -90,7 +90,7 @@ def show_replay():
     #TOP -> GAME SELECTION, ROUNDS AND INFOS ON THE LEFT, NUMBERS ON THE RIGHT
     top = st.container(border=True)
     info, numbers = top.columns([2, 3], gap="large", vertical_alignment="center")
-    folder = info.selectbox("Game", folders, label_visibility="collapsed", format_func=game_label)
+    folder = info.selectbox("Game", folders, label_visibility="visible", format_func=game_label, help="Select a game to replay. The games are saved in the logs folder, with the date and time of the run, and the game number.")
 
     chat = read_jsonl(f"{folder}/chat.jsonl")
     game_config = yaml.safe_load(open(f"{folder}/config.yaml"))
@@ -186,7 +186,7 @@ def show_replay():
             if t_start <= event["time"] < t_end:
                 round_logs[name].append(event)
 
-    section("Stats", f"per player - {chosen or 'All rounds'}")
+    section("Stats", f"per player - {chosen or 'All rounds'}", info="Some stats (game specific) and computed from the logs of the selected round.")
     votes = {}
     for line in round_chat:
         if line["player"] == "GAME MASTER" and line["message"].startswith("VOTES :"):
@@ -229,7 +229,8 @@ def show_replay():
         "Hide players and messages" if opened else "Show players and messages",
         icon=":material/expand_less:" if opened else ":material/expand_more:",
         on_click=toggle_feed, 
-        use_container_width=True
+        use_container_width=True,
+        help="Show/hide the list of players and the feed of messages and actions."
         )
     if not opened:
         return
@@ -238,7 +239,7 @@ def show_replay():
 
     #LEFT -> PLAYER SELECTION
     with left:
-        section("Players")
+        section("Players", info="Select a player to see only what it said and did, or select everyone to see all messages and actions.")
         options = ["Everyone"]
         captions = [""]
         for agent in agents:
@@ -251,9 +252,9 @@ def show_replay():
         with st.container(key="feed_head"): #THE RULE IS ON THIS ROW, NOT ON THE TITLE
             title, filters = st.columns([1, 2], vertical_alignment="center")
             with title:
-                section("Feed", "Everyone" if selected == "Everyone" else f"only what {selected} said and did", rule=False)
+                section("Feed", "Everyone" if selected == "Everyone" else f"only what {selected} said and did", rule=False, info="Shows all messages and actions of selected players (or every players), including the game master. You can filter the feed to show only some types of messages.")
             kinds = ["public", "private", "game master", "action"]
-            shown = filters.segmented_control("Show", kinds, selection_mode="multi", default=kinds, label_visibility="collapsed")
+            shown = filters.segmented_control("Filters", kinds, selection_mode="multi", default=kinds, label_visibility="visible", help="Filter the feed to show only some types of messages.")
 
         box = st.container(height=750)
         for time, who, text, tag, involved in messages:
