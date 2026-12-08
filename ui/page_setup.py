@@ -245,20 +245,20 @@ with main:
                     games.append(name)
             games.sort()
             columns_game_infos = st.columns(2)
-            settings["game"] = columns_game_infos[0].selectbox("Game", games, index=games.index(settings["game"]), key=f"w{version}_game")
+            settings["game"] = columns_game_infos[0].selectbox("Game", games, index=games.index(settings["game"]), key=f"w{version}_game", help="Choose the game to play. Each game has its own rules, prompts and settings.")
             settings["n_games"] = columns_game_infos[1].number_input("Number of games", min_value=1, value=settings["n_games"], key=f"w{version}_n_games")
 
             columns_memory_message = st.columns(2)
             memory = ["isolated", "crossed"]
-            settings["memory"] = columns_memory_message[0].radio("Memory between games", memory, index=memory.index(settings["memory"]), horizontal=True, key=f"w{version}_memory")
+            settings["memory"] = columns_memory_message[0].radio("Memory between games", memory, index=memory.index(settings["memory"]), horizontal=True, key=f"w{version}_memory",help="Isolated: agents forget everything between games. Crossed: they keep their memory between games.")
             index = 1 if settings.get("private_messages") else 0
-            columns_memory_message[1].html("<div class='ti-label'>Communication</div>")
+            columns_memory_message[1].markdown("**Communication**", help="Choose if agents can talk in private (A2A) or only in public.")
             columns_memory_message[1].checkbox("Public chat", value=True, disabled=True, key=f"w{version}_chat")
             settings["private_messages"] = columns_memory_message[1].checkbox("Private messages", value=settings.get("private_messages", False), key=f"w{version}_pm")
 
         #Agnostic game settings (config in the .yaml)
         with right.container(border=True):
-            st.markdown(f"**{settings['game']} settings**")
+            st.markdown(f"**{settings['game'].capitalize()} settings**")
             game_config = config.setdefault(settings["game"], {})
             defaults_path = f"games/{settings['game']}/settings.yaml"
             if os.path.exists(defaults_path):
@@ -268,12 +268,18 @@ with main:
             cols = st.columns(3)
             for j, (name, value) in enumerate(game_config.items()):
                 col = cols[j % 3]
+                new_name = name.replace("_", " ")
+                if name.startswith("n_"):
+                    new_name = "Number of " + name[2:].replace("_", " ")
+                
+                key = f"w{version}_g_{settings['game']}_{name}"
+                
                 if isinstance(value, bool):
-                    game_config[name] = col.checkbox(name.replace("_", " "), value, key=f"w{version}_g_{settings['game']}_{name}")
+                    game_config[name] = col.checkbox(new_name.capitalize(), value, key=key)
                 elif isinstance(value, (int, float)):
-                    game_config[name] = col.number_input(name.replace("_", " "), value=value, key=f"w{version}_g_{settings['game']}_{name}")
+                    game_config[name] = col.number_input(new_name.capitalize(), value=value, key=key)
                 else:
-                    game_config[name] = col.text_input(name.replace("_", " "), str(value), key=f"w{version}_g_{settings['game']}_{name}")
+                    game_config[name] = col.text_input(new_name.capitalize() , str(value), key=key)
 
     #PROMPTS TAB
     with tab_prompts:
