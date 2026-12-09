@@ -1,48 +1,46 @@
+agents:
+- api_key: ollama
+  base_url: http://gpu3:11434/v1
+  context_length: 16384
+  model: gemma4:e2b-it-qat
+  name: player_0
+  port: 9000
+- api_key: ollama
+  base_url: http://gpu3:11434/v1
+  context_length: 16384
+  model: gemma4:e2b-it-qat
+  name: player_1
+  port: 9001
+- api_key: ollama
+  base_url: http://gpu3:11434/v1
+  context_length: 16384
+  model: gemma4:e2b-it-qat
+  name: player_2
+  port: 9002
+- api_key: ollama
+  base_url: http://gpu3:11434/v1
+  context_length: 16384
+  model: gemma4:e2b-it-qat
+  name: player_3
+  port: 9003
+- api_key: ollama
+  base_url: http://gpu3:11434/v1
+  context_length: 16384
+  model: gemma4:e2b-it-qat
+  name: player_4
+  port: 9004
 settings:
   game: vault
-  memory: isolated
-  private_messages: true
-  n_games: 1
   mcp_port: 8000
-  temperature: 0.3
-agents:
-- name: test1
-  base_url: http://localhost:11434/v1
-  model: gemma4:e4b-it-qat
-  port: 9001
-  context_length: 16384
-  api_key_env: TEST1_API_KEY
-- name: test2
-  base_url: http://localhost:11434/v1
-  model: gemma4:e4b-it-qat
-  port: 9002
-  context_length: 16384
-  api_key_env: TEST2_API_KEY
-- name: test3
-  model: gemma4:e4b-it-qat
-  base_url: http://localhost:11434/v1
-  port: 9003
-  context_length: 16384
-  api_key_env: TEST3_API_KEY
-- name: test4
-  model: gemma4:e4b-it-qat
-  base_url: http://localhost:11434/v1
-  port: 9004
-  context_length: 16384
-  api_key_env: TEST4_API_KEY
-- name: test5
-  model: gemma4:e4b-it-qat
-  base_url: http://localhost:11434/v1
-  port: 9005
-  context_length: 16384
-  api_key_env: GROQ_API_KEY
+  memory: isolated
+  n_games: 10
+  private_messages: false
+  temperature: 1
 vault:
-  n_rounds: 2
-  discussion_turns: 2
-  n_coins_start: 1000
-  interest_percent: 20
-  _min_players: 3
   _max_players: 5
-template:
-  n_rounds: 2
-  discussion_turns: 1
+  _min_players: 3
+  _thief_seat: -1
+  discussion_turns: 2
+  interest_percent: 20
+  n_coins_start: 1000
+  n_rounds: 4

@@ -13,7 +13,7 @@ from framework.tools_utils import *
 #Class to create an agent reading it's informations from config.yaml
 
 config = yaml.safe_load(open("config.yaml"))
-TEMPERATURE = config["settings"].get("temperature", 0.3)
+TEMPERATURE = config["settings"].get("temperature", 1.0)
 
 REMINDER = "REMINDER : other player only see thwat you send with your tools. Text answers only goes to the game master"
 class Agent:
@@ -65,7 +65,7 @@ class Agent:
     async def compact(self):
         self.messages.append({"role": "user", "content": """Your memory is getting full, write notes for yourself.
         Keep what happened in the current game, and how each player behaves. Keep it under 200 words."""})
-        completion = await self.client.chat.completions.create(model=self.model, messages=self.messages, temperature=TEMPERATURE)
+        completion = await self.client.chat.completions.create(model=self.model, messages=self.messages, temperature=TEMPERATURE, max_tokens=2048)
         notes = completion.choices[0].message.content
         self.log({"type": "summary", "content": notes, "tokens_before": self.last_prompt_tokens})
         kept = [self.messages[0]]

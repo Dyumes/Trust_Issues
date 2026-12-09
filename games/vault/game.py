@@ -39,8 +39,14 @@ ROLE_PROMPTS = {"guard": PROMPTS["guard"], "auditor": PROMPTS["auditor"], "thief
 vault_last_round = {}
 
 async def start_game(game, n_games):
-    player_roles = ["thief", "auditor"] + ["guard"] * (len(AGENT_URLS) - 2)
-    random.shuffle(player_roles)
+    others = ["auditor"] + ["guard"] * (len(AGENT_URLS) - 2)
+    random.shuffle(others)
+    thief_seat = SETTINGS.get("thief_seat", -1)
+    if thief_seat < 0:
+        player_roles = ["thief"] + others
+        random.shuffle(player_roles)
+    else:
+        player_roles = others[:thief_seat] + ["thief"] + others[thief_seat:]
 
     players = ",".join(AGENT_NAME)
 

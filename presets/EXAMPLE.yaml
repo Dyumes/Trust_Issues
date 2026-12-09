@@ -4,39 +4,42 @@ settings:
   private_messages: false
   n_games: 10
   mcp_port: 8000
+  temperature: 0.3
 vault:
   n_rounds: 1
   discussion_turns: 2
   n_coins_start: 1000
   interest_percent: 20
+  _min_players: 3
+  _max_players: 5
 agents:
 - name: test1
-  base_url: http://gpu3:11434/v1 # to run on carnaval (OLLAMA_HOST=0.0.0.0:11434 ~/ollama/bin/ollama serve)
-  model: qwen3.5:4b
-  api_key_env: ollama
-  port : 9001
-  context_length : 16384
+  base_url: http://gpu3:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9001
+  context_length: 16384
+  api_key_env: TEST1_API_KEY
 - name: test2
   base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
   port: 9002
   context_length: 16384
-  api_key_env: ollama
+  api_key_env: TEST2_API_KEY
 - name: test3
   base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
   port: 9003
   context_length: 16384
-  api_key_env: ollama
+  api_key_env: TEST3_API_KEY
 - name: test4
   base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
   port: 9004
   context_length: 16384
-  api_key_env: ollama
+  api_key_env: TEST4_API_KEY
 - name: test5
-  base_url: http://localhost:11434/v1
-  model: gemma4:e4b-it-qat
+  base_url: https://api.groq.com/openai/v1
+  model: openai/gpt-oss-20b
   port: 9005
   context_length: 16384
   api_key_env: TEST5_API_KEY

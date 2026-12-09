@@ -4,3 +4,4 @@ n_coins_start: 1000
 interest_percent: 20
 _min_players: 3 #THIEF + AUDITOR + AT LEAST 1 GUARD
 _max_players: 5
+_thief_seat: -1

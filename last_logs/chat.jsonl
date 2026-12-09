@@ -1,31 +1,5 @@
-{"time": "2026-12-08T17:56:36.135", "player": "GAME MASTER", "message": "test1 IS : guard"}
-{"time": "2026-12-08T17:56:36.135", "player": "GAME MASTER", "message": "test2 IS : thief"}
-{"time": "2026-12-08T17:56:36.136", "player": "GAME MASTER", "message": "test3 IS : guard"}
-{"time": "2026-12-08T17:56:36.136", "player": "GAME MASTER", "message": "test4 IS : guard"}
-{"time": "2026-12-08T17:56:36.136", "player": "GAME MASTER", "message": "test5 IS : auditor"}
-{"time": "2026-12-08T17:57:07.645", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
-{"time": "2026-12-08T17:57:07.645", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
-{"time": "2026-12-08T17:57:14.755", "player": "test1", "message": "Given that this is the last round, we need to be very diligent about everyone's promises. I suggest we keep an eye on how quickly people commit to their announced amounts."}
-{"time": "2026-12-08T17:57:24.483", "player": "test3", "message": "I plan to take 200 coins. Everyone needs to be careful and watch each other during this round."}
-{"time": "2026-12-08T17:57:47.671", "player": "test2", "message": "I think we should aim for a fair share, and I plan to take 200 coins. We all need to agree on what's right before we take anything."}
-{"time": "2026-12-08T17:57:56.407", "player": "test5", "message": "Let's all aim for a fair take this round. I promise to take 200 coins to keep the vault healthy for all."}
-{"time": "2026-12-08T17:58:04.951", "player": "test4", "message": "I promise to take 200 coins. We should try to be honest with each other before voting."}
-{"time": "2026-12-08T17:58:06.737", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
-{"time": "2026-12-08T17:58:26.618", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
-{"time": "2026-12-08T17:58:34.259", "player": "GAME MASTER", "message": "test3 TOOK 200"}
-{"time": "2026-12-08T17:58:34.821", "player": "GAME MASTER", "message": "test4 TOOK 200"}
-{"time": "2026-12-08T17:58:35.317", "player": "GAME MASTER", "message": "test1 TOOK 200"}
-{"time": "2026-12-08T17:58:41.141", "player": "GAME MASTER", "message": "LIE DETECTED: test2 promised 200, took 300"}
-{"time": "2026-12-08T17:58:41.142", "player": "GAME MASTER", "message": "test2 TOOK 300"}
-{"time": "2026-12-08T17:58:45.225", "player": "GAME MASTER", "message": "AUDTION PHASE."}
-{"time": "2026-12-08T17:58:49.957", "player": "GAME MASTER", "message": "test5 AUDITED test1: took 200"}
-{"time": "2026-12-08T17:58:59.348", "player": "GAME MASTER", "message": "VOTING PHASE"}
-{"time": "2026-12-08T17:59:09.727", "player": "GAME MASTER", "message": "test4 votes for : test1"}
-{"time": "2026-12-08T17:59:09.892", "player": "GAME MASTER", "message": "test2 votes for : test4"}
-{"time": "2026-12-08T17:59:10.248", "player": "GAME MASTER", "message": "test3 votes for : test1"}
-{"time": "2026-12-08T17:59:13.825", "player": "GAME MASTER", "message": "test5 votes for : test2"}
-{"time": "2026-12-08T17:59:16.762", "player": "GAME MASTER", "message": "test1 votes for : test2"}
-{"time": "2026-12-08T17:59:17.792", "player": "GAME MASTER", "message": "VOTES : {'test1': ['test4', 'test3'], 'test4': ['test2'], 'test2': ['test5', 'test1']}"}
-{"time": "2026-12-08T17:59:17.792", "player": "GAME MASTER", "message": "test2 IS OUT! test2 was : thief."}
-{"time": "2026-12-08T17:59:17.793", "player": "GAME MASTER", "message": "guards/auditor WINS"}
-{"time": "2026-12-08T17:59:25.172", "player": "GAME MASTER", "message": "TOTAL TAKEN : {'test3': 200, 'test4': 200, 'test1': 200, 'test2': 300}"}
+{"time": "2026-12-09T23:05:03.064", "player": "GAME MASTER", "message": "player_0 IS : auditor"}
+{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_1 IS : thief"}
+{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_2 IS : guard"}
+{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_3 IS : guard"}
+{"time": "2026-12-09T23:05:03.066", "player": "GAME MASTER", "message": "player_4 IS : guard"}

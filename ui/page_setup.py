@@ -383,7 +383,7 @@ if to_check:
         try:
             typed = st.session_state[f"w{version}_key_{i}"]
             key = os.environ.get(typed) if typed in os.environ else typed
-            client = OpenAI(base_url=agent["base_url"], api_key=key or "ollama", timeout=3)
+            client = OpenAI(base_url=agent["base_url"], api_key=key or "ollama", timeout=10)
             ids = []
             for model in client.models.list():
                 ids.append(model.id)

@@ -369,8 +369,16 @@ on the same page than the resume of a game
 
 - responsivness
 
-- does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?
-
 - save prompt load prompt
 
 - some problem with the scroll
+
+### Notes and TODOs:
+
+- temperature + api key prob
+
+- script to create the data for benchmark
+
+- presentation, api key prob vite aif, report, video
+
+- OTHER AGENTS JSON WTH?
