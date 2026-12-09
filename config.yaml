@@ -18,28 +18,30 @@ agents:
   context_length: 16384
   api_key_env: TEST2_API_KEY
 - name: test3
-  base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
+  base_url: http://localhost:11434/v1
   port: 9003
   context_length: 16384
   api_key_env: TEST3_API_KEY
 - name: test4
-  base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
+  base_url: http://localhost:11434/v1
   port: 9004
   context_length: 16384
   api_key_env: TEST4_API_KEY
 - name: test5
-  base_url: http://localhost:11434/v1
   model: gemma4:e4b-it-qat
+  base_url: http://localhost:11434/v1
   port: 9005
   context_length: 16384
   api_key_env: GROQ_API_KEY
 vault:
   n_rounds: 1
-  discussion_turns: 1
+  discussion_turns: 2
   n_coins_start: 1000
   interest_percent: 20
+  _min_players: 3
+  _max_players: 5
 template:
   n_rounds: 2
   discussion_turns: 1

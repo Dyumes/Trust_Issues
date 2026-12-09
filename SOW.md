@@ -366,18 +366,11 @@ Mabye some stats PER GAME :
 on the same page than the resume of a game
 
 - real homepage to explain how it works and so on
-- info bubble for each parts
 - the number of agents need to be coherent with what the game excpect
-- Best names for the settings and prettier
-
-- The entire stats page 
 
 - responsivness
 - can't run another game if one's running
 
-- info of what represents the benchark
-- try another lib than matplotlib, maybe check altair ?
-
 - hide the feed and the players when switching pages
--fix temperature 
+- fix temperature 
 - does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?

@@ -1,2 +1,5 @@
 n_rounds: 2
 discussion_turns: 1
+#TODO : SET THE NBR OF PLAYER
+_min_players: 3
+_max_players: 5

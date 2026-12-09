@@ -178,9 +178,10 @@ with main:
         "Agent name": "Name of the agent used to identify it in the game. And also used to create an environment variable for the API key, named {AGENT_NAME}_API_KEY.",
         "Model name": "Name of the model used by the agent. For example, openai/gpt-oss-20b, gemma4:e4b-it-qat, ...",
         "Model endpoint": "The URL of the model endpoint. For example, http://localhost:11434/v1 for Ollama, or https://api.openai.com/v1 for OpenAI.",
-        "Context length": "The maximum number of tokens the model can handle in a single request. Have to align with the model's setup.",
-        "Status" : "The status of the agent. It is automatically checked when you load a preset or change an agent's information. You can also click the Refresh button to check the status again.",
         "API key": "The API key to access the model (if needed). You can also enter the name of an environment variable containing the key, or leave it empty for local models. The key is stored in the OS keychain and not in the config.yaml file for security reasons.",
+        "Context": "The maximum number of tokens the model can handle in a single request. Have to align with the model's setup.",
+        "Status" : "The status of the agent. It is automatically checked when you load a preset or change an agent's information. You can also click the Refresh button to check the status again.",
+
     }
 
     #AGENTS TAB 
@@ -272,7 +273,7 @@ with main:
 
         #Agnostic game settings (config in the .yaml)
         with right.container(border=True):
-            st.markdown(f"**{settings['game'].capitalize()} settings**")
+            st.markdown(f"**{settings['game'].capitalize()} settings**", help="There are the settings specific to the game you chose. They are stored in the games/{game_name}/settings.yaml file")
             game_config = config.setdefault(settings["game"], {})
             defaults_path = f"games/{settings['game']}/settings.yaml"
             if os.path.exists(defaults_path):
@@ -280,8 +281,12 @@ with main:
                     game_config.setdefault(name, value)
                     
             cols = st.columns(3)
-            for j, (name, value) in enumerate(game_config.items()):
-                col = cols[j % 3]
+            shown = 0
+            for name, value in game_config.items():
+                if name.startswith("_"): #PV SETTINGS NOT SHOWN IN THE UI
+                    continue
+                col = cols[shown % 3]
+                shown += 1
                 new_name = name.replace("_", " ")
                 if name.startswith("n_"):
                     new_name = "Number of " + name[2:].replace("_", " ")
@@ -348,8 +353,17 @@ with side:
         </div>
         """)
         st.caption(f"{settings['game']} - {settings['memory']} memory - {'chat + PM' if settings.get('private_messages') else 'chat only'}")
+
+        runner = st.session_state.get("runner")
+        running = runner is not None and runner.poll() is None #poll() RETURNS NONE IF THE PROC IS STILL RUNNING
+
+        min_players = game_config.get("_min_players", 1)
+        max_players = game_config.get("_max_players", 100)
+        players_OK = min_players <= len(config["agents"]) <= max_players
         
-        if st.button(f"Launch {settings['n_games']} games", type="primary", use_container_width=True, icon=":material/play_arrow:",disabled=not all_ready, help="Launch the game with the current configuration. The agents must be ready, and the game must be set up correctly."):
+        if st.button(f"Launch {settings['n_games']} games", type="primary", 
+                     use_container_width=True, icon=":material/play_arrow:",disabled=not all_ready or running or not players_OK, 
+                     help="Launch the game with the current configuration. The agents must be ready, and the game must be set up correctly."):
             env = os.environ.copy()
             for i, agent in enumerate(config["agents"]):
                 typed = st.session_state[f"w{version}_key_{i}"]
@@ -366,9 +380,17 @@ with side:
             processes = []
             for i in range(len(config["agents"])):
                 processes.append(subprocess.Popen([sys.executable, "-m", "framework.agent_server", str(i)], env=env))
-            processes.append(subprocess.Popen([sys.executable, "-m", "framework.runner"], env=env))
+            runner = subprocess.Popen([sys.executable, "-m", "framework.runner"], env=env)
+            processes.append(runner)
             st.session_state.procs = processes
+            st.session_state.runner = runner #TO KNOW IF A SERIES IS STILL RUNNING
             st.switch_page("page_game.py")
+
+        if running:
+            st.caption(":orange[Games.s are running, you need to wait for them to finish or stop them before launching a new series.]")
+
+        elif not players_OK:
+            st.caption(f":red[The number of agents is not correct for this game. Allowed range: {min_players} to {max_players}.]")
 
         if not all_ready:
             st.caption(":red[Not all agents are ready, fix the issues and refresh status before launching.]")
