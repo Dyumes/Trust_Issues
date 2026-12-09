@@ -13,7 +13,7 @@ with open(f"{UI_FOLDER}/header.html", encoding="utf-8") as f:
 
 page = st.navigation(
     
-    [   st.Page("page_home.py", title="Home"),
+    [   st.Page("page_home.py", title="Home", default=True),
         st.Page("page_setup.py", title="Setup"),
         st.Page("page_game.py", title="History"),
         st.Page("page_stats.py", title="Stats"),

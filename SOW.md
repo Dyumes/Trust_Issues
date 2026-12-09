@@ -365,10 +365,8 @@ Mabye some stats PER GAME :
 
 on the same page than the resume of a game
 
-- real homepage to explain how it works and so on
-- the number of agents need to be coherent with what the game excpect
+- Try to make a "guided tour" with the homepage ? (if possible (if time allows it too btw))
 
 - responsivness
 
-- fix temperature 
 - does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?
