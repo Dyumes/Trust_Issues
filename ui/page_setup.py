@@ -270,7 +270,8 @@ with main:
             columns_memory_message[1].markdown("**Communication**", help="Choose if agents can talk in private (A2A) or only in public.")
             columns_memory_message[1].checkbox("Public chat", value=True, disabled=True, key=f"w{version}_chat")
             settings["private_messages"] = columns_memory_message[1].checkbox("Private messages", value=settings.get("private_messages", False), key=f"w{version}_pm")
-
+            settings["temperature"] = st.number_input("Temperature", value=float(settings.get("temperature", 0.3)), disabled=True, key=f"w{version}_temperature",
+                help="Same randomness for all models. The temperature is set in the config.yaml file and can't be changed here.")
         #Agnostic game settings (config in the .yaml)
         with right.container(border=True):
             st.markdown(f"**{settings['game'].capitalize()} settings**", help="There are the settings specific to the game you chose. They are stored in the games/{game_name}/settings.yaml file")

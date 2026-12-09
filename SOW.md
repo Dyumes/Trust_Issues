@@ -370,6 +370,5 @@ on the same page than the resume of a game
 
 - responsivness
 
-- hide the feed and the players when switching pages
 - fix temperature 
 - does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?

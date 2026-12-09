@@ -4,6 +4,7 @@ settings:
   private_messages: true
   n_games: 1
   mcp_port: 8000
+  temperature: 0.3
 agents:
 - name: test1
   base_url: http://localhost:11434/v1
