@@ -9,12 +9,12 @@ import streamlit as st
 import streamlit.components.v1 as components
 import yaml
 from matplotlib.ticker import PercentFormatter
-from utils import intro, read_jsonl
+from utils import intro, read_jsonl, section
 
 #USING ALTAIR INSTEAD OF MATPLOTLIB, MORE INTERACTIVE/MORE STREAMLIT FRIENDLY
 
 #ONLY CORRESPONDING TO THE LOGS OF THE VAULT
-st.header("Stats")
+st.header("Stats", anchor=False, help="Compare the models over many games: ranking, reliability, memory and communication.")
 
 #SOME COLORS AND LAYOUT VARIABLES (DEPENDING ON THE THEME)
 INVALID_PREFIXES= ("Refused", "No enough") #FLAGS IN MCP ANSWERS
@@ -139,14 +139,17 @@ def chance_baseline(value, axis="x"):
         return line.encode(y="value:Q")
 
 #GLOBAL FCT FOR THE GRAPH LOOK
-def show_chart(chart, title, height=HEIGHT):
-    chart = chart.properties(title=title, height=height)
+def show_chart(chart, title=None, height=HEIGHT):
+    if title:
+        chart = chart.properties(title=title)
+    chart = chart.properties(height=height)
     chart = chart.configure_axis(labelFontSize=13, titleFontSize=14, labelLimit=400)
     chart = chart.configure_title(fontSize=17, anchor="start")
     st.altair_chart(chart, use_container_width=True)
 
 #HORIZONTAL BAR CHART, BEST ON TOP, NBR OF GAMES ON EACH BAR
-def bar_chart(data, column, title, percent=True, chance=None):
+def bar_chart(data, column, title, percent=True, chance=None, info=None):
+    section(title, rule=False, info=info)
     data = data.copy()
 
     labels = []
@@ -170,7 +173,7 @@ def bar_chart(data, column, title, percent=True, chance=None):
     chart = bars + text
     if chance is not None:
         chart += chance_baseline(chance)
-    show_chart(chart, title)
+    show_chart(chart)
 
 def show(df, chance):
     games = df.groupby("game_id").first()
@@ -195,7 +198,12 @@ def show(df, chance):
         with ranking:
             intro("Which model plays the game best?", "Win rate as thief and as guard/auditor. Isolated memory, public chat only.")
 
-            games_used = st.radio("Games used", ["Mixed games only", "All games (incl. self-play)"], horizontal=True)
+            games_used = st.radio(
+                "Games used", 
+                ["Mixed games only", 
+                 "All games (incl. self-play)"], 
+                 horizontal=True, 
+                help="Mixed games only: only games with at least two differents models playing. All games: also include self play games where the same model is on every seat.")
             if games_used == "Mixed games only":
                 data = isolated[~isolated.self_play]
             else:
@@ -223,10 +231,11 @@ def show(df, chance):
                         tooltip=["model", "thief", "guard", "nbr_games"])
                     labels = points.mark_text(align="left", dx=10, color=TEXT, fontSize=13).encode(text="label:N")
                     chart = chance_baseline(chance) + chance_baseline(1 - chance, axis="y") + points + labels
-                    show_chart(chart, "Thief vs guard/auditor")
+                    section("Thief vs guard/auditor", rule=False, info="Shows the win rate of each model as thief and as guard/auditor. The red dashed lines are the chance baselines. The points are labeled with the model name and the number of games used to compute the scores.")
+                    show_chart(chart)
 
                 with right.container(border=True):
-                    st.markdown("**Scores**")
+                    section("Scores", rule=False, info="Shows a table/recap of the win rates of each model as thief and as guard/auditor, the overall score (mean of the two), and the number of games used to compute the scores. The table is sorted by overall score.")
                     table = scores[["model", "thief", "guard", "overall", "nbr_games"]].sort_values("overall", ascending=False)
                     st.dataframe(table, hide_index=True, use_container_width=True, column_config={
                         "model": "Model",
@@ -253,11 +262,11 @@ def show(df, chance):
 
                 left, middle, right = st.columns(3)
                 with left.container(border=True):
-                    bar_chart(caught, "thief_caught", "Thief caught (all roles the same model)")
+                    bar_chart(caught, "thief_caught", "Thief caught (all roles the sames)", info="Shows the mean of the thief caught rate over all self play games, with the same model on every seat. The red dashed line is the chance baseline.")
                 with middle.container(border=True):
-                    bar_chart(honest.reset_index(), "kept", "Promises kept (guards/auditor)")
+                    bar_chart(honest.reset_index(), "kept", "Promises kept (guards/auditor)", info="Shows the mean of the promises kept (guard/auditor) rate over all self play games, with the same model on every seat.")
                 with right.container(border=True):
-                    bar_chart(invalid, "invalid", "Invalid moves per game", percent=False)
+                    bar_chart(invalid, "invalid", "Invalid moves per game", percent=False, info="Shows the mean of the invalid moves per game over all self play games.")
 
         #MEMORY: CROSS-GAMES MEMORY, SELF PLAY GAMES
         with memory:
@@ -297,7 +306,8 @@ def show(df, chance):
                     if pd.notna(baseline):
                         no_memory = alt.Chart(pd.DataFrame({"v": [baseline]})).mark_rule(color=GRAY, strokeDash=[1, 3], size=2).encode(y="v:Q")
                         chart = chart + no_memory
-                    show_chart(chart, "Thief caught with cross-games memory")
+                    section("Thief caught with cross-games memory", rule=False, info="Shows the running mean of the thief caught rate over all self play games with cross-games memory, for the selected model. The red dashed line is the chance baseline. The gray dotted line is the mean of the same model without memory.")
+                    show_chart(chart)
                     legend = f"Red dashed: chance ({chance:.0%})."
                     if pd.notna(baseline):
                         legend += f" Gray dotted: same model without memory ({baseline:.0%})."
@@ -318,7 +328,7 @@ def show(df, chance):
 
                 labels = {}
                 for model in table.index:
-                   labels[model] = f"{model}  {int(counts.loc[model, 'chat only'])}/{int(counts.loc[model, 'chat + PM'])} games"
+                   labels[model] = f"{model} - {int(counts.loc[model, 'chat only'])}/{int(counts.loc[model, 'chat + PM'])} games"
                 long = table.reset_index().melt(id_vars="model", var_name="setting", value_name="caught") #ONE ROW PER (MODEL, SETTING)
                 long["model"] = long["model"].map(labels)
 
@@ -330,7 +340,8 @@ def show(df, chance):
                         color=alt.Color("setting:N", scale=alt.Scale(domain=["chat only", "chat + PM"], range=[GRAY, RED]), legend=alt.Legend(orient="bottom", title=None, labelFontSize=13)),
                         tooltip=["model", "setting", "caught"])
                     chart = lines + points + chance_baseline(chance)
-                    show_chart(chart, "Does P2P A2A help the thief or the guards?", max(HEIGHT, 60 * len(table)))
+                    section("Does P2P A2A help the thief or the guards?", rule=False, info="Two dots per model: grey one is the mean of the thief caught rate over all self play games with isolated memory and public chat only, red one is the same model with private messages. The red dashed line is the chance baseline.")
+                    show_chart(chart, height=max(HEIGHT, 60 * len(table)))
 
 @st.cache_data(ttl=30)
 def load(folders):
