@@ -21,4 +21,7 @@ page = st.navigation(
     position="top",
 )
 
+#HIDE THE FEED WHEN WE CHANGE PAGE
+if page.title != "History":
+    st.session_state.show_feed = False
 page.run()

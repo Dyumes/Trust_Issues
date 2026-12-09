@@ -369,7 +369,6 @@ on the same page than the resume of a game
 - the number of agents need to be coherent with what the game excpect
 
 - responsivness
-- can't run another game if one's running
 
 - hide the feed and the players when switching pages
 - fix temperature 
