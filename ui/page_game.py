@@ -8,7 +8,7 @@ import time
 import streamlit as st
 import streamlit.components.v1 as components
 import yaml
-from utils import game_label, read_jsonl, section
+from utils import game_label, read_jsonl, section, stop_all
 
 st.header("History", anchor=False, help="Follow the games process live, then replay each one: what every agent did and said, and what it thought.")
 
@@ -59,10 +59,12 @@ def show_progress():
     if not status or status["state"] != "running":
         st.rerun(scope="app")  # shows the replay when finished
         return
-
+    #STOP THE SERIES FROM HERE TOO
+    left, right = st.columns([4, 1], vertical_alignment="center")
     n_games = status["n_games"]
     results = status.get("results", [])
-    st.progress(len(results) / n_games, text=f"{len(results)}/{n_games} games done")
+    left.progress(len(results) / n_games, text=f"{len(results)}/{n_games} games done")
+    right.button("Stop the series", icon=":material/stop:", use_container_width=True, on_click=stop_all, key="stop_progress")
 
     durations = status.get("durations", [])
     for game in range(n_games):
