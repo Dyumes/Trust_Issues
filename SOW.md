@@ -370,3 +370,7 @@ on the same page than the resume of a game
 - responsivness
 
 - does the benchmark is really align with what we want to benchmark ? Can we make it agnostic to a certain point ?
+
+- save prompt load prompt
+
+- some problem with the scroll

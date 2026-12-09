@@ -185,3 +185,12 @@ h1, h2, h3 {
 .ti-stats.ti-wide .ti-stat {
     flex: 1;
 }
+
+/*STATS OVERVIEW*/
+.ti-overview {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 0.4rem;
+}

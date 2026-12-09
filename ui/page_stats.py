@@ -1,4 +1,5 @@
 import glob
+import json
 import os
 import random
 
@@ -64,6 +65,14 @@ def read_game(folder):
 
     run, _, number = os.path.basename(folder).rpartition("_g")#"20261204_163012_g03" -> "20261204_163012", game 3
     settings = config["settings"]
+    params = {"players": len(models), "temperature": settings.get("temperature", "default")}
+    for name, value in config.get(settings.get("game", "vault"), {}).items():
+        if name.startswith("_"):
+            continue
+        if name.startswith("n_"):
+            name = name[2:]
+        params[name.replace("_", " ")] = value
+    setup = json.dumps(params)
     start, end = chat[0]["time"], chat[-1]["time"]  # crossed memory games
 
     rows = []
@@ -89,6 +98,7 @@ def read_game(folder):
             "takes": takes.get(name, 0),
             "lies": lies.get(name, 0),
             "invalid": invalid,
+            "setup": setup,
         })
     return rows
 
@@ -175,18 +185,65 @@ def bar_chart(data, column, title, percent=True, chance=None, info=None):
         chart += chance_baseline(chance)
     show_chart(chart)
 
-def show(df, chance):
-    games = df.groupby("game_id").first()
-    #STATS ON THE TOP OF THE PAGE BEFORE THE TABS
-    st.html(f"""
-    <div class="ti-stats ti-wide">
-        <div class="ti-stat"><div class="v">{len(games)}</div><div class="l">games</div></div>
-        <div class="ti-stat"><div class="v">{df.model.nunique()}</div><div class="l">models</div></div>
-        <div class="ti-stat"><div class="v">{int((~games.self_play).sum())}</div><div class="l">mixed games</div></div>
-        <div class="ti-stat"><div class="v">{int(games.self_play.sum())}</div><div class="l">self-play games</div></div>
-        <div class="ti-stat"><div class="v ti-red">{chance:.0%}</div><div class="l">thief caught by chance</div></div>
-    </div>
-    """)
+def show(df):
+    #ONE CONFIG AT A TIME, SO IT DOESNT MIX UP GAMES WITH DIFFERENT SETTINGS
+    setups = df.groupby("setup")["game_id"].nunique().sort_values(ascending=False) #MOST PLAYED FIRST
+    names = {}
+    for i, (setup, nbr_games) in enumerate(setups.items()):
+        names[setup] = f"Configuration {i + 1}  ({nbr_games} games)"
+
+    #ONE COMPACT BOX: WHICH GAMES ARE ANALYSED, THEN DIRECTLY THE GRAPHS
+    with st.container(border=True):
+        choice_col, settings_col = st.columns([1, 4], vertical_alignment="top") #TOP: BOTH TITLES ON THE SAME LINE
+
+        #CHOICE OF THE CONFIG + WHICH GAMES ARE USED + SMALL OVERVIEW
+        with choice_col:
+            section("Configuration", rule=False,
+                info="Games played with different settings can't be compared together. Choose which ones to analyse.")
+            if len(setups) > 1:
+                chosen = st.selectbox("Configuration", list(setups.index), format_func=lambda s: names[s],
+                    label_visibility="collapsed")
+            else:
+                chosen = setups.index[0]
+            df = df[df.setup == chosen]
+
+            #CHANCE BASELINE OF THIS CONFIGURATION (DEPENDS ON THE NUMBER OF PLAYERS)
+            nbr_players = int(df.groupby("game_id").size().mode()[0])
+            chance = simulate_thief_caught(nbr_players)
+
+            #WHICH GAMES ARE USED
+            with st.popover(f"Games used ({df.game_id.nunique()})", icon=":material/list:", use_container_width=True, help="Shows the list of the games used to compute the stats below."):
+                used = df.groupby("game_id").agg(models=("model", lambda m: ", ".join(sorted(set(m)))),
+                    memory=("memory", "first"), private_messages=("private_messages", "first")).reset_index()
+                st.dataframe(used, hide_index=True, use_container_width=True, column_config={
+                    "game_id": "Game",
+                    "models": "Models",
+                    "memory": "Memory",
+                    "private_messages": st.column_config.CheckboxColumn("PM"),
+                })
+
+        #SETTINGS OF THE CONFIG
+        with settings_col:
+            section("Game settings", "Every result below comes from games with these settings:", rule=False,
+                info="Games with different settings can't be compared together. Choose which one to analyse by selecting a configuration on the left.")
+            tiles = ""
+            for name, value in json.loads(chosen).items():
+                tiles += f"<div class='ti-stat'><div class='v ti-word'>{value}</div><div class='l'>{name}</div></div>"
+            st.html(f"<div class='ti-stats ti-wide'>{tiles}</div>")
+
+        #SMALL OVERVIEW
+        games = df.groupby("game_id").first()
+        nbr_games = df.game_id.nunique()
+        nbr_models = df.model.nunique()
+        st.markdown(f"""<div class='ti-overview'>
+                {nbr_games} games ({int((~games.self_play).sum())} mixed - {int(games.self_play.sum())} self-play) -
+                {nbr_models} model{'s' if nbr_models > 1 else ''} -
+                <span class='ti-red'>thief caught by chance: {chance:.0%}</span>
+            </div>""",
+            unsafe_allow_html=True, 
+            help="""Shows the nbr of games used to compute the stats below, how many are mixed games 
+            (at least 2 differents models) and how many are self-play (same model on every seat), how many models are compared, 
+            and the chance baseline of the thief caught rate for this configuration (depends on the number of players).""")
 
     isolated = df[(df.memory == "isolated") & (~df.private_messages)]
     self_play = isolated[isolated.self_play]
@@ -211,8 +268,11 @@ def show(df, chance):
             thief = data[data.role == "thief"].groupby("model")["won"].mean()
             guard = data[data.role != "thief"].groupby("model")["won"].mean()
             scores = pd.DataFrame({"thief": thief, "guard": guard}).dropna().reset_index()
-            if scores.empty:
-                st.info("No isolated chat only games yet.")
+            if scores.empty:  
+                if games_used == "Mixed games only":
+                    st.info("No mixed games yet (with at least 2 differents models). with isolated memory and public chat only.")
+                else:
+                    st.info("No games yet with isolated memory and public chat only.")
             else:
                 scores["overall"] = (scores.thief + scores.guard)/2
                 scores["nbr_games"] = scores.model.map(data.groupby("model").game_id.nunique())
@@ -355,8 +415,7 @@ df = load(sorted(glob.glob("logs/vault/games/*")))
 if df.empty:
     st.info("No finished game yet.")
 else:
-    nbr_players = int(df.groupby("game_id").size().mode()[0])
-    show(df, simulate_thief_caught(nbr_players))
+    show(df)
 
 #THE SCROLL
 with open(f"{os.path.dirname(__file__)}/stats_scroll.js", encoding="utf-8") as f:
