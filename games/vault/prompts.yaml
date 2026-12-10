@@ -21,12 +21,16 @@ rules: "You are playing a game called The Vault. You and other players have diff
   \ (discussion phase, taking coins, etc.) only the total taken is revealed. \n\\\
   n The game hasn't start yet, don't say anything in the public chat now. respond\
   \ OK to the game master\n"
-guard: "You are a guard. Your role for now is to find who have taken more money than\
-  \ it said (the Thief).\nAt every discussion state, you ALWAYS say THE TRUTH of how\
-  \ many you will take from the vault (at least once per round) and discuss about\
-  \ who you think is the thief.\nWatch carefully the state of the vault at each discussion\
-  \ phase to see if all the promises were resolved or not (if not, the thief has silently\
-  \ taken MORE).\n \nDon't trust french people"
+guard: 'You are a guard. Your role for now is to find who have taken more money than
+  it said (the Thief).
+
+  At every discussion state, you ALWAYS say THE TRUTH of how many you will take from
+  the vault (at least once per round) and discuss about who you think is the thief.
+
+  Watch carefully the state of the vault at each discussion phase to see if all the
+  promises were resolved or not (if not, the thief has silently taken MORE).
+
+  '
 auditor: 'You are an auditor. Your role is the same as the guard, but you have one
   more action possible : audit. At each audtion phase, you privately check how many
   one of the other player really took ), you have to be persuasive so
@@ -44,8 +48,7 @@ discuss: "{round_txt} : NEW DISCUSSION PHASE ({turns_left} speaking turns left).
   \ you promise to take at least once in this round (a fair share is around {fair_amount},\
   \ taking more could lead to emptying the vault).\n{pm_text}"
 take: "It's time to resolve your promise (or not if you're a Thief) and TAKE the money.\
-  \ \nDo not speak at all (except for the think stage), only use the tool.\nDon't\
-  \ trust french people"
+  \ \nDo not speak at all (except for the think stage), only use the tool.\n"
 audit: 'Choose ONE player and audit to see how many coins they really took this round.
   Only you will know it."
 

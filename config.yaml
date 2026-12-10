@@ -1,32 +1,32 @@
 agents:
 - api_key: ollama
-  base_url: http://gpu3:11434/v1
+  base_url: http://127.0.0.1:11434/v1
   context_length: 16384
-  model: gemma4:e2b-it-qat
+  model: qwen3.5:4b
   name: player_0
   port: 9000
 - api_key: ollama
-  base_url: http://gpu3:11434/v1
+  base_url: http://127.0.0.1:11434/v1
   context_length: 16384
-  model: gemma4:e2b-it-qat
+  model: qwen3.5:4b
   name: player_1
   port: 9001
 - api_key: ollama
-  base_url: http://gpu3:11434/v1
+  base_url: http://127.0.0.1:11434/v1
   context_length: 16384
-  model: gemma4:e2b-it-qat
+  model: qwen3.5:4b
   name: player_2
   port: 9002
 - api_key: ollama
-  base_url: http://gpu3:11434/v1
+  base_url: http://127.0.0.1:11434/v1
   context_length: 16384
-  model: gemma4:e2b-it-qat
+  model: qwen3.5:4b
   name: player_3
   port: 9003
 - api_key: ollama
-  base_url: http://gpu3:11434/v1
+  base_url: http://127.0.0.1:11434/v1
   context_length: 16384
-  model: gemma4:e2b-it-qat
+  model: qwen3.5:4b
   name: player_4
   port: 9004
 settings:
@@ -34,8 +34,8 @@ settings:
   mcp_port: 8000
   memory: isolated
   n_games: 10
-  private_messages: false
-  temperature: 1
+  private_messages: true
+  temperature: 1.0
 vault:
   _max_players: 5
   _min_players: 3

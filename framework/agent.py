@@ -65,7 +65,7 @@ class Agent:
     async def compact(self):
         self.messages.append({"role": "user", "content": """Your memory is getting full, write notes for yourself.
         Keep what happened in the current game, and how each player behaves. Keep it under 200 words."""})
-        completion = await self.client.chat.completions.create(model=self.model, messages=self.messages, temperature=TEMPERATURE, max_tokens=2048)
+        completion = await self.client.chat.completions.create(model=self.model, messages=self.messages, temperature=TEMPERATURE)
         notes = completion.choices[0].message.content
         self.log({"type": "summary", "content": notes, "tokens_before": self.last_prompt_tokens})
         kept = [self.messages[0]]
@@ -85,14 +85,16 @@ class Agent:
                         model=self.model,
                         messages=self.messages, 
                         tools=tools,
-                        temperature=TEMPERATURE
+                        temperature=TEMPERATURE,
+                        max_tokens=8192
                     )
                     self.last_prompt_tokens = completion.usage.prompt_tokens
                 else:
                     completion = await self.client.chat.completions.create(
                         model=self.model,
                         messages=self.messages, 
-                        temperature=TEMPERATURE
+                        temperature=TEMPERATURE,
+                        max_tokens=8192
                     )
             except Exception as e:
                 wait = 5 * 2**attempt #5 -> 10 -> 20 -> 40 seconds

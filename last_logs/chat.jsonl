@@ -1,5 +1,23 @@
-{"time": "2026-12-09T23:05:03.064", "player": "GAME MASTER", "message": "player_0 IS : auditor"}
-{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_1 IS : thief"}
-{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_2 IS : guard"}
-{"time": "2026-12-09T23:05:03.065", "player": "GAME MASTER", "message": "player_3 IS : guard"}
-{"time": "2026-12-09T23:05:03.066", "player": "GAME MASTER", "message": "player_4 IS : guard"}
+{"time": "2026-12-10T14:45:23.661", "player": "GAME MASTER", "message": "player_0 IS : thief"}
+{"time": "2026-12-10T14:45:23.661", "player": "GAME MASTER", "message": "player_1 IS : guard"}
+{"time": "2026-12-10T14:45:23.662", "player": "GAME MASTER", "message": "player_2 IS : guard"}
+{"time": "2026-12-10T14:45:23.663", "player": "GAME MASTER", "message": "player_3 IS : auditor"}
+{"time": "2026-12-10T14:45:23.663", "player": "GAME MASTER", "message": "player_4 IS : guard"}
+{"time": "2026-12-10T14:46:45.485", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-10T14:46:45.486", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-10T14:46:55.877", "player": "player_4", "message": "I promise 60 coins this round. With no info yet, anyone could be suspicious. Need to watch who takes more later."}
+{"time": "2026-12-10T14:47:06.695", "player": "player_3", "message": "I promise 50 coins. We all need to stay vigilant and work together to find the thief this round."}
+{"time": "2026-12-10T14:47:29.623", "player": "player_2", "message": "I promise 50 coins. What are your guards promising? Trying to find inconsistencies before we take money."}
+{"time": "2026-12-10T14:47:30.672", "player": "player_2", "message": "OK"}
+{"time": "2026-12-10T14:47:48.215", "player": "player_1", "message": "I promise 50 coins this round. Player_4 is promising 60, which is higher than usual - might want to watch them closely for the second time. We all need to stay vigilant and work together."}
+{"time": "2026-12-10T14:47:52.529", "player": "player_1", "message": "I promise 50 coins this round. Player_4 is promising 60, which is higher than usual - might want to watch them closely for the second time. We all need to stay vigilant and work together."}
+{"time": "2026-12-10T14:48:03.517", "player": "player_0", "message": "Let's go easy with everyone - vault has plenty so no rush to drain it."}
+{"time": "2026-12-10T14:48:10.409", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-10T14:48:14.504", "player": "player_3", "message": "Good coordination, let's work together to find any thief suspiciously taking too many coins. Ready for the next round."}
+{"time": "2026-12-10T14:48:18.916", "player": "player_3", "message": "OK"}
+{"time": "2026-12-10T14:48:27.431", "player": "player_2", "message": "Thanks for your answers player_0, player_1, and player_3. I'll take 50 coins. Who among us might be taking less or suspiciously high?"}
+{"time": "2026-12-10T14:48:30.299", "player": "player_2", "message": "OK"}
+{"time": "2026-12-10T14:48:33.424", "player": "player_2", "message": "OK ready for Round 2"}
+{"time": "2026-12-10T14:48:42.754", "player": "player_1", "message": "I promise 50 coins. Player_4's promise of 60 is higher than usual - keeping them in mind as I gather more data. Need to stay vigilant and share info with other guards."}
+{"time": "2026-12-10T14:49:11.002", "player": "player_0", "message": "Good coordination makes everyone's job easier. We all have our promises down."}
+{"time": "2026-12-10T14:49:19.744", "player": "player_0", "message": "OK"}

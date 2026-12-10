@@ -1,1 +1,1 @@
-{"state": "running", "n_games": 10, "game": 1, "results": ["thief win"], "durations": [573.8544383049011], "step": 0, "n_steps": 13, "phase": "sending rules", "game_start": 1796853899.0706298}
+{"state": "running", "n_games": 10, "game": 1, "results": ["thief win"], "durations": [3223.862409353256], "step": 0, "n_steps": 13, "phase": "round 1 - discussion", "game_start": 1796910321.056298}
