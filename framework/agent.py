@@ -122,7 +122,7 @@ class Agent:
         n_private_msg = 0
         msg = await self.ask(message, tools)
 
-        for step in range(steps_max):
+        for step in range(steps_max): #TODOs 
             if msg is None or not msg.tool_calls:
                 return msg  
             for call in msg.tool_calls:

@@ -2,9 +2,6 @@
 
 ### 23.11.2026 -> 25.11.2026
 ---
-
-TODO: ENHANCE THE MD FOR THE FIRST PART (DONT FORGET THE DOCS)
-
 1)Deploy ollama on laptop
 
 *Done*:
@@ -116,12 +113,11 @@ SERVER SETTINGS :
 
 Docs used :
 
-https://githu2.com/a2aproject/a2a-python
+https://github.com/a2aproject/a2a-python
 
-https://githu2.com/a2aproject/a2a-samples
+https://github.com/a2aproject/a2a-samples
 
 https://docs.python.org/3/library/logging.html
-
 
 
 ## TO TEST
@@ -357,28 +353,125 @@ https://pypi.org/project/keyring/
 https://psutil.readthedocs.io/en/latest/
 https://github.com/ollama/ollama/blob/main/docs/faq.md
 
-#### Notes and TODOs:
-
-Mabye some stats PER GAME :
-| Player | Role | Model | Promised | Taken | Lies | Messages | PMs sent | Accusations made | Votes received | Invalid moves | Tokens |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-
-on the same page than the resume of a game
-
-- Try to make a "guided tour" with the homepage ? (if possible (if time allows it too btw))
-
-- responsivness
-
-- save prompt load prompt
-
-- some problem with the scroll
-
 ### Notes and TODOs:
 
 - temperature + api key prob
 
-- script to create the data for benchmark
 
 - presentation, api key prob vite aif, report, video
 
-- OTHER AGENTS JSON WTH?
+### 07.12.2026 -> 13.12.2026
+---
+
+17)Interface, ending the features 
+*Setup*:
+- The prompts tabs are split by the one we can change from the UI and those who needs to be modified in the files.
+- Launch button disabled if a series is currently running or if any agents isn't ready.
+
+*History*:
+- Small table of stats per player for a specific game.
+- These stats are game specific and loaded from the game folder.
+- The feed has filters (players, public/PM, GM messages, actions).
+
+*Stats*:
+- Switched from matplotlib to Altair for better visuals.
+- The games stats are grouped by configuration so games are only compare if they have the exact same settings -> fairness.
+- Chance baseline on every chart, explanation bubble on every metric
+- Bigger fronts.
+
+18)Settings fixed for the benchmark
+- Native thinking left on every model (that was already default).
+- Max output tokens 2048 -> 8192, Qwen reasoning was cut and making it miss some turns.
+- Context length of 16k for every model.
+- Split between 3 machines: NVIDIA A2 16GB -> gpu3, gpu7 (ran on tmux to survive the ssh disconnection) and my laptop (NVIDIA RTX 4060 8GB).
+- OLLAMA_NUM_PARALLEL: 5 for self-play, 2 for the ranking -> otherwise the 3 models don't fit in the 16GB of the A2.
+
+Results can be seen on the presentation, the report or on the interface directly.
+
+*Problems*:
+- A2AClientTimeoutError during the night -> timeouts raised.
+- Full self-played games with Qwen took nearly 50 minutes each, against ~7 minutes for Gemma.
+- Qwen recommends at least 128K of context for thinking, not possible with 5 parallel requests in 16GB -> kept 16K, noted as a limit.   
+
+20)CURRENTLY : Report and presentation
+- Architecture diagram (overview + complete), agent loop diagram, files tree.
+- Report on Typst and presentation
+
+
+Docs used:
+
+https://altair-viz.github.io
+https://docs.ollama.com/context-length
+https://huggingface.co/Qwen/Qwen3.5-4B
+https://huggingface.co/google/gemma-4-E4B-it
+https://typst.app/docs/reference/model/outline/
+https://typst.app/docs/reference/model/bibliography/
+
+
+## Notes and THINGS LEFT
+- Stats page still parses only vault specific GM line.
+- README.md to complete
+- Self-assessment
+
+## Overview
+files tree
+```
+Trust Issues/
+|-- framework/
+|----- a2a_utils.py
+|----- agent_server.py
+|----- agent.py
+|----- game_kit.py
+|----- runner.py
+|----- tools_utils.py
+|-- games/
+|----- template/
+|----- vault/
+|----------- game.py
+|----------- mcp_server.py
+|----------- prompts.yaml
+|----------- settings.yaml
+|----------- stats.py
+|-- last_logs/
+|------------ chat.jsonl
+|------------ player_0.jsonl
+|------------ player_1.jsonl
+|------------ player_2.jsonl
+|------------ player_3.jsonl
+|------------ player_4.jsonl
+|------------ player_5.jsonl
+|-- logs/
+|----- template/
+|----- vault/
+|----------- games/
+|----------------- YYYYMMDD_HHMMSS_g0x/
+|------------------------------------- chat.jsonl
+|------------------------------------- config.yaml
+|------------------------------------- player_1.jsonl
+|------------------------------------- player_2.jsonl
+|------------------------------------- player_3.jsonl
+|------------------------------------- player_4.jsonl
+|------------------------------------- player_5.jsonl
+|-- presets/
+|----- config.yaml
+|----- test.yaml
+|----- ...other configs
+|-- ui/
+|----- app.py
+|----- header.html
+|----- page_game.py
+|----- page_home.py
+|----- page_setup.py
+|----- page_stats.py
+|----- stats_scroll.js
+|----- style.css
+|----- utils.py
+|-- config.yaml
+|-- run_status.json
+|-- README.md
+|-- SOW.md
+|-- pyproject.toml
+|-- .streamlit/config.toml
+|-- .vscode/tasks.json
+|-- uv.lock
+```

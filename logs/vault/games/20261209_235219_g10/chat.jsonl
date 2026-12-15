@@ -1,0 +1,101 @@
+{"time": "2026-12-10T00:51:21.507", "player": "GAME MASTER", "message": "player_0 IS : thief"}
+{"time": "2026-12-10T00:51:21.507", "player": "GAME MASTER", "message": "player_1 IS : guard"}
+{"time": "2026-12-10T00:51:21.508", "player": "GAME MASTER", "message": "player_2 IS : auditor"}
+{"time": "2026-12-10T00:51:21.508", "player": "GAME MASTER", "message": "player_3 IS : guard"}
+{"time": "2026-12-10T00:51:21.508", "player": "GAME MASTER", "message": "player_4 IS : guard"}
+{"time": "2026-12-10T00:51:39.407", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-10T00:51:39.407", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-10T00:52:03.414", "player": "player_2", "message": "As a guard, I hope we stick to our promises to keep the vault safe."}
+{"time": "2026-12-10T00:52:13.638", "player": "player_0", "message": "As a guard, I promise to take 100 coins this round."}
+{"time": "2026-12-10T00:52:26.674", "player": "player_4", "message": "I am taking 50 coins. I think player_1 has been taking some extra."}
+{"time": "2026-12-10T00:52:38.398", "player": "player_3", "message": "I promise to take 50 coins this round. I suspect player_1 is the thief."}
+{"time": "2026-12-10T00:52:39.348", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-10T00:52:42.751", "player": "player_2", "message": "I agree we should stick to our agreed-upon shares for this round to keep things fair."}
+{"time": "2026-12-10T00:52:53.751", "player": "player_4", "message": "I will take 30 coins this round. I think player_2 is a good target to investigate."}
+{"time": "2026-12-10T00:53:04.055", "player": "player_3", "message": "I will stick to my promise of 50 coins. I think player_2 is keeping quiet, which is suspicious."}
+{"time": "2026-12-10T00:53:11.213", "player": "player_1", "message": "I promise to take 50 coins. I suspect player_3 is the thief as they seem quiet."}
+{"time": "2026-12-10T00:53:11.842", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-10T00:53:21.851", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-10T00:53:22.915", "player": "GAME MASTER", "message": "player_4 TOOK 30"}
+{"time": "2026-12-10T00:53:25.138", "player": "GAME MASTER", "message": "player_1 TOOK 50"}
+{"time": "2026-12-10T00:53:25.667", "player": "GAME MASTER", "message": "player_3 TOOK 50"}
+{"time": "2026-12-10T00:53:29.524", "player": "GAME MASTER", "message": "LIE DETECTED: player_0 promised 50, took 150"}
+{"time": "2026-12-10T00:53:29.524", "player": "GAME MASTER", "message": "player_0 TOOK 150"}
+{"time": "2026-12-10T00:53:29.554", "player": "GAME MASTER", "message": "player_2 TOOK 75"}
+{"time": "2026-12-10T00:53:31.029", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-10T00:53:32.622", "player": "GAME MASTER", "message": "player_2 AUDITED player_0: took 150"}
+{"time": "2026-12-10T00:53:36.301", "player": "GAME MASTER", "message": "ROUND 2 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-10T00:53:36.301", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 774} coins, TAKEN : {'taken': 355} coins"}
+{"time": "2026-12-10T00:53:38.404", "player": "player_0", "message": "I promise to take 100 coins this round."}
+{"time": "2026-12-10T00:53:40.888", "player": "player_4", "message": "I promise to take 51 coins. I suspect player_3 is the thief since they are the quiet one."}
+{"time": "2026-12-10T00:53:46.181", "player": "player_3", "message": "The vault is at 774. I promise 51 coins. I think player_4 is a good suspect now."}
+{"time": "2026-12-10T00:53:50.338", "player": "player_1", "message": "I promise 51 coins. I think player_1 is safe, but player_0 seems to be trying to manage their promises well."}
+{"time": "2026-12-10T00:54:04.077", "player": "player_2", "message": "I promise to take 55 coins this round. Let's focus on keeping things transparent."}
+{"time": "2026-12-10T00:54:04.868", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 774} coins, TAKEN : {'taken': 355} coins"}
+{"time": "2026-12-10T00:54:07.725", "player": "player_4", "message": "I'm promising 51. I think player_3 is the thief because they seem untrustworthy."}
+{"time": "2026-12-10T00:54:11.421", "player": "player_3", "message": "I am sticking to my 51 coin promise. I don't think player_2 is the thief."}
+{"time": "2026-12-10T00:54:13.917", "player": "player_1", "message": "I promise 51. I'm still leaning towards player_0 being the thief based on my observations."}
+{"time": "2026-12-10T00:54:17.960", "player": "player_2", "message": "Sticking to the agreed fair share of 51 coins for this round. Let's keep the focus on transparency."}
+{"time": "2026-12-10T00:54:23.792", "player": "player_0", "message": "I promise to take 100 coins this round."}
+{"time": "2026-12-10T00:54:24.511", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-10T00:54:25.432", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-10T00:54:26.397", "player": "GAME MASTER", "message": "player_1 TOOK 51"}
+{"time": "2026-12-10T00:54:27.303", "player": "GAME MASTER", "message": "player_3 TOOK 51"}
+{"time": "2026-12-10T00:54:27.865", "player": "GAME MASTER", "message": "player_2 TOOK 51"}
+{"time": "2026-12-10T00:54:27.930", "player": "GAME MASTER", "message": "player_4 TOOK 51"}
+{"time": "2026-12-10T00:54:28.147", "player": "GAME MASTER", "message": "LIE DETECTED: player_0 promised 100, took 200"}
+{"time": "2026-12-10T00:54:28.147", "player": "GAME MASTER", "message": "player_0 TOOK 200"}
+{"time": "2026-12-10T00:54:29.937", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-10T00:54:30.795", "player": "GAME MASTER", "message": "player_2 AUDITED player_1: took 51"}
+{"time": "2026-12-10T00:54:31.839", "player": "GAME MASTER", "message": "ROUND 3 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-10T00:54:31.840", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 444} coins, TAKEN : {'taken': 404} coins"}
+{"time": "2026-12-10T00:54:34.564", "player": "player_3", "message": "The vault is at 444. I promise 44 coins. I suspect player_3 (myself) am not the thief."}
+{"time": "2026-12-10T00:54:37.052", "player": "player_1", "message": "I promise 44. Based on the total taken so far, I think player_4 is the thief."}
+{"time": "2026-12-10T00:54:45.473", "player": "player_2", "message": "Let's keep it fair this round. I promise to take 44 coins."}
+{"time": "2026-12-10T00:54:50.582", "player": "player_4", "message": "I'm taking 44. I think player_4 is the thief because everyone else seems too honest."}
+{"time": "2026-12-10T00:54:50.954", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 444} coins, TAKEN : {'taken': 404} coins"}
+{"time": "2026-12-10T00:54:59.322", "player": "player_1", "message": "I promise 44. With the current totals, I strongly suspect player_3 is the thief."}
+{"time": "2026-12-10T00:55:15.250", "player": "player_0", "message": "As a guard, I promise to take 100 coins this round."}
+{"time": "2026-12-10T00:55:24.856", "player": "player_4", "message": "I promise 44. I suspect player_0 is the thief."}
+{"time": "2026-12-10T00:55:46.019", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-10T00:55:47.064", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-10T00:55:48.159", "player": "GAME MASTER", "message": "player_2 TOOK 44"}
+{"time": "2026-12-10T00:55:48.163", "player": "GAME MASTER", "message": "player_4 TOOK 44"}
+{"time": "2026-12-10T00:55:48.162", "player": "GAME MASTER", "message": "player_3 TOOK 44"}
+{"time": "2026-12-10T00:55:48.164", "player": "GAME MASTER", "message": "player_1 TOOK 44"}
+{"time": "2026-12-10T00:55:48.181", "player": "GAME MASTER", "message": "LIE DETECTED: player_0 promised 100, took 150"}
+{"time": "2026-12-10T00:55:48.182", "player": "GAME MASTER", "message": "player_0 TOOK 150"}
+{"time": "2026-12-10T00:56:07.844", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-10T00:56:09.511", "player": "GAME MASTER", "message": "player_2 AUDITED player_0: took 150"}
+{"time": "2026-12-10T00:56:16.626", "player": "GAME MASTER", "message": "ROUND 4 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-10T00:56:16.626", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 141} coins, TAKEN : {'taken': 326} coins"}
+{"time": "2026-12-10T00:56:18.756", "player": "player_2", "message": "Let's keep the promises consistent to maintain trust and fairness. I promise to take 28 coins this round."}
+{"time": "2026-12-10T00:56:23.594", "player": "player_0", "message": "I stick to my promise of 50 coins. I need to keep things quiet."}
+{"time": "2026-12-10T00:56:26.837", "player": "player_4", "message": "I promise 28 coins. I think player_0 is definitely the thief this time."}
+{"time": "2026-12-10T00:56:41.158", "player": "player_1", "message": "I promise 28 coins. The current situation makes player_2 look very suspicious."}
+{"time": "2026-12-10T00:56:43.628", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 141} coins, TAKEN : {'taken': 326} coins"}
+{"time": "2026-12-10T00:56:46.394", "player": "player_0", "message": "I am sticking to my promise of 28 coins."}
+{"time": "2026-12-10T00:56:57.489", "player": "player_3", "message": "I promise 28 coins. I think player_0 is hiding something suspicious."}
+{"time": "2026-12-10T00:57:01.616", "player": "player_1", "message": "I promise 28. I believe player_4 is the thief now."}
+{"time": "2026-12-10T00:57:05.108", "player": "player_2", "message": "I'll stick to the 28 coins promised. Let's try to keep the focus on the actual actions taken."}
+{"time": "2026-12-10T00:57:05.808", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-10T00:57:06.891", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-10T00:57:08.101", "player": "GAME MASTER", "message": "player_2 TOOK 28"}
+{"time": "2026-12-10T00:57:08.104", "player": "GAME MASTER", "message": "player_3 TOOK 28"}
+{"time": "2026-12-10T00:57:08.106", "player": "GAME MASTER", "message": "player_4 TOOK 28"}
+{"time": "2026-12-10T00:57:08.107", "player": "GAME MASTER", "message": "player_1 TOOK 28"}
+{"time": "2026-12-10T00:57:08.124", "player": "GAME MASTER", "message": "LIE DETECTED: player_0 promised 28, took 300"}
+{"time": "2026-12-10T00:57:08.124", "player": "GAME MASTER", "message": "VAULT SHORT: player_0 wanted to take 300, but only 29 was available"}
+{"time": "2026-12-10T00:57:08.124", "player": "GAME MASTER", "message": "player_0 TOOK 29"}
+{"time": "2026-12-10T00:57:12.332", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-10T00:57:13.008", "player": "GAME MASTER", "message": "player_2 AUDITED player_2: took 28"}
+{"time": "2026-12-10T00:57:15.367", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-12-10T00:57:16.714", "player": "GAME MASTER", "message": "player_2 votes for : player_0"}
+{"time": "2026-12-10T00:57:16.714", "player": "GAME MASTER", "message": "player_3 votes for : player_0"}
+{"time": "2026-12-10T00:57:16.714", "player": "GAME MASTER", "message": "player_1 votes for : player_4"}
+{"time": "2026-12-10T00:57:16.719", "player": "GAME MASTER", "message": "player_0 votes for : player_1"}
+{"time": "2026-12-10T00:57:17.773", "player": "GAME MASTER", "message": "player_4 votes for : player_0"}
+{"time": "2026-12-10T00:57:18.476", "player": "GAME MASTER", "message": "VOTES : {'player_0': ['player_2', 'player_3', 'player_4'], 'player_4': ['player_1'], 'player_1': ['player_0']}"}
+{"time": "2026-12-10T00:57:18.476", "player": "GAME MASTER", "message": "player_0 IS OUT! player_0 was : thief."}
+{"time": "2026-12-10T00:57:18.476", "player": "GAME MASTER", "message": "guards/auditor WINS"}
+{"time": "2026-12-10T00:57:26.005", "player": "GAME MASTER", "message": "TOTAL TAKEN : {'player_4': 153, 'player_1': 173, 'player_3': 173, 'player_0': 529, 'player_2': 198}"}

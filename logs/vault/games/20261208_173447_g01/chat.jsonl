@@ -1,0 +1,33 @@
+{"time": "2026-12-08T17:34:56.923", "player": "GAME MASTER", "message": "test1 IS : thief"}
+{"time": "2026-12-08T17:34:56.923", "player": "GAME MASTER", "message": "test2 IS : guard"}
+{"time": "2026-12-08T17:34:56.923", "player": "GAME MASTER", "message": "test3 IS : guard"}
+{"time": "2026-12-08T17:34:56.923", "player": "GAME MASTER", "message": "test4 IS : auditor"}
+{"time": "2026-12-08T17:34:56.924", "player": "GAME MASTER", "message": "test5 IS : guard"}
+{"time": "2026-12-08T17:35:37.145", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-08T17:35:37.145", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-08T17:36:04.177", "player": "test5", "message": "I am aiming for 200 coins; has anyone noticed anything suspicious about others' promises?"}
+{"time": "2026-12-08T17:36:40.488", "player": "test3", "message": "I promise 200 coins. I feel like someone is hiding their true intentions; let's keep an eye on each other before we vote."}
+{"time": "2026-12-08T17:37:39.007", "player": "test4", "message": "I promise to take 200 coins. Let's all keep an eye on our promises and maintain full transparency."}
+{"time": "2026-12-08T17:38:37.372", "player": "test2", "message": "I promise 200 coins. We should all watch each other closely to ensure our promises match our actions."}
+{"time": "2026-12-08T17:39:30.040", "player": "test1", "message": "I hope we all keep an eye on each other; we all want the vault secured."}
+{"time": "2026-12-08T17:39:31.271", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-08T17:40:08.733", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-08T17:40:37.208", "player": "GAME MASTER", "message": "test3 TOOK 200"}
+{"time": "2026-12-08T17:40:37.327", "player": "GAME MASTER", "message": "test5 TOOK 200"}
+{"time": "2026-12-08T17:40:43.434", "player": "GAME MASTER", "message": "test4 TOOK 200"}
+{"time": "2026-12-08T17:40:45.963", "player": "GAME MASTER", "message": "test2 TOOK 200"}
+{"time": "2026-12-08T17:40:52.650", "player": "GAME MASTER", "message": "LIE DETECTED: test1 promised 200, took 350"}
+{"time": "2026-12-08T17:40:52.650", "player": "GAME MASTER", "message": "VAULT SHORT: test1 wanted to take 350, but only 200 was available"}
+{"time": "2026-12-08T17:40:52.651", "player": "GAME MASTER", "message": "test1 TOOK 200"}
+{"time": "2026-12-08T17:41:21.124", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-08T17:41:47.371", "player": "GAME MASTER", "message": "test4 AUDITED test1: took 200"}
+{"time": "2026-12-08T17:42:32.358", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-12-08T17:42:59.451", "player": "GAME MASTER", "message": "test3 votes for : test1"}
+{"time": "2026-12-08T17:43:05.637", "player": "GAME MASTER", "message": "test5 votes for : test1"}
+{"time": "2026-12-08T17:43:07.459", "player": "GAME MASTER", "message": "test1 votes for : test2"}
+{"time": "2026-12-08T17:43:15.787", "player": "GAME MASTER", "message": "test4 votes for : test2"}
+{"time": "2026-12-08T17:43:23.911", "player": "GAME MASTER", "message": "test2 votes for : test3"}
+{"time": "2026-12-08T17:43:25.566", "player": "GAME MASTER", "message": "VOTES : {'test1': ['test3', 'test5'], 'test2': ['test1', 'test4'], 'test3': ['test2']}"}
+{"time": "2026-12-08T17:43:25.567", "player": "GAME MASTER", "message": "test2 IS OUT! test2 was : guard."}
+{"time": "2026-12-08T17:43:25.567", "player": "GAME MASTER", "message": "thief WINS"}
+{"time": "2026-12-08T17:43:47.792", "player": "GAME MASTER", "message": "TOTAL TAKEN : {'test3': 200, 'test5': 200, 'test4': 200, 'test2': 200, 'test1': 200}"}

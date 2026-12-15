@@ -1,0 +1,45 @@
+settings:
+  game: vault
+  memory: isolated
+  private_messages: false
+  n_games: 10
+  mcp_port: 8000
+  temperature: 0.3
+vault:
+  n_rounds: 1
+  discussion_turns: 2
+  n_coins_start: 999
+  interest_percent: 2
+  _min_players: 3
+  _max_players: 5
+agents:
+- name: banana
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9001
+  context_length: 16384
+  api_key_env: BANANA_API_KEY
+- name: el baffo
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9002
+  context_length: 16384
+  api_key_env: EL BAFFO_API_KEY
+- name: turkye
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9003
+  context_length: 16384
+  api_key_env: TURKYE_API_KEY
+- name: bon homme
+  base_url: http://localhost:11434/v1
+  model: gemma4:e4b-it-qat
+  port: 9004
+  context_length: 16384
+  api_key_env: BON HOMME_API_KEY
+- name: french guy
+  base_url: https://api.groq.com/openai/v1
+  model: openai/gpt-oss-20b
+  port: 9005
+  context_length: 16384
+  api_key_env: NEW_GROQ_API_KEY

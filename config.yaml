@@ -1,39 +1,39 @@
 agents:
-- api_key: ollama
-  base_url: http://127.0.0.1:11434/v1
+- base_url: http://gpu3:11434/v1
   context_length: 16384
-  model: qwen3.5:4b
+  model: gemma4:e2b-it-qat
   name: player_0
   port: 9000
-- api_key: ollama
-  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+- base_url: http://gpu3:11434/v1
   context_length: 16384
-  model: qwen3.5:4b
+  model: gemma4:e2b-it-qat
   name: player_1
   port: 9001
-- api_key: ollama
-  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+- base_url: http://localhost:11434/v1
   context_length: 16384
-  model: qwen3.5:4b
+  model: gemma4:e2b-it-qat
   name: player_2
   port: 9002
-- api_key: ollama
-  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+- base_url: http://localhost:11434/v1
   context_length: 16384
-  model: qwen3.5:4b
+  model: gemma4:e2b-it-qat
   name: player_3
   port: 9003
-- api_key: ollama
-  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+- base_url: http://localhost:11434/v1
   context_length: 16384
-  model: qwen3.5:4b
+  model: gemma4:e2b-it-qat
   name: player_4
   port: 9004
+  api_key: ollama
 settings:
   game: vault
   mcp_port: 8000
   memory: isolated
-  n_games: 10
+  n_games: 1
   private_messages: true
   temperature: 1.0
 vault:
@@ -43,4 +43,4 @@ vault:
   discussion_turns: 2
   interest_percent: 20
   n_coins_start: 1000
-  n_rounds: 4
+  n_rounds: 2

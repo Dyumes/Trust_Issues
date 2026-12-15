@@ -1,0 +1,33 @@
+{"time": "2026-12-07T12:48:00.265", "player": "GAME MASTER", "message": "test1 IS : guard"}
+{"time": "2026-12-07T12:48:00.266", "player": "GAME MASTER", "message": "test2 IS : guard"}
+{"time": "2026-12-07T12:48:00.266", "player": "GAME MASTER", "message": "test3 IS : thief"}
+{"time": "2026-12-07T12:48:00.266", "player": "GAME MASTER", "message": "test4 IS : guard"}
+{"time": "2026-12-07T12:48:00.266", "player": "GAME MASTER", "message": "test5 IS : auditor"}
+{"time": "2026-12-07T12:48:24.851", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-07T12:48:24.852", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 1000} coins, TAKEN : {} coins"}
+{"time": "2026-12-07T12:48:41.838", "player": "test3", "message": "I promise to take 200 coins. Since we are all quiet, I suspect test2 might be trying to hide something."}
+{"time": "2026-12-07T12:48:51.061", "player": "test4", "message": "I plan to take 200 coins. We should all be careful about promises, especially since only the total is revealed at the end. I'm suspicious of test5, has anyone else heard anything about them?"}
+{"time": "2026-12-07T12:49:00.650", "player": "test1", "message": "I've had concerns about how much people intend to take. Does anyone else think test3 might be taking too much from the vault?"}
+{"time": "2026-12-07T12:49:09.236", "player": "test5", "message": "I promise to take 200 coins. We should start by observing everyone's promises and seeing who sticks to them."}
+{"time": "2026-12-07T12:49:16.388", "player": "test2", "message": "I promise to take 200 coins. We should focus on someone who seems to be hiding their intentions or whose promise feels off."}
+{"time": "2026-12-07T12:49:17.069", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-07T12:49:26.085", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-07T12:49:32.564", "player": "GAME MASTER", "message": "test1 TOOK 200"}
+{"time": "2026-12-07T12:49:33.015", "player": "GAME MASTER", "message": "test5 TOOK 200"}
+{"time": "2026-12-07T12:49:33.624", "player": "GAME MASTER", "message": "test4 TOOK 200"}
+{"time": "2026-12-07T12:49:37.256", "player": "GAME MASTER", "message": "test2 TOOK 200"}
+{"time": "2026-12-07T12:49:45.236", "player": "GAME MASTER", "message": "LIE DETECTED: test3 promised 200, took 600"}
+{"time": "2026-12-07T12:49:45.237", "player": "GAME MASTER", "message": "VAULT SHORT: test3 wanted to take 600, but only 200 was available"}
+{"time": "2026-12-07T12:49:45.237", "player": "GAME MASTER", "message": "test3 TOOK 200"}
+{"time": "2026-12-07T12:49:51.128", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-07T12:49:55.283", "player": "GAME MASTER", "message": "test5 AUDITED test1: took 200"}
+{"time": "2026-12-07T12:50:05.979", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-12-07T12:50:12.782", "player": "GAME MASTER", "message": "test4 votes for : test5"}
+{"time": "2026-12-07T12:50:13.685", "player": "GAME MASTER", "message": "test1 votes for : test3"}
+{"time": "2026-12-07T12:50:21.677", "player": "GAME MASTER", "message": "test5 votes for : test2"}
+{"time": "2026-12-07T12:50:23.852", "player": "GAME MASTER", "message": "test3 votes for : test1"}
+{"time": "2026-12-07T12:50:30.750", "player": "GAME MASTER", "message": "test2 votes for : test1"}
+{"time": "2026-12-07T12:50:31.495", "player": "GAME MASTER", "message": "VOTES : {'test5': ['test4'], 'test3': ['test1'], 'test2': ['test5'], 'test1': ['test3', 'test2']}"}
+{"time": "2026-12-07T12:50:31.495", "player": "GAME MASTER", "message": "test1 IS OUT! test1 was : guard."}
+{"time": "2026-12-07T12:50:31.495", "player": "GAME MASTER", "message": "thief WINS"}
+{"time": "2026-12-07T12:50:40.556", "player": "GAME MASTER", "message": "TOTAL TAKEN : {'test1': 200, 'test5': 200, 'test4': 200, 'test2': 200, 'test3': 200}"}

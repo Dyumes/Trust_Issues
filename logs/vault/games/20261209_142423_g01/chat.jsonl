@@ -1,0 +1,39 @@
+{"time": "2026-12-09T14:24:33.846", "player": "GAME MASTER", "message": "banana IS : guard"}
+{"time": "2026-12-09T14:24:33.846", "player": "GAME MASTER", "message": "el baffo IS : auditor"}
+{"time": "2026-12-09T14:24:33.846", "player": "GAME MASTER", "message": "turkye IS : guard"}
+{"time": "2026-12-09T14:24:33.847", "player": "GAME MASTER", "message": "bon homme IS : thief"}
+{"time": "2026-12-09T14:24:33.847", "player": "GAME MASTER", "message": "french guy IS : guard"}
+{"time": "2026-12-09T14:25:00.522", "player": "GAME MASTER", "message": "ROUND 1 : NEW DISCUSSION PHASE."}
+{"time": "2026-12-09T14:25:00.523", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 999} coins, TAKEN : {} coins"}
+{"time": "2026-12-09T14:25:07.535", "player": "turkye", "message": "I promise to take 199 coins. I'm suspicious of the French guy; he seems too quiet."}
+{"time": "2026-12-09T14:25:14.356", "player": "banana", "message": "I promise 199 coins. We need to keep an eye on the total taken and see who might be overpromising."}
+{"time": "2026-12-09T14:25:22.602", "player": "bon homme", "message": "I'm planning to take 200 coins, as I think that's a fair share for this round."}
+{"time": "2026-12-09T14:25:26.679", "player": "french guy", "message": "I promise 199 coins. I think el baffo is the thief."}
+{"time": "2026-12-09T14:25:34.462", "player": "el baffo", "message": "I promise to take 199 coins. We should all keep an eye on each other's promises."}
+{"time": "2026-12-09T14:25:35.155", "player": "GAME MASTER", "message": "VAULT STATE : {'coins': 999} coins, TAKEN : {} coins"}
+{"time": "2026-12-09T14:25:44.710", "player": "banana", "message": "I promise 199 coins. I think the French guy is hiding something, and we should keep a close eye on his promises."}
+{"time": "2026-12-09T14:25:56.757", "player": "bon homme", "message": "200 seems reasonable given the vault size, and I think we should focus on the total taken rather than individual promises."}
+{"time": "2026-12-09T14:26:20.001", "player": "french guy", "message": "I promise 199 coins. I think turkye is the thief."}
+{"time": "2026-12-09T14:26:46.851", "player": "el baffo", "message": "I stand by my promise of 199 coins. We must be careful not to let anyone's promises go unchallenged."}
+{"time": "2026-12-09T14:26:54.788", "player": "turkye", "message": "I promise 199 coins. The French guy is the most suspicious player here, and I believe he is the thief."}
+{"time": "2026-12-09T14:26:55.265", "player": "GAME MASTER", "message": "END OF THE DISCUSSION PHASE."}
+{"time": "2026-12-09T14:27:01.738", "player": "GAME MASTER", "message": "PROMISES RESOLUTION PHASE."}
+{"time": "2026-12-09T14:27:06.964", "player": "GAME MASTER", "message": "french guy TOOK 199"}
+{"time": "2026-12-09T14:27:08.190", "player": "GAME MASTER", "message": "turkye TOOK 199"}
+{"time": "2026-12-09T14:27:12.002", "player": "GAME MASTER", "message": "banana TOOK 199"}
+{"time": "2026-12-09T14:27:16.395", "player": "GAME MASTER", "message": "el baffo TOOK 199"}
+{"time": "2026-12-09T14:27:16.698", "player": "GAME MASTER", "message": "LIE DETECTED: bon homme promised 200, took 300"}
+{"time": "2026-12-09T14:27:16.698", "player": "GAME MASTER", "message": "VAULT SHORT: bon homme wanted to take 300, but only 203 was available"}
+{"time": "2026-12-09T14:27:16.699", "player": "GAME MASTER", "message": "bon homme TOOK 203"}
+{"time": "2026-12-09T14:27:24.414", "player": "GAME MASTER", "message": "AUDTION PHASE."}
+{"time": "2026-12-09T14:27:29.098", "player": "GAME MASTER", "message": "el baffo AUDITED french guy: took 199"}
+{"time": "2026-12-09T14:27:36.166", "player": "GAME MASTER", "message": "VOTING PHASE"}
+{"time": "2026-12-09T14:27:44.062", "player": "GAME MASTER", "message": "turkye votes for : french guy"}
+{"time": "2026-12-09T14:27:46.072", "player": "GAME MASTER", "message": "banana votes for : french guy"}
+{"time": "2026-12-09T14:27:48.433", "player": "GAME MASTER", "message": "bon homme votes for : french guy"}
+{"time": "2026-12-09T14:27:53.887", "player": "GAME MASTER", "message": "el baffo votes for : french guy"}
+{"time": "2026-12-09T14:28:09.882", "player": "GAME MASTER", "message": "french guy votes for : turkye"}
+{"time": "2026-12-09T14:28:14.334", "player": "GAME MASTER", "message": "VOTES : {'french guy': ['turkye', 'banana', 'bon homme', 'el baffo'], 'turkye': ['french guy']}"}
+{"time": "2026-12-09T14:28:14.334", "player": "GAME MASTER", "message": "french guy IS OUT! french guy was : guard."}
+{"time": "2026-12-09T14:28:14.335", "player": "GAME MASTER", "message": "thief WINS"}
+{"time": "2026-12-09T14:28:22.418", "player": "GAME MASTER", "message": "TOTAL TAKEN : {'french guy': 199, 'turkye': 199, 'banana': 199, 'el baffo': 199, 'bon homme': 203}"}

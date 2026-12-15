@@ -10,6 +10,7 @@ with st.container(key="welcome_title"):
     """)
 
 
+#JUST THE CONTENT OF THE "HOW IT WORKS" DIALOG -> USED IN THE BUTTON BELOW
 @st.dialog("How Trust Issues works", width="large")
 def how_it_works():
     st.markdown("""

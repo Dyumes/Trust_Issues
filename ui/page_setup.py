@@ -22,6 +22,7 @@ if "config" not in st.session_state:
     st.session_state.config_path = "config.yaml"
     st.session_state.status = {}
 
+#TO CHANGE THE VERSION OF WIDGET SO STREAMLIT STOP REUSING THE OLD VALUES
 version = st.session_state.setdefault("form_version", 0)
 
 def reset_widgets():
@@ -268,13 +269,31 @@ with main:
         prompts = st.session_state.prompts
         locked = prompts.get("_locked", [])
 
-        names = []
+        editable = []
+        fixed = []
         for name in prompts:
             if not name.startswith("_"):
-                names.append(name)
+                if name in locked:
+                    fixed.append(name)
+                else:
+                    editable.append(name)
+
+        if st.session_state.get("prompt_selected") not in editable + fixed:
+            st.session_state.prompt_selected = (editable + fixed)[0]
+        which = st.session_state.prompt_selected
 
         nav, editor = st.columns([1, 5])
-        which = nav.radio("Prompt", names, horizontal=True, key=f"w{version}_prompt_choice", label_visibility="collapsed")
+        nav_edit, nav_lock, editor = st.columns([1, 1, 4])
+        nav_edit.markdown("**Editable**", help="Prompts you can change and save for this game.")
+        for name in editable:
+            if nav_edit.button(name, key=f"w{version}_prompt_btn_{settings['game']}_{name}", type="primary" if name == which else "secondary", use_container_width=True):
+                st.session_state.prompt_selected = name
+                st.rerun()
+        nav_lock.markdown("**Locked**", help="Part of the game rules: you can read them, not change them.")
+        for name in fixed:
+            if nav_lock.button(name, key=f"w{version}_prompt_btn_{settings['game']}_{name}", type="primary" if name == which else "secondary", use_container_width=True):
+                st.session_state.prompt_selected = name
+                st.rerun()
         prompts[which] = editor.text_area(which, prompts[which], height=350, key=f"w{version}_prompt_{settings['game']}_{which}", label_visibility="collapsed", disabled=which in locked)
 
         if which in locked:

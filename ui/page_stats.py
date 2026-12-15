@@ -153,8 +153,9 @@ def show_chart(chart, title=None, height=HEIGHT):
     if title:
         chart = chart.properties(title=title)
     chart = chart.properties(height=height)
-    chart = chart.configure_axis(labelFontSize=13, titleFontSize=14, labelLimit=400)
-    chart = chart.configure_title(fontSize=17, anchor="start")
+    chart = chart.configure_axis(labelFontSize=18, titleFontSize=19, labelLimit=400)
+    chart = chart.configure_title(fontSize=22, anchor="start")
+    chart = chart.configure_legend(labelFontSize=18, titleFontSize=19)
     st.altair_chart(chart, use_container_width=True)
 
 #HORIZONTAL BAR CHART, BEST ON TOP, NBR OF GAMES ON EACH BAR
@@ -179,7 +180,7 @@ def bar_chart(data, column, title, percent=True, chance=None, info=None):
     yaxis = alt.Y("model:N", title=None, sort=order)
     
     bars = alt.Chart(data).mark_bar(color=GRAY, height=30).encode(x=xaxis, y=yaxis, tooltip=["model", column, "nbr_games"])
-    text = bars.mark_text(align="left", dx=6, color=TEXT, fontSize=13).encode(text="label:N")
+    text = bars.mark_text(align="left", dx=6, color=TEXT, fontSize=17).encode(text="label:N")
     chart = bars + text
     if chance is not None:
         chart += chance_baseline(chance)
@@ -257,14 +258,11 @@ def show(df):
 
             games_used = st.radio(
                 "Games used", 
-                ["Mixed games only", 
-                 "All games (incl. self-play)"], 
+                ["Mixed games only"], 
                  horizontal=True, 
-                help="Mixed games only: only games with at least two differents models playing. All games: also include self play games where the same model is on every seat.")
+                help="Mixed games only: only games with at least two differents models playing.")
             if games_used == "Mixed games only":
                 data = isolated[~isolated.self_play]
-            else:
-                data = isolated
             thief = data[data.role == "thief"].groupby("model")["won"].mean()
             guard = data[data.role != "thief"].groupby("model")["won"].mean()
             scores = pd.DataFrame({"thief": thief, "guard": guard}).dropna().reset_index()

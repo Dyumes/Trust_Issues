@@ -66,18 +66,19 @@ def show_progress():
     left.progress(len(results) / n_games, text=f"{len(results)}/{n_games} games done")
     right.button("Stop the series", icon=":material/stop:", use_container_width=True, on_click=stop_all, key="stop_progress")
 
+
     durations = status.get("durations", [])
     for game in range(n_games):
         left, right = st.columns([3, 1], vertical_alignment="center")
-        if game < len(results):
+        if game < len(results): #IF GAME DONE -> SHOW RESULT AND DURATION
             left.progress(1.0, text=f"Game {game + 1}")
             right.write(f"{results[game]} - {duration(durations[game])}" if game < len(durations) else results[game])
-        elif game == status["game"]:
+        elif game == status["game"]: #IF GAME RUNNING -> UPDATE PROGRESS AND DURATION
             elapsed = max(0, time.time() - status.get("game_start", time.time()))
             left.button(f"Game {game + 1} : {status.get('phase', '')}", icon="spinner", disabled=True, key=f"game_{game}") # JUST A BUTTON TO HAVE THE SPINNER ICON
             left.progress(status.get("step", 0) / status.get("n_steps", 1))
             right.write(f"[playing - {duration(elapsed)}]")
-        else:
+        else: #IF GAME NOT STARTED YET
             left.progress(0.0, text=f"Game {game + 1}")
             right.write("waiting")
 
@@ -211,7 +212,7 @@ def show_replay():
         for event in round_logs[name]:
             if event["type"] == "private_msg":
                 n_pm += 1
-            elif event["type"] == "tool_result" and str(event["result"]).startswith("ERROR"):
+            elif event["type"] == "tool_result" and str(event["result"]).startswith("Refused"):
                 invalid += 1
             elif event["type"] == "answered":
                 tokens += event.get("prompt_tokens", 0)
@@ -251,7 +252,7 @@ def show_replay():
 
     #MIDDLE -> CHAT + GM + PRIVATE MESSAGES + ACTIONS IN ONE FEED, FILTERS NEXT TO THE TITLE
     with middle:
-        with st.container(key="feed_head"): #THE RULE IS ON THIS ROW, NOT ON THE TITLE
+        with st.container(key="feed_head"):
             title, filters = st.columns([1, 2], vertical_alignment="center")
             with title:
                 section("Feed", "Everyone" if selected == "Everyone" else f"only what {selected} said and did", rule=False, info="Shows all messages and actions of selected players (or every players), including the game master. You can filter the feed to show only some types of messages.")
