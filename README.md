@@ -66,7 +66,7 @@ Trust Issues/
 |-- uv.lock
 ```
 
-Overview of the arhcitecture:
+Overview of the architecture:
 
 ![Architecture image](images/architecture.png)
 
@@ -125,7 +125,7 @@ The interface is splitted into 4 pages (for more information, read `report.pdf`)
 
 
 ## How to launch
-Quick tutorial on how to launch the project (also described on the repo's README.md):
+Quick tutorial on how to launch the project:
 
 1. Clone the repository and install the dependencies:
   ```sh
