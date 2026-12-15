@@ -342,16 +342,27 @@ TODO: API KEY OMG
 Docs used:
 
 Streamlit Explained: Python Tutorial for Data Scientists : https://www.youtube.com/watch?v=c8QXUrvSSyg
+
 https://docs.python.org/3/library/importlib.html#importlib.import_module
+
 https://docs.python.org/3/reference/import.html#package-relative-imports
+
 https://docs.streamlit.io/develop/api-reference/layout/st.tabs
+
 https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment
+
 https://docs.streamlit.io/develop/concepts/architecture/widget-behavior
+
 https://docs.streamlit.io/develop/api-reference/charts/st.pyplot
+
 https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.bar_label.html
+
 https://pypi.org/project/keyring/
+
 https://psutil.readthedocs.io/en/latest/
+
 https://github.com/ollama/ollama/blob/main/docs/faq.md
+
 
 ### Notes and TODOs:
 
@@ -401,17 +412,22 @@ Results can be seen on the presentation, the report or on the interface directly
 Docs used:
 
 https://altair-viz.github.io
+
 https://docs.ollama.com/context-length
+
 https://huggingface.co/Qwen/Qwen3.5-4B
+
 https://huggingface.co/google/gemma-4-E4B-it
+
 https://typst.app/docs/reference/model/outline/
+
 https://typst.app/docs/reference/model/bibliography/
 
 
 ## Notes and THINGS LEFT
 - Stats page still parses only vault specific GM line.
 - README.md to complete
-- Self-assessment
+- Clean the repo
 
 ## Overview
 files tree
