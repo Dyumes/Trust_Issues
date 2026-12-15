@@ -284,9 +284,6 @@ TODO : first UI when validated, manage memory across/isolated, mabye find a way 
 
 tabs changemnet, game -> is called history, agnostic, script for running the games, accusation tool¨
 
-TODO: API KEY OMG
-
-
 ### 03.12.2026-> 06.12.2026
 ---
 13)Framework refactor (2nd step, huge piece) -> GOAL: game agnostic
@@ -337,7 +334,7 @@ TODO: API KEY OMG
 - Streamlit widgets keeps their values as long as their key does nto change -> added a version number in the keys
 - API keys -> keychain fixed by the agent name, not the best idea but works for now on
 
-*INFOS ABOUT AI USAGE (LEVEL 2)* : For the interfaces and the graphs, I used the help of Claude for some part : understanding the tools and to help with the code based on MY specifications. The code was then reviewed, tested and adapted by ME. As agreed with my supervisor regarding AI usage, I can explain every part of this code and the choices behind it.
+*INFOS ABOUT AI USAGE (LEVEL 2)* : see the AI usage section of the report for details
 
 Docs used:
 

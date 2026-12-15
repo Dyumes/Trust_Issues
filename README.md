@@ -1,6 +1,6 @@
 # Trust Issues: Benchmarking LLM Agents That Cooperate, Bluff and Betray
 
-A small arena where LLm agents (local or cloud models) talk over A2A, act through MCP tools, make discuss and vote, then a replay of what each one thought, said and did, to see which model lies best.
+A small arena where LLM agents (local or cloud models) talk over A2A, act through MCP tools, make promises, discuss and vote, then a replay of what each one thought, said and did, to see which model lies best.
 
 ## What's inside this project
 
@@ -30,7 +30,6 @@ Trust Issues/
 |------------ player_2.jsonl
 |------------ player_3.jsonl
 |------------ player_4.jsonl
-|------------ player_5.jsonl
 |-- logs/
 |----- template/
 |----- vault/
@@ -42,7 +41,6 @@ Trust Issues/
 |------------------------------------- player_2.jsonl
 |------------------------------------- player_3.jsonl
 |------------------------------------- player_4.jsonl
-|------------------------------------- player_5.jsonl
 |-- presets/
 |----- config.yaml
 |----- test.yaml

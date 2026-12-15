@@ -108,7 +108,7 @@ def main (idx: int):
         # Default media types for its interactions
         default_input_modes=["text/plain"],
         default_output_modes=["text/plain"],
-        capabilities=AgentCapabilities(streaming=False), # Features, not use for now ? TODO: check what it really means
+        capabilities=AgentCapabilities(streaming=False), #NO STREAMING: THE ANSWER IS SENT IN ONE PIECE AT THE END
         # Endpoits & protocols where the service can be reached
         supported_interfaces=[
             AgentInterface(
